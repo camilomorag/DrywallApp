@@ -1,0 +1,74 @@
+/* ===== Tema DrywallApp (inspirado en la web del cliente) =====
+   Para ajustar colores, cambia solo las variables de :root.
+   Los valores salen de una captura; afínalos con los hex exactos del logo/CSS del cliente. */
+:root {
+  --dw-azul-claro: #aecde3;   /* franjas claras (barra superior, bandas de título) */
+  --dw-azul: #5a72c0;         /* barra de navegación */
+  --dw-azul-boton: #4a68b5;   /* botones y enlaces */
+  --dw-azul-oscuro: #2f3552;  /* encabezado y pie */
+  --dw-texto: #2b2f3a;
+  --dw-fondo: #ffffff;
+  --dw-gris: #f3f5f9;
+  --bs-body-font-family: "Lato", "Segoe UI", Arial, sans-serif;
+  --bs-body-color: var(--dw-texto);
+  --bs-primary: var(--dw-azul-boton);
+  --bs-primary-rgb: 74, 104, 181;
+  --bs-link-color: var(--dw-azul-boton);
+  --bs-link-hover-color: #34508f;
+}
+html, body { height: 100%; }
+body { display: flex; flex-direction: column; background: var(--dw-fondo); font-family: var(--bs-body-font-family); }
+main { flex: 1 0 auto; }
+
+/* Barra superior fina */
+.dw-topbar { background: var(--dw-azul-claro); font-size: .8rem; font-style: italic; color: #3d5a80; padding: .35rem 0; }
+.dw-topbar a { color: inherit; text-decoration: none; }
+
+/* Encabezado con logo */
+.dw-header { background: var(--dw-azul-oscuro); padding: .9rem 0; }
+.dw-logo { height: 52px; }
+.dw-usuario { color: #fff; font-size: .9rem; }
+.dw-usuario small { color: var(--dw-azul-claro); display: block; line-height: 1.1; }
+
+/* Navegación */
+.dw-nav { background: var(--dw-azul); }
+.dw-nav .nav-link { color: #fff; font-weight: 700; font-size: .85rem; padding: .8rem 1rem; }
+.dw-nav .nav-link:hover, .dw-nav .nav-link.active { background: rgba(255,255,255,.18); color: #fff; }
+
+/* Títulos: cursiva con subrayado fino, como "About Us" / "Contact Us" */
+h1, h2, h3, .h1, .h2, .h3 { font-style: italic; font-weight: 700; }
+.dw-titulo { display: inline-block; padding-bottom: .35rem; border-bottom: 2px solid var(--dw-azul-claro); margin-bottom: 1.25rem; }
+
+/* Banda de bienvenida azul claro */
+.dw-banda { background: var(--dw-azul-claro); padding: 2.2rem 0; }
+.dw-banda h1 { color: #fff; font-weight: 400; margin: 0; text-shadow: 0 1px 2px rgba(0,0,0,.15); }
+.dw-banda p { margin: .25rem 0 0; color: #35557a; font-style: italic; }
+
+/* Botones */
+.btn-primary { --bs-btn-bg: var(--dw-azul-boton); --bs-btn-border-color: var(--dw-azul-boton);
+  --bs-btn-hover-bg: #3a57a0; --bs-btn-hover-border-color: #3a57a0; --bs-btn-active-bg: #34508f;
+  text-transform: uppercase; font-weight: 700; font-size: .8rem; letter-spacing: .03em; border-radius: 2px; }
+.btn-outline-primary, .btn-outline-secondary, .btn-outline-danger { border-radius: 2px; font-size: .8rem; }
+.btn-claro { background: #fff; color: var(--dw-texto); border: 1px solid #fff; text-transform: uppercase;
+  font-weight: 700; font-size: .8rem; letter-spacing: .03em; border-radius: 2px; padding: .7rem 1.4rem; }
+
+/* Tarjetas y tablas */
+.card { border: 1px solid #dfe5ee; border-radius: 2px; box-shadow: 0 1px 3px rgba(0,0,0,.06); }
+.table thead th { background: var(--dw-gris); color: var(--dw-azul-oscuro); font-size: .8rem; text-transform: uppercase; letter-spacing: .03em; }
+.form-control, .form-select { border-radius: 2px; border-color: #cfd8e6; }
+.form-control:focus, .form-select:focus { border-color: var(--dw-azul); box-shadow: 0 0 0 .2rem rgba(90,114,192,.2); }
+
+/* Login */
+.dw-login-fondo { background: var(--dw-azul-claro); flex: 1; display: flex; align-items: center; padding: 3rem 0; }
+.dw-login-fondo .card { border: 0; box-shadow: 0 6px 24px rgba(47,53,82,.18); }
+
+/* Módulos en inicio */
+.dw-modulo { display: flex; justify-content: space-between; align-items: center; padding: 1rem 1.25rem;
+  background: #fff; border: 1px solid #dfe5ee; border-left: 4px solid var(--dw-azul); margin-bottom: .6rem; }
+
+/* Pie */
+.dw-footer { background: var(--dw-azul-oscuro); color: #cfd6ea; padding: 1.5rem 0; font-size: .85rem; }
+.dw-footer a { color: var(--dw-azul-claro); }
+
+/* El fondo azul del login llega hasta el pie */
+main:has(.dw-login-fondo) { display: flex; flex-direction: column; }
