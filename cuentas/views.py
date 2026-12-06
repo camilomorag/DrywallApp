@@ -41,7 +41,7 @@ def _quedaria_sin_master(usuario, *, sigue_activo, sigue_master):
 
 @solo_master
 def usuarios_lista(request):
-    return render(request, "cuentas/usuarios_lista.html", {"usuarios": Usuario.objects.order_by("username")})
+    return render(request, "cuentas/usuarios_lista.html", {"usuarios": Usuario.objects.select_related("rol").order_by("username")})
 
 
 @solo_master
@@ -62,7 +62,7 @@ def usuario_editar(request, pk):
     form = UsuarioEditarForm(request.POST or None, instance=usuario)
     if form.is_valid():
         nuevo = form.save(commit=False)
-        sigue_master = nuevo.rol == Usuario.Rol.MASTER or nuevo.is_superuser
+        sigue_master = nuevo.rol_id == Usuario.Rol.MASTER or nuevo.is_superuser
         if era_master and not (nuevo.is_active and sigue_master) and not Usuario.objects.exclude(
             pk=usuario.pk
         ).filter(is_active=True).filter(Q(rol=Usuario.Rol.MASTER) | Q(is_superuser=True)).exists():

@@ -1,7 +1,7 @@
 {% extends "base.html" %}
 {% block title %}Permisos de {{ usuario.username }}{% endblock %}
 {% block content %}
-<h1 class="h3 dw-titulo">Permisos de {{ usuario.username }} <small class="text-muted">({{ usuario.get_rol_display }})</small></h1>
+<h1 class="h3 dw-titulo">Permisos de {{ usuario.username }} <small class="text-muted">({{ usuario.rol.nombre }})</small></h1>
 {% if usuario.es_master %}
   <div class="alert alert-info">Los Master tienen acceso total; esta matriz no les aplica.</div>
 {% endif %}

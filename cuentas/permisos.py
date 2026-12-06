@@ -51,8 +51,8 @@ def aplicar_permisos_por_defecto(usuario):
     """Reemplaza la matriz del usuario por la de su rol."""
     usuario.permisos.all().delete()
     PermisoModulo.objects.bulk_create(
-        PermisoModulo(usuario=usuario, modulo=m, nivel=n)
-        for m, n in PERMISOS_POR_ROL.get(usuario.rol, {}).items()
+        PermisoModulo(usuario=usuario, modulo=p.modulo, nivel=p.nivel)
+        for p in usuario.rol.permisos.all()
     )
 
 
@@ -108,7 +108,7 @@ def proyectos_visibles(usuario):
         return []
     if not usuario.is_authenticated:
         return Proyecto.objects.none()
-    if usuario.es_master or usuario.rol == "ADMINISTRADOR":
+    if usuario.es_master or usuario.rol_id == "ADMINISTRADOR":
         return Proyecto.objects.all()
     ids = Asignacion.objects.filter(usuario=usuario).values("proyecto_id")
     return Proyecto.objects.filter(pk__in=ids)
