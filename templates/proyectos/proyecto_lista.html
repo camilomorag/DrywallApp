@@ -1,4 +1,4 @@
-{% extends "proyectos/base_proyectos.html" %}
+﻿{% extends "proyectos/base_proyectos.html" %}
 
 {% block title %}Proyectos{% endblock %}
 
@@ -18,7 +18,7 @@
     <div class="col-md-6">
       <label for="id_q" class="form-label mb-1">Buscar</label>
       <input type="text" id="id_q" name="q" value="{{ busqueda }}" class="form-control"
-        placeholder="Nombre, edificio/dirección o cliente...">
+        placeholder="Nombre, edificio/direcciÃ³n o cliente...">
     </div>
     <div class="col-md-3">
       <label for="id_estado" class="form-label mb-1">Estado</label>
@@ -44,7 +44,7 @@
     <thead class="table-light">
       <tr>
         <th>Proyecto</th>
-        <th>Edificio / Dirección</th>
+        <th>Edificio / DirecciÃ³n</th>
         <th>Cliente</th>
         <th>Estado</th>
         <th>Umbral alerta</th>
@@ -60,8 +60,8 @@
             {{ proyecto.nombre }}
           </a>
         </td>
-        <td>{{ proyecto.direccion|default:"—" }}</td>
-        <td>{{ proyecto.cliente|default:"—" }}</td>
+        <td>{{ proyecto.direccion|default:"â€”" }}</td>
+        <td>{{ proyecto.cliente|default:"â€”" }}</td>
         <td>
           {% if proyecto.estado == "ACTIVO" %}
           <span class="badge text-bg-success">{{ proyecto.get_estado_display }}</span>
