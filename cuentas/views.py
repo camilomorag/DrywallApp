@@ -10,11 +10,32 @@ from .models import PermisoModulo, Usuario
 from .permisos import aplicar_permisos_por_defecto, nivel_de, solo_master
 from django.contrib.auth.decorators import login_required
 
+from django.db.models import ProtectedError, Q
 
 class IngresarView(LoginView):
     template_name = "cuentas/login.html"
     redirect_authenticated_user = True
 
+
+@solo_master
+@require_POST
+def usuario_eliminar(request, pk):
+    usuario = get_object_or_404(Usuario, pk=pk)
+    if usuario.pk == request.user.pk:
+        messages.error(request, "No puedes eliminar tu propio usuario.")
+    elif _quedaria_sin_master(usuario, sigue_activo=False, sigue_master=False):
+        messages.error(request, "No puedes eliminar al último Master activo.")
+    else:
+        nombre = usuario.username
+        try:
+            usuario.delete()
+            messages.success(request, f"Usuario {nombre} eliminado.")
+        except ProtectedError:
+            messages.error(
+                request,
+                f"{nombre} tiene registros asociados y no se puede eliminar. Desactívalo en su lugar.",
+            )
+    return redirect("cuentas:usuarios_lista")
 
 @login_required
 def inicio(request):
