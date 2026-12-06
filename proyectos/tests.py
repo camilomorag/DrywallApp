@@ -11,7 +11,7 @@ from .models import AsignacionSupervisor, Proyecto
 
 def crear_usuario(username, rol, **extra):
     usuario = Usuario.objects.create_user(
-        username, password="clave-segura-123", rol=rol, **extra)
+        username, password="clave-segura-123", rol_id=rol, **extra)
     aplicar_permisos_por_defecto(usuario)
     return usuario
 
