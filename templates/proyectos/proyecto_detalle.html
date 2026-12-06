@@ -1,0 +1,162 @@
+{% extends "proyectos/base_proyectos.html" %}
+
+{% block title %}{{ proyecto.nombre }}{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-start flex-wrap gap-2 mb-3">
+  <div>
+    <div class="d-flex align-items-center gap-2 mb-1">
+      <h1 class="h3 mb-0">{{ proyecto.nombre }}</h1>
+      {% if proyecto.estado == "ACTIVO" %}
+        <span class="badge text-bg-success">{{ proyecto.get_estado_display }}</span>
+      {% elif proyecto.estado == "PAUSADO" %}
+        <span class="badge text-bg-warning">{{ proyecto.get_estado_display }}</span>
+      {% else %}
+        <span class="badge text-bg-secondary">{{ proyecto.get_estado_display }}</span>
+      {% endif %}
+    </div>
+    <p class="text-muted mb-0">
+      {{ proyecto.edificio_direccion }}
+      {% if proyecto.cliente %} · Cliente: <strong>{{ proyecto.cliente }}</strong>{% endif %}
+      · Umbral de alerta: <strong>{{ proyecto.umbral_alerta }}%</strong>
+    </p>
+  </div>
+  <div class="d-flex gap-2">
+    <a href="{% url 'proyectos:lista' %}" class="btn btn-outline-secondary btn-sm">← Proyectos</a>
+    {% if puede_modificar %}
+    <a href="{% url 'proyectos:editar' proyecto.pk %}" class="btn btn-primary btn-sm">Editar proyecto</a>
+    {% endif %}
+  </div>
+</div>
+
+<!-- Pestañas preparadas para las siguientes tareas (T4, T6, T7, T8/T9) -->
+<ul class="nav nav-tabs mb-4">
+  <li class="nav-item">
+    <a class="nav-link {% if pestana_activa == 'resumen' %}active{% endif %}" href="?tab=resumen">Resumen y Supervisores</a>
+  </li>
+  <li class="nav-item">
+    <a class="nav-link {% if pestana_activa == 'presupuesto' %}active{% endif %}" href="?tab=presupuesto">Presupuesto</a>
+  </li>
+  <li class="nav-item">
+    <a class="nav-link {% if pestana_activa == 'asistencia' %}active{% endif %}" href="?tab=asistencia">Asistencia</a>
+  </li>
+  <li class="nav-item">
+    <a class="nav-link {% if pestana_activa == 'materiales' %}active{% endif %}" href="?tab=materiales">Materiales</a>
+  </li>
+  <li class="nav-item">
+    <a class="nav-link {% if pestana_activa == 'costos' %}active{% endif %}" href="?tab=costos">Costos</a>
+  </li>
+</ul>
+
+{% if pestana_activa == "resumen" %}
+<div class="row g-4">
+  <div class="col-lg-5">
+    <div class="card shadow-sm h-100">
+      <div class="card-header fw-semibold">Información general</div>
+      <div class="card-body">
+        <dl class="row mb-0">
+          <dt class="col-sm-5 text-muted">Nombre</dt>
+          <dd class="col-sm-7">{{ proyecto.nombre }}</dd>
+
+          <dt class="col-sm-5 text-muted">Edificio / Dirección</dt>
+          <dd class="col-sm-7">{{ proyecto.edificio_direccion }}</dd>
+
+          <dt class="col-sm-5 text-muted">Cliente</dt>
+          <dd class="col-sm-7">{{ proyecto.cliente|default:"No especificado" }}</dd>
+
+          <dt class="col-sm-5 text-muted">Estado</dt>
+          <dd class="col-sm-7">{{ proyecto.get_estado_display }}</dd>
+
+          <dt class="col-sm-5 text-muted">Umbral de alerta</dt>
+          <dd class="col-sm-7">{{ proyecto.umbral_alerta }}%</dd>
+
+          <dt class="col-sm-5 text-muted">Creado</dt>
+          <dd class="col-sm-7">{{ proyecto.creado_en|date:"d/m/Y H:i" }}</dd>
+        </dl>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-lg-7">
+    <div class="card shadow-sm h-100">
+      <div class="card-header fw-semibold">Supervisores asignados</div>
+      <div class="card-body">
+        {% if asignaciones %}
+        <ul class="list-group list-group-flush mb-3">
+          {% for asig in asignaciones %}
+          <li class="list-group-item d-flex justify-content-between align-items-center px-0">
+            <div>
+              <div class="fw-semibold">{{ asig.usuario }}</div>
+              <small class="text-muted">{{ asig.usuario.username }}{% if asig.usuario.email %} · {{ asig.usuario.email }}{% endif %}</small>
+            </div>
+            {% if puede_modificar %}
+            <form method="post" action="{% url 'proyectos:quitar_supervisor' proyecto.pk asig.pk %}">
+              {% csrf_token %}
+              <button type="submit" class="btn btn-sm btn-outline-danger">Quitar</button>
+            </form>
+            {% endif %}
+          </li>
+          {% endfor %}
+        </ul>
+        {% else %}
+        <p class="text-muted">Este proyecto todavía no tiene supervisores asignados.</p>
+        {% endif %}
+
+        {% if puede_modificar and form_supervisor %}
+          {% if form_supervisor.fields.usuario.queryset.exists %}
+          <form method="post" action="{% url 'proyectos:asignar_supervisor' proyecto.pk %}" class="row g-2 align-items-end pt-2 border-top">
+            {% csrf_token %}
+            <div class="col-sm-8">
+              <label for="{{ form_supervisor.usuario.id_for_label }}" class="form-label small fw-semibold mb-1">
+                {{ form_supervisor.usuario.label }}
+              </label>
+              {{ form_supervisor.usuario }}
+            </div>
+            <div class="col-sm-4">
+              <button type="submit" class="btn btn-primary w-100">Asignar</button>
+            </div>
+          </form>
+          {% else %}
+          <div class="text-muted small pt-2 border-top">
+            Todos los supervisores activos ya están asignados a este proyecto.
+          </div>
+          {% endif %}
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</div>
+
+{% elif pestana_activa == "presupuesto" %}
+<div class="card shadow-sm">
+  <div class="card-body text-center py-5">
+    <h2 class="h5">Presupuesto aprobado</h2>
+    <p class="text-muted mb-0">Aquí se conectará la importación de Excel y el detalle de materiales y mano de obra presupuestados (T4).</p>
+  </div>
+</div>
+
+{% elif pestana_activa == "asistencia" %}
+<div class="card shadow-sm">
+  <div class="card-body text-center py-5">
+    <h2 class="h5">Registro diario de asistencia</h2>
+    <p class="text-muted mb-0">Aquí se conectará el control de entrada/salida de trabajadores y el acumulado de horas (T6).</p>
+  </div>
+</div>
+
+{% elif pestana_activa == "materiales" %}
+<div class="card shadow-sm">
+  <div class="card-body text-center py-5">
+    <h2 class="h5">Materiales recibidos</h2>
+    <p class="text-muted mb-0">Aquí se conectará el registro de entregas en bodega u obra y el contraste contra presupuesto (T7).</p>
+  </div>
+</div>
+
+{% elif pestana_activa == "costos" %}
+<div class="card shadow-sm">
+  <div class="card-body text-center py-5">
+    <h2 class="h5">Facturas y costos reales</h2>
+    <p class="text-muted mb-0">Aquí se conectarán las facturas de proveedores, pagos de mano de obra y el gasto real vs. presupuesto (T8/T9).</p>
+  </div>
+</div>
+{% endif %}
+{% endblock %}

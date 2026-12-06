@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+
+{% block nav_extra %}
+<li class="nav-item">
+  <a class="nav-link {% if request.resolver_match.app_name == 'proyectos' %}active{% endif %}" href="{% url 'proyectos:lista' %}">
+    Proyectos
+  </a>
+</li>
+{% endblock %}
