@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block title %}Factura {{ factura.numero }}{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h1 class="h3 dw-titulo mb-0">Factura {{ factura.numero }}</h1>
+  <div class="d-flex gap-2">
+    <a class="btn btn-outline-secondary" href="{% url 'finanzas:factura_lista' %}">Volver</a>
+    <a class="btn btn-outline-primary" href="{% url 'finanzas:factura_editar' factura.pk %}">Editar</a>
+    <form method="post" action="{% url 'finanzas:factura_eliminar' factura.pk %}" data-confirm="¿Eliminar esta factura y sus ítems? Esta acción no se puede deshacer.">{% csrf_token %}
+      <button class="btn btn-outline-danger">Eliminar</button></form>
+  </div>
+</div>
+
+<div class="card card-body shadow-sm mb-3">
+  <dl class="row mb-0">
+    <dt class="col-sm-3">Proyecto</dt><dd class="col-sm-9">{{ factura.proyecto }}</dd>
+    <dt class="col-sm-3">Proveedor</dt><dd class="col-sm-9">{{ factura.proveedor }}</dd>
+    <dt class="col-sm-3">Fecha</dt><dd class="col-sm-9">{{ factura.fecha|date:"d/m/Y" }}</dd>
+    <dt class="col-sm-3">Archivo</dt><dd class="col-sm-9">{% if factura.archivo %}<a href="{{ factura.archivo.url }}" target="_blank" rel="noopener">Ver factura</a>{% else %}<span class="text-muted">Sin archivo</span>{% endif %}</dd>
+    <dt class="col-sm-3">Total</dt><dd class="col-sm-9 fw-bold">{{ factura.total|floatformat:"2g" }}</dd>
+  </dl>
+</div>
+
+<table class="table table-striped bg-white align-middle">
+  <thead><tr><th>Ítem</th><th class="text-end">Cantidad</th><th class="text-end">Precio unit.</th><th class="text-end">Presupuestado</th><th>Estado del precio</th><th class="text-end">Total</th></tr></thead>
+  <tbody>
+  {% for fila in items %}
+    <tr>
+      <td>{{ fila.item.descripcion }}{% if not fila.item.material %} <span class="badge text-bg-secondary">Fuera de presupuesto</span>{% endif %}</td>
+      <td class="text-end">{{ fila.item.cantidad|floatformat:"2g" }}</td>
+      <td class="text-end">{{ fila.item.precio_unitario|floatformat:"2g" }}</td>
+      <td class="text-end">{% if fila.comp %}{{ fila.comp.presupuestado|floatformat:"2g" }}{% else %}—{% endif %}</td>
+      <td>{% include "finanzas/_semaforo.html" with estado=fila.comp.estado %}</td>
+      <td class="text-end">{{ fila.item.total|floatformat:"2g" }}</td>
+    </tr>
+  {% endfor %}
+  </tbody>
+</table>
+<p><a href="{% url 'finanzas:comparacion_precios' %}?proyecto={{ factura.proyecto.pk }}">Ver precio real vs. presupuestado del proyecto</a></p>
+{% endblock %}

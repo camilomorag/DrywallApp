@@ -1,4 +1,4 @@
-{% load static %}{# Plantilla base con el tema del cliente. Los demás módulos solo necesitan {% extends "base.html" %} y {% block content %}. #}
+{% load static finanzas_tags %}{# Plantilla base con el tema del cliente. Los demás módulos solo necesitan {% extends "base.html" %} y {% block content %}. #}
 <!doctype html>
 <html lang="es">
 <head>
@@ -34,6 +34,12 @@
   {% if user.es_master %}
   <li class="nav-item"><a class="nav-link {% if 'usuario' in request.resolver_match.url_name %}active{% endif %}" href="{% url 'cuentas:usuarios_lista' %}">Usuarios</a></li>
   {% endif %}
+  {% puede_finanzas as ver_finanzas %}
+  {% if ver_finanzas %}
+  <li class="nav-item"><a class="nav-link {% if request.resolver_match.app_name == 'finanzas' and 'factura' in request.resolver_match.url_name %}active{% endif %}" href="{% url 'finanzas:factura_lista' %}">Facturas</a></li>
+  <li class="nav-item"><a class="nav-link {% if request.resolver_match.app_name == 'finanzas' and 'proveedor' in request.resolver_match.url_name %}active{% endif %}" href="{% url 'finanzas:proveedor_lista' %}">Proveedores</a></li>
+  <li class="nav-item"><a class="nav-link {% if request.resolver_match.url_name == 'comparacion_precios' %}active{% endif %}" href="{% url 'finanzas:comparacion_precios' %}">Precios vs. presupuesto</a></li>
+  {% endif %}
   {% block nav_extra %}{% endblock %}
 </ul></div></nav>
 {% endif %}
@@ -52,5 +58,32 @@
   <span>© Diaza Drywall Systems Corp · Sistema interno de control de presupuesto</span>
   <span>10871 SW 188 St, Miami, FL 33157</span>
 </div></footer>
+</body>
+<dialog id="dw-confirm">
+  <form method="dialog">
+    <h2 class="h5 dw-titulo mb-2">Confirmar acción</h2>
+    <p id="dw-confirm-texto" class="mb-4"></p>
+    <div class="d-flex justify-content-end gap-2">
+      <button value="cancel" class="btn btn-outline-secondary">Cancelar</button>
+      <button value="ok" class="btn btn-danger">Sí, eliminar</button>
+    </div>
+  </form>
+</dialog>
+<style>
+  #dw-confirm { border: 0; border-radius: .5rem; padding: 1.5rem; max-width: 420px; width: 90%; box-shadow: 0 10px 40px rgba(0,0,0,.35); }
+  #dw-confirm::backdrop { background: rgba(15, 20, 40, .6); }
+</style>
+<script>
+  document.addEventListener('submit', function (e) {
+    var f = e.target, msg = f.dataset.confirm;
+    if (!msg) return;
+    e.preventDefault();
+    var d = document.getElementById('dw-confirm');
+    document.getElementById('dw-confirm-texto').textContent = msg;
+    d.returnValue = '';
+    d.onclose = function () { if (d.returnValue === 'ok') f.submit(); };
+    d.showModal();
+  });
+</script>
 </body>
 </html>
