@@ -19,13 +19,13 @@ class Command(BaseCommand):
         if not settings.DEBUG:
             raise CommandError("Este comando solo se puede usar con DEBUG=True.")
         for username, rol in USUARIOS:
-            usuario, _ = Usuario.objects.get_or_create(username=username, defaults={"rol": rol})
-            usuario.rol = rol
+            usuario, _ = Usuario.objects.get_or_create(username=username, defaults={"rol_id": rol})
+            usuario.rol_id = rol
             usuario.is_active = True
             if rol == Usuario.Rol.MASTER:
                 usuario.is_staff = usuario.is_superuser = True
             usuario.set_password(PASSWORD_DEMO)
             usuario.save()
             aplicar_permisos_por_defecto(usuario)
-            self.stdout.write(f"  {username} / {PASSWORD_DEMO}  ({usuario.get_rol_display()})")
+            self.stdout.write(f"  {username} / {PASSWORD_DEMO}  ({usuario.rol.nombre})")
         self.stdout.write(self.style.SUCCESS("Usuarios de prueba listos."))

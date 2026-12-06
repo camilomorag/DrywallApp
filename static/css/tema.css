@@ -72,3 +72,15 @@ h1, h2, h3, .h1, .h2, .h3 { font-style: italic; font-weight: 700; }
 
 /* El fondo azul del login llega hasta el pie */
 main:has(.dw-login-fondo) { display: flex; flex-direction: column; }
+
+/* Formularios generados con {{ form.as_p }} (centrados) */
+form.card { margin-left: auto; margin-right: auto; }
+h1.dw-titulo:has(+ form.card) { display: table; margin-left: auto; margin-right: auto; }
+form.card p { margin-bottom: 1rem; }
+form.card p label { display: block; font-weight: 700; margin-bottom: .25rem; }
+form.card p:has(input[type=checkbox]) label { display: inline-block; margin-right: .5rem; }
+form.card p input:not([type=checkbox]):not([type=radio]):not([type=hidden]),
+form.card p select { display: block; width: 100%; padding: .5rem .75rem; border: 1px solid #cfd8e6; border-radius: 2px; background: #fff; font: inherit; }
+form.card p input:focus, form.card p select:focus { outline: 0; border-color: var(--dw-azul); box-shadow: 0 0 0 .2rem rgba(90,114,192,.2); }
+form.card .helptext { display: block; margin-top: .25rem; font-size: .85rem; color: #6c757d; }
+form.card .helptext ul { margin: .25rem 0 0; padding-left: 1.2rem; }

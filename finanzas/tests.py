@@ -21,7 +21,7 @@ D = Decimal
 
 
 def _usuario(username, rol, **extra):
-    u = Usuario.objects.create_user(username, password="x", rol=rol, **extra)
+    u = Usuario.objects.create_user(username, password="x", rol_id=rol, **extra)
     aplicar_permisos_por_defecto(u)
     return u
 

@@ -3,7 +3,7 @@
 {% block banda %}
 <div class="dw-banda"><div class="container">
   <h1>Hola, {{ user.first_name|default:user.username }}</h1>
-  <p>Tu rol: {{ user.get_rol_display }}</p>
+  <p>Tu rol: {{ user.rol.nombre }}</p>
 </div></div>
 {% endblock %}
 {% block content %}

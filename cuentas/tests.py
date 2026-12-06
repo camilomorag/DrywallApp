@@ -12,7 +12,7 @@ C, M = PermisoModulo.Nivel.CONSULTA, PermisoModulo.Nivel.MODIFICACION
 
 
 def crear(username, rol, **kw):
-    u = Usuario.objects.create_user(username, password="clave-segura-123", rol=rol, **kw)
+    u = Usuario.objects.create_user(username, password="clave-segura-123", rol_id=rol, **kw)
     aplicar_permisos_por_defecto(u)
     return u
 
@@ -142,7 +142,7 @@ class PanelTests(TestCase):
                              {"rol": "SUPERVISOR", "is_active": "on"})
         self.assertEqual(r.status_code, 200)
         self.master.refresh_from_db()
-        self.assertEqual(self.master.rol, "MASTER")
+        self.assertEqual(self.master.rol_id, "MASTER")
 
     def test_puede_desactivar_master_si_hay_otro(self):
         otro = crear("master2", Usuario.Rol.MASTER)
