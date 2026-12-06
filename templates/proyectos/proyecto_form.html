@@ -5,7 +5,8 @@
 {% block content %}
 <div class="d-flex justify-content-between align-items-center mb-4">
   <h1 class="h3 mb-0">{{ titulo }}</h1>
-  <a href="{% if proyecto %}{% url 'proyectos:detalle' proyecto.pk %}{% else %}{% url 'proyectos:lista' %}{% endif %}" class="btn btn-outline-secondary btn-sm">
+  <a href="{% if proyecto %}{% url 'proyectos:detalle' proyecto.pk %}{% else %}{% url 'proyectos:lista' %}{% endif %}"
+    class="btn btn-outline-secondary btn-sm">
     ← Volver
   </a>
 </div>
@@ -37,10 +38,11 @@
         </div>
 
         <div class="col-12">
-          <label for="{{ form.edificio_direccion.id_for_label }}" class="form-label fw-semibold">{{ form.edificio_direccion.label }}</label>
-          {{ form.edificio_direccion }}
-          {% if form.edificio_direccion.errors %}
-          <div class="text-danger small mt-1">{{ form.edificio_direccion.errors|join:", " }}</div>
+          <label for="{{ form.direccion.id_for_label }}" class="form-label fw-semibold">{{ form.direccion.label
+            }}</label>
+          {{ form.direccion }}
+          {% if form.direccion.errors %}
+          <div class="text-danger small mt-1">{{ form.direccion.errors|join:", " }}</div>
           {% endif %}
         </div>
 
@@ -53,7 +55,8 @@
         </div>
 
         <div class="col-md-6">
-          <label for="{{ form.umbral_alerta.id_for_label }}" class="form-label fw-semibold">{{ form.umbral_alerta.label }}</label>
+          <label for="{{ form.umbral_alerta.id_for_label }}" class="form-label fw-semibold">{{ form.umbral_alerta.label
+            }}</label>
           <div class="input-group">
             {{ form.umbral_alerta }}
             <span class="input-group-text">%</span>
@@ -68,14 +71,14 @@
           <label class="form-label fw-semibold">{{ form.supervisores.label }}</label>
           <div class="border rounded p-3 bg-light">
             {% if form.supervisores.field.queryset.exists %}
-              {% for checkbox in form.supervisores %}
-              <div class="form-check">
-                {{ checkbox.tag }}
-                <label class="form-check-label" for="{{ checkbox.id_for_label }}">{{ checkbox.choice_label }}</label>
-              </div>
-              {% endfor %}
+            {% for checkbox in form.supervisores %}
+            <div class="form-check">
+              {{ checkbox.tag }}
+              <label class="form-check-label" for="{{ checkbox.id_for_label }}">{{ checkbox.choice_label }}</label>
+            </div>
+            {% endfor %}
             {% else %}
-              <p class="text-muted small mb-0">No hay usuarios activos con rol Supervisor registrados todavía.</p>
+            <p class="text-muted small mb-0">No hay usuarios activos con rol Supervisor registrados todavía.</p>
             {% endif %}
           </div>
           <div class="form-text">{{ form.supervisores.help_text }}</div>
@@ -86,7 +89,8 @@
       </div>
 
       <div class="d-flex justify-content-end gap-2 mt-4">
-        <a href="{% if proyecto %}{% url 'proyectos:detalle' proyecto.pk %}{% else %}{% url 'proyectos:lista' %}{% endif %}" class="btn btn-outline-secondary">
+        <a href="{% if proyecto %}{% url 'proyectos:detalle' proyecto.pk %}{% else %}{% url 'proyectos:lista' %}{% endif %}"
+          class="btn btn-outline-secondary">
           Cancelar
         </a>
         <button type="submit" class="btn btn-primary">Guardar proyecto</button>

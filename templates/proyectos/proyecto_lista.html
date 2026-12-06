@@ -17,21 +17,15 @@
   <div class="row g-2 align-items-end">
     <div class="col-md-6">
       <label for="id_q" class="form-label mb-1">Buscar</label>
-      <input
-        type="text"
-        id="id_q"
-        name="q"
-        value="{{ busqueda }}"
-        class="form-control"
-        placeholder="Nombre, edificio/dirección o cliente..."
-      >
+      <input type="text" id="id_q" name="q" value="{{ busqueda }}" class="form-control"
+        placeholder="Nombre, edificio/dirección o cliente...">
     </div>
     <div class="col-md-3">
       <label for="id_estado" class="form-label mb-1">Estado</label>
       <select id="id_estado" name="estado" class="form-select">
         <option value="">Todos los estados</option>
         {% for valor, etiqueta in estados %}
-        <option value="{{ valor }}" {% if estado_actual == valor %}selected{% endif %}>{{ etiqueta }}</option>
+        <option value="{{ valor }}" {% if estado_actual==valor %}selected{% endif %}>{{ etiqueta }}</option>
         {% endfor %}
       </select>
     </div>
@@ -66,23 +60,23 @@
             {{ proyecto.nombre }}
           </a>
         </td>
-        <td>{{ proyecto.edificio_direccion }}</td>
+        <td>{{ proyecto.direccion|default:"—" }}</td>
         <td>{{ proyecto.cliente|default:"—" }}</td>
         <td>
           {% if proyecto.estado == "ACTIVO" %}
-            <span class="badge text-bg-success">{{ proyecto.get_estado_display }}</span>
+          <span class="badge text-bg-success">{{ proyecto.get_estado_display }}</span>
           {% elif proyecto.estado == "PAUSADO" %}
-            <span class="badge text-bg-warning">{{ proyecto.get_estado_display }}</span>
+          <span class="badge text-bg-warning">{{ proyecto.get_estado_display }}</span>
           {% else %}
-            <span class="badge text-bg-secondary">{{ proyecto.get_estado_display }}</span>
+          <span class="badge text-bg-secondary">{{ proyecto.get_estado_display }}</span>
           {% endif %}
         </td>
         <td>{{ proyecto.umbral_alerta }}%</td>
         <td>
           {% for asig in proyecto.asignaciones_supervisor.all %}
-            <span class="badge text-bg-light border text-dark">{{ asig.usuario }}</span>
+          <span class="badge text-bg-light border text-dark">{{ asig.usuario }}</span>
           {% empty %}
-            <span class="text-muted small">Sin asignar</span>
+          <span class="text-muted small">Sin asignar</span>
           {% endfor %}
         </td>
         <td class="text-end text-nowrap">

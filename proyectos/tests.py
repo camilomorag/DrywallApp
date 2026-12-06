@@ -27,14 +27,14 @@ class ProyectosCrudTests(TestCase):
 
         self.proyecto_a = Proyecto.objects.create(
             nombre="Torre Norte",
-            edificio_direccion="100 Main St, Miami",
+            direccion="100 Main St, Miami",
             cliente="Inmobiliaria A",
             estado=Proyecto.Estado.ACTIVO,
             umbral_alerta=Decimal("85.00"),
         )
         self.proyecto_b = Proyecto.objects.create(
             nombre="Edificio Sur",
-            edificio_direccion="200 Ocean Dr, Miami",
+            direccion="200 Ocean Dr, Miami",
             cliente="Constructora B",
             estado=Proyecto.Estado.PAUSADO,
             umbral_alerta=Decimal("90.00"),
@@ -54,7 +54,6 @@ class ProyectosCrudTests(TestCase):
         self.assertContains(resp, "Torre Norte")
         self.assertNotContains(resp, "Edificio Sur")
 
-        # Puede ver detalle del asignado, pero no del no asignado
         self.assertEqual(self.client.get(
             reverse("proyectos:detalle", args=[self.proyecto_a.pk])).status_code, 200)
         self.assertEqual(self.client.get(
@@ -73,7 +72,7 @@ class ProyectosCrudTests(TestCase):
             reverse("proyectos:crear"),
             {
                 "nombre": "Plaza Central",
-                "edificio_direccion": "500 Brickell Ave",
+                "direccion": "500 Brickell Ave",
                 "cliente": "Grupo Coral",
                 "estado": Proyecto.Estado.ACTIVO,
                 "umbral_alerta": "88.50",

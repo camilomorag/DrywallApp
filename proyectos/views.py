@@ -26,7 +26,7 @@ def proyecto_lista(request):
     if busqueda:
         proyectos = proyectos.filter(
             Q(nombre__icontains=busqueda)
-            | Q(edificio_direccion__icontains=busqueda)
+            | Q(direccion__icontains=busqueda)
             | Q(cliente__icontains=busqueda)
         )
     if estado in Proyecto.Estado.values:

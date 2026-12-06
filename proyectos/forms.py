@@ -16,11 +16,10 @@ class ProyectoForm(forms.ModelForm):
 
     class Meta:
         model = Proyecto
-        fields = ("nombre", "edificio_direccion",
-                  "cliente", "estado", "umbral_alerta")
+        fields = ("nombre", "direccion", "cliente", "estado", "umbral_alerta")
         widgets = {
             "nombre": forms.TextInput(attrs={"class": "form-control", "placeholder": "Ej. Torre Mirador Fase 2"}),
-            "edificio_direccion": forms.TextInput(
+            "direccion": forms.TextInput(
                 attrs={"class": "form-control",
                        "placeholder": "Ej. 10871 SW 188 St, Miami, FL"}
             ),

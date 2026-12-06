@@ -10,10 +10,10 @@ class AsignacionSupervisorInline(admin.TabularInline):
 
 @admin.register(Proyecto)
 class ProyectoAdmin(admin.ModelAdmin):
-    list_display = ("nombre", "edificio_direccion", "cliente",
+    list_display = ("nombre", "direccion", "cliente",
                     "estado", "umbral_alerta", "creado_en")
     list_filter = ("estado",)
-    search_fields = ("nombre", "edificio_direccion", "cliente")
+    search_fields = ("nombre", "direccion", "cliente")
     inlines = [AsignacionSupervisorInline]
 
 
