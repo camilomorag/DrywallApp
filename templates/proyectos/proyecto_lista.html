@@ -25,7 +25,7 @@
       <select id="id_estado" name="estado" class="form-select">
         <option value="">Todos los estados</option>
         {% for valor, etiqueta in estados %}
-        <option value="{{ valor }}" {% if estado_actual==valor %}selected{% endif %}>{{ etiqueta }}</option>
+        <option value="{{ valor }}" {% if estado_actual == valor %}selected{% endif %}>{{ etiqueta }}</option>
         {% endfor %}
       </select>
     </div>
