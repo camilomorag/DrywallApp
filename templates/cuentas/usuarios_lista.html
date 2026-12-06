@@ -18,6 +18,11 @@
         <a class="btn btn-sm btn-outline-secondary" href="{% url 'cuentas:usuario_password' u.pk %}">Contraseña</a>
         <form class="d-inline" method="post" action="{% url 'cuentas:usuario_toggle' u.pk %}">{% csrf_token %}
           <button class="btn btn-sm btn-outline-danger">{% if u.is_active %}Desactivar{% else %}Activar{% endif %}</button></form>
+        <form method="post" action="{% url 'cuentas:usuario_eliminar' u.pk %}" class="d-inline"
+      data-confirm="¿Eliminar a {{ u.username }}? Esta acción no se puede deshacer.">
+  {% csrf_token %}
+  <button class="btn btn-sm btn-outline-danger">Eliminar</button>
+</form>
       </td>
     </tr>
   {% endfor %}
