@@ -63,16 +63,20 @@
         {% if r.anulada %}<div class="small text-danger">Anulada: {{ r.motivo_anulacion }} ({{ r.anulada_en|date:"d/m/Y H:i" }}{% if r.anulada_por %} · {{ r.anulada_por }}{% endif %})</div>{% endif %}
       </td>
       <td>{{ r.registrado_por|default:"—" }}</td>
-      <td class="text-end" style="min-width:230px">
+      <td style="min-width:240px">
         {% if puede_modificar and not r.anulada %}
-        <a class="btn btn-sm btn-outline-primary" href="{% url 'operaciones:recepcion_editar' r.pk %}">Editar</a>
-        <details class="mt-2 text-start">
-          <summary class="small text-danger" style="cursor:pointer">Anular</summary>
-          <form method="post" action="{% url 'operaciones:recepcion_anular' r.pk %}" class="mt-2">{% csrf_token %}
-            <textarea name="motivo" rows="2" maxlength="300" class="form-control form-control-sm mb-1" placeholder="Motivo (obligatorio)" required></textarea>
-            <button class="btn btn-sm btn-danger">Confirmar anulación</button>
-          </form>
-        </details>
+        <div class="d-flex flex-column align-items-end gap-1">
+          <div class="d-flex gap-2 align-items-center">
+            <a class="btn btn-sm btn-outline-primary" href="{% url 'operaciones:recepcion_editar' r.pk %}">Editar</a>
+            <button class="btn btn-sm btn-outline-danger" type="button" data-bs-toggle="collapse" data-bs-target="#anular-{{ r.pk }}">Anular</button>
+          </div>
+          <div class="collapse w-100" id="anular-{{ r.pk }}">
+            <form method="post" action="{% url 'operaciones:recepcion_anular' r.pk %}" class="mt-2">{% csrf_token %}
+              <textarea name="motivo" rows="2" maxlength="300" class="form-control form-control-sm mb-1" placeholder="Motivo (obligatorio)" required></textarea>
+              <button class="btn btn-sm btn-danger">Confirmar anulación</button>
+            </form>
+          </div>
+        </div>
         {% endif %}
       </td>
     </tr>
