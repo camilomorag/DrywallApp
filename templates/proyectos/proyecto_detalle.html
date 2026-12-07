@@ -162,8 +162,8 @@
 <div class="card shadow-sm">
   <div class="card-body text-center py-5">
     <h2 class="h5">Facturas y costos reales</h2>
-    <p class="text-muted mb-0">Aquí se conectarán las facturas de proveedores, pagos de mano de obra y el gasto real vs.
-      presupuesto (T8/T9).</p>
+    <p class="text-muted mb-3">Presupuesto vs. gasto real, pagos de mano de obra y semáforo por rubro.</p>
+    <a class="btn btn-primary" href="{% url 'finanzas:costos_proyecto' proyecto.pk %}">Ver costos del proyecto</a>
   </div>
 </div>
 {% endif %}
