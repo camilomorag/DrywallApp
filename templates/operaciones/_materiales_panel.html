@@ -1,0 +1,84 @@
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h2 class="h5 mb-0">Contraste contra presupuesto</h2>
+  {% if puede_modificar %}
+  <a class="btn btn-primary btn-sm" href="{% url 'operaciones:recepcion_crear' %}?proyecto={{ proyecto.pk }}">Registrar materiales recibidos</a>
+  {% endif %}
+</div>
+
+<div class="table-responsive mb-4">
+<table class="table bg-white align-middle">
+  <thead><tr>
+    <th>Material</th><th>Unidad</th><th class="text-end">Presupuestado</th><th class="text-end">Recibido</th>
+    <th class="text-end">Faltante</th><th class="text-end">Excedente</th><th>Estado</th>
+  </tr></thead>
+  <tbody>
+  {% for f in contraste %}
+    <tr {% if f.estado == "rojo" %}class="table-danger"{% endif %}>
+      <td>{{ f.material.codigo }} · {{ f.material.descripcion }}</td>
+      <td>{{ f.material.unidad }}</td>
+      <td class="text-end">{{ f.presupuestado|floatformat:"2g" }}</td>
+      <td class="text-end">{{ f.real|floatformat:"2g" }}</td>
+      <td class="text-end">{{ f.faltante|floatformat:"2g" }}</td>
+      <td class="text-end fw-semibold">{{ f.excedente|floatformat:"2g" }}</td>
+      <td>
+        {% if f.estado == "rojo" %}<span class="badge text-bg-danger">Excedido</span>
+        {% elif f.estado == "amarillo" %}<span class="badge text-bg-warning">Cerca del límite</span>
+        {% elif f.estado == "verde" %}<span class="badge text-bg-success">En rango</span>
+        {% else %}<span class="badge text-bg-secondary">Sin datos</span>{% endif %}
+      </td>
+    </tr>
+  {% empty %}
+    <tr><td colspan="7" class="text-center text-muted py-4">Este proyecto no tiene materiales presupuestados.</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+</div>
+
+<h2 class="h5">Recibido fuera de presupuesto</h2>
+{% if fuera %}
+<div class="alert alert-warning py-2">Estos ítems llegaron sin estar en el presupuesto aprobado.</div>
+<table class="table table-sm bg-white mb-4">
+  <thead><tr><th>Fecha</th><th>Descripción</th><th class="text-end">Cantidad</th></tr></thead>
+  <tbody>
+  {% for i in fuera %}
+    <tr class="table-warning"><td>{{ i.recepcion.fecha|date:"d/m/Y" }}</td><td>{{ i.descripcion }}</td><td class="text-end">{{ i.cantidad|floatformat:"2g" }}</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% else %}
+<p class="text-muted mb-4">No hay ítems recibidos fuera de presupuesto.</p>
+{% endif %}
+
+<h2 class="h5">Historial de recepciones</h2>
+<div class="table-responsive">
+<table class="table bg-white align-middle">
+  <thead><tr><th>Fecha</th><th>Lugar</th><th>Ítems</th><th>Registró</th><th></th></tr></thead>
+  <tbody>
+  {% for r in recepciones %}
+    <tr {% if r.anulada %}class="text-muted"{% endif %}>
+      <td>{{ r.fecha|date:"d/m/Y" }}</td>
+      <td>{{ r.get_lugar_display }}</td>
+      <td>
+        {% for it in r.items.all %}<div {% if r.anulada %}class="text-decoration-line-through"{% endif %}>{{ it.descripcion }} × {{ it.cantidad|floatformat:"2g" }}</div>{% endfor %}
+        {% if r.anulada %}<div class="small text-danger">Anulada: {{ r.motivo_anulacion }} ({{ r.anulada_en|date:"d/m/Y H:i" }}{% if r.anulada_por %} · {{ r.anulada_por }}{% endif %})</div>{% endif %}
+      </td>
+      <td>{{ r.registrado_por|default:"—" }}</td>
+      <td class="text-end" style="min-width:230px">
+        {% if puede_modificar and not r.anulada %}
+        <a class="btn btn-sm btn-outline-primary" href="{% url 'operaciones:recepcion_editar' r.pk %}">Editar</a>
+        <details class="mt-2 text-start">
+          <summary class="small text-danger" style="cursor:pointer">Anular</summary>
+          <form method="post" action="{% url 'operaciones:recepcion_anular' r.pk %}" class="mt-2">{% csrf_token %}
+            <textarea name="motivo" rows="2" maxlength="300" class="form-control form-control-sm mb-1" placeholder="Motivo (obligatorio)" required></textarea>
+            <button class="btn btn-sm btn-danger">Confirmar anulación</button>
+          </form>
+        </details>
+        {% endif %}
+      </td>
+    </tr>
+  {% empty %}
+    <tr><td colspan="5" class="text-center text-muted py-4">Todavía no se han registrado recepciones.</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+</div>
