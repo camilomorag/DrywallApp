@@ -1,3 +1,8 @@
 from django.contrib import admin
 
-# Register your models here.
+from .models import Asistencia, RecepcionItem, RecepcionMaterial, Trabajador
+
+admin.site.register(Trabajador)
+admin.site.register(Asistencia)
+admin.site.register(RecepcionMaterial)
+admin.site.register(RecepcionItem)

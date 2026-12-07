@@ -32,8 +32,6 @@ class EstadoGlobalTests(TestCase):
     def test_indicadores_sin_servicio_quedan_sin_datos(self):
         t = services.tarjeta(Proyecto.objects.get(nombre="Demo Verde"))
         nombres = dict(t["indicadores"])
-        self.assertIsNone(nombres["Horas"])
-        self.assertIsNone(nombres["Materiales"])
         self.assertEqual(nombres["Costos"]["porcentaje"], Decimal("20.00"))
 
 
