@@ -10,6 +10,7 @@ urlpatterns = [
     path('cuentas/', include('cuentas.urls')),
     path('proyectos/', include('proyectos.urls')),
     path('finanzas/', include('finanzas.urls')),
+    path("dashboard/", include("dashboard.urls")),
 ]
 
 # Los archivos subidos (facturas) solo se sirven así en desarrollo.

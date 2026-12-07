@@ -43,7 +43,10 @@ INSTALLED_APPS = [
     'proyectos',
     'operaciones',
     'finanzas',
+    'dashboard'
 ]
+
+
 
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
