@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block title %}Dashboard · {{ proyecto }}{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h1 class="h3 dw-titulo mb-0">{{ proyecto }} {% include "finanzas/_semaforo.html" with estado=estado %}</h1>
+  <a class="btn btn-outline-secondary" href="{% url 'dashboard:home' %}">← Dashboard</a>
+</div>
+<div class="card shadow-sm mb-4"><div class="card-body">
+  {% for nombre, ind in indicadores %}{% include "dashboard/_barra.html" with nombre=nombre ind=ind %}{% endfor %}
+</div></div>
+
+<h2 class="h5 dw-titulo">Materiales</h2>
+{% if materiales is None %}
+<p class="text-muted">El registro de recepciones (T7) aún no está disponible.</p>
+{% else %}
+<table class="table bg-white align-middle">
+  <thead><tr><th>Material</th><th class="text-end">Presupuestado</th><th class="text-end">Recibido</th><th class="text-end">Faltante</th><th class="text-end">Excedente</th><th>Estado</th></tr></thead>
+  <tbody>{% for f in materiales %}
+    <tr><td>{{ f.material }}</td><td class="text-end">{{ f.presupuestado }}</td><td class="text-end">{{ f.real }}</td>
+      <td class="text-end">{{ f.faltante }}</td><td class="text-end">{{ f.excedente }}</td>
+      <td>{% include "finanzas/_semaforo.html" with estado=f.estado %}</td></tr>
+  {% empty %}<tr><td colspan="6" class="text-center text-muted">Sin materiales presupuestados.</td></tr>{% endfor %}</tbody>
+</table>
+{% endif %}
+
+<h2 class="h5 dw-titulo mt-4">Costos</h2>
+<table class="table bg-white align-middle">
+  <thead><tr><th>Rubro</th><th class="text-end">Presupuesto</th><th class="text-end">Gasto real</th><th class="text-end">Diferencia</th><th>Estado</th></tr></thead>
+  <tbody>{% for r in costos.rubros %}
+    <tr><td>{{ r.nombre }}</td><td class="text-end">{{ r.presupuestado|floatformat:"2g" }}</td><td class="text-end">{{ r.real|floatformat:"2g" }}</td>
+      <td class="text-end">{{ r.diferencia|floatformat:"2g" }}</td><td>{% include "finanzas/_semaforo.html" with estado=r.estado %}</td></tr>
+  {% endfor %}</tbody>
+</table>
+{% endblock %}
