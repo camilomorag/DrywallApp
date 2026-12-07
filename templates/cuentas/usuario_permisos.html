@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}Permisos de {{ usuario.username }}{% endblock %}
+{% block content %}
+<h1 class="h3 dw-titulo">Permisos de {{ usuario.username }} <small class="text-muted">({{ usuario.rol.nombre }})</small></h1>
+{% if usuario.es_master %}
+  <div class="alert alert-info">Los Master tienen acceso total; esta matriz no les aplica.</div>
+{% endif %}
+<form method="post" class="card card-body shadow-sm" style="max-width:520px">{% csrf_token %}
+  {% for campo in form %}
+    <div class="mb-3"><label class="form-label" for="{{ campo.id_for_label }}">{{ campo.label }}</label>{{ campo }}</div>
+  {% endfor %}
+  <div class="d-flex gap-2">
+    <button class="btn btn-primary">Guardar</button>
+    <button class="btn btn-outline-secondary" name="restaurar" value="1" formnovalidate>Restaurar valores del rol</button>
+    <a class="btn btn-link" href="{% url 'cuentas:usuarios_lista' %}">Volver</a>
+  </div>
+</form>
+<script>document.querySelectorAll("select").forEach(s => s.classList.add("form-select"));</script>
+{% endblock %}

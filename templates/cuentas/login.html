@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}Ingresar{% endblock %}
+{% block contenedor %}{% endblock %}
+{% block banda %}
+<div class="dw-login-fondo"><div class="container"><div class="row justify-content-center"><div class="col-md-5 col-lg-4">
+  <div class="card"><div class="card-body p-4">
+    <h1 class="h3 dw-titulo">Iniciar sesión</h1>
+    <form method="post">{% csrf_token %}
+      {% if form.non_field_errors %}<div class="alert alert-danger">{{ form.non_field_errors }}</div>{% endif %}
+      <div class="mb-3"><label class="form-label" for="{{ form.username.id_for_label }}">Usuario</label>
+        <input class="form-control" type="text" name="username" id="{{ form.username.id_for_label }}" autofocus required></div>
+      <div class="mb-3"><label class="form-label" for="{{ form.password.id_for_label }}">Contraseña</label>
+        <input class="form-control" type="password" name="password" id="{{ form.password.id_for_label }}" required></div>
+      <input type="hidden" name="next" value="{{ next }}">
+      <button class="btn btn-primary w-100 py-2">Entrar</button>
+    </form>
+  </div></div>
+</div></div></div></div>
+{% endblock %}

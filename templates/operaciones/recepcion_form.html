@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block title %}{{ titulo }}{% endblock %}
+{% block content %}
+<h1 class="h3 dw-titulo">{{ titulo }}</h1>
+<form method="post">{% csrf_token %}
+  <div class="card card-body shadow-sm mb-3">
+    {% if form.non_field_errors %}<div class="alert alert-danger">{{ form.non_field_errors|join:" " }}</div>{% endif %}
+    <div class="row g-3">
+      {% for campo in form %}
+      <div class="col-md-6">
+        <label class="form-label" for="{{ campo.id_for_label }}">{{ campo.label }}</label>
+        {{ campo }}
+        {% for e in campo.errors %}<div class="text-danger small">{{ e }}</div>{% endfor %}
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+
+  <div class="card card-body shadow-sm mb-3">
+    <h2 class="h5">Ítems recibidos</h2>
+    {{ formset.management_form }}
+    {% if formset.non_form_errors %}<div class="alert alert-danger">{{ formset.non_form_errors|join:" " }}</div>{% endif %}
+    <div class="table-responsive">
+    <table class="table align-middle">
+      <thead><tr><th style="min-width:240px">Material del presupuesto</th><th>Descripción</th><th style="width:140px">Cantidad</th>{% if recepcion.pk %}<th>Quitar</th>{% endif %}</tr></thead>
+      <tbody>
+      {% for f in formset %}
+        <tr>
+          <td>{% for h in f.hidden_fields %}{{ h }}{% endfor %}{{ f.material }}{% for e in f.material.errors %}<div class="text-danger small">{{ e }}</div>{% endfor %}
+            {% if f.non_field_errors %}<div class="text-danger small">{{ f.non_field_errors|join:" " }}</div>{% endif %}</td>
+          <td>{{ f.descripcion }}</td>
+          <td>{{ f.cantidad }}{% for e in f.cantidad.errors %}<div class="text-danger small">{{ e }}</div>{% endfor %}</td>
+          {% if recepcion.pk %}<td>{% if f.instance.pk %}{{ f.DELETE }}{% endif %}</td>{% endif %}
+        </tr>
+      {% endfor %}
+      </tbody>
+    </table>
+    </div>
+    <div class="form-text">Deja en blanco las filas que no uses. Si el material no está en el presupuesto, déjalo en «fuera de presupuesto» y escribe la descripción.</div>
+  </div>
+
+  <button class="btn btn-primary">Guardar recepción</button>
+  <a class="btn btn-link" href="{% url 'operaciones:materiales_proyecto' recepcion.proyecto_id %}">Cancelar</a>
+</form>
+{% endblock %}

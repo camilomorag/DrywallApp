@@ -1,0 +1,73 @@
+{% extends "base.html" %}
+{% block title %}Costos · {{ proyecto }}{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h1 class="h3 dw-titulo mb-0">Costos del proyecto · {{ proyecto }}</h1>
+  <a class="btn btn-outline-secondary" href="{% url 'proyectos:detalle' proyecto.pk %}">← Proyecto</a>
+</div>
+
+<table class="table bg-white align-middle">
+  <thead>
+    <tr><th>Rubro</th><th class="text-end">Presupuesto</th><th class="text-end">Gasto real</th>
+        <th class="text-end">Diferencia</th><th class="text-end">% consumido</th><th>Estado</th></tr>
+  </thead>
+  <tbody>
+    {% for r in resumen.rubros %}
+    <tr>
+      <td>{{ r.nombre }}</td>
+      <td class="text-end">{{ r.presupuestado|floatformat:"2g" }}</td>
+      <td class="text-end">{{ r.real|floatformat:"2g" }}</td>
+      <td class="text-end">{{ r.diferencia|floatformat:"2g" }}</td>
+      <td class="text-end">{% if r.porcentaje is None %}—{% else %}{{ r.porcentaje|floatformat:"2" }} %{% endif %}</td>
+      <td>{% include "finanzas/_semaforo.html" with estado=r.estado %}</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+  <tfoot>
+    {% with t=resumen.total %}
+    <tr class="fw-bold">
+      <td>Total</td>
+      <td class="text-end">{{ t.presupuestado|floatformat:"2g" }}</td>
+      <td class="text-end">{{ t.real|floatformat:"2g" }}</td>
+      <td class="text-end">{{ t.diferencia|floatformat:"2g" }}</td>
+      <td class="text-end">{% if t.porcentaje is None %}—{% else %}{{ t.porcentaje|floatformat:"2" }} %{% endif %}</td>
+      <td>{% include "finanzas/_semaforo.html" with estado=t.estado %}</td>
+    </tr>
+    {% endwith %}
+  </tfoot>
+</table>
+<p class="text-muted small">Diferencia = gasto real − presupuesto (negativa: queda margen). Umbral de alerta: {{ proyecto.umbral_alerta }} %.</p>
+
+<div class="d-flex justify-content-between align-items-center mt-4 mb-2">
+  <h2 class="h5 dw-titulo mb-0">Pagos de mano de obra</h2>
+  {% if puede_editar %}
+  <div class="d-flex gap-2">
+    <a class="btn btn-outline-secondary" href="{% url 'finanzas:presupuesto_mo_editar' proyecto.pk %}">Editar presupuesto de mano de obra</a>
+    <a class="btn btn-primary" href="{% url 'finanzas:pago_crear' proyecto.pk %}">Registrar pago</a>
+  </div>
+  {% endif %}
+</div>
+
+<table class="table table-striped bg-white align-middle">
+  <thead><tr><th>Fecha</th><th>Descripción / periodo</th><th class="text-end">Monto</th><th></th></tr></thead>
+  <tbody>
+    {% for p in pagos %}
+    <tr>
+      <td>{{ p.fecha|date:"d/m/Y" }}</td>
+      <td>{{ p.descripcion|default:"—" }}</td>
+      <td class="text-end">{{ p.monto|floatformat:"2g" }}</td>
+      <td class="text-end">
+        {% if puede_editar %}
+        <a class="btn btn-sm btn-outline-secondary" href="{% url 'finanzas:pago_editar' p.pk %}">Editar</a>
+        <form class="d-inline" method="post" action="{% url 'finanzas:pago_eliminar' p.pk %}"
+              data-confirm="¿Eliminar este pago de {{ p.monto }}? Esta acción no se puede deshacer.">{% csrf_token %}
+          <button class="btn btn-sm btn-outline-danger">Eliminar</button></form>
+        {% endif %}
+      </td>
+    </tr>
+    {% empty %}
+    <tr><td colspan="4" class="text-center text-muted">Aún no hay pagos registrados.</td></tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}
