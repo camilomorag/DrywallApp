@@ -1,9 +1,0 @@
-{% extends "base.html" %}
-{% block title %}{{ titulo }}{% endblock %}
-{% block content %}
-<h1 class="h3 dw-titulo">{{ titulo }}</h1>
-<form method="get" action="{{ accion }}" class="card card-body shadow-sm" style="max-width:520px">
-  {{ form.as_p }}
-  <div><button class="btn btn-primary">{{ boton }}</button></div>
-</form>
-{% endblock %}

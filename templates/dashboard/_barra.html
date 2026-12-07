@@ -1,9 +1,0 @@
-{% if ind %}
-<div class="mb-2">
-  <div class="d-flex justify-content-between small"><span>{{ nombre }}</span>
-    <span>{% if ind.porcentaje is None %}—{% else %}{{ ind.porcentaje|floatformat:"2" }} %{% endif %}</span></div>
-  <div class="progress" style="height:8px"><div class="progress-bar {{ ind.clase }}" style="width:{{ ind.ancho }}%"></div></div>
-</div>
-{% else %}
-<div class="mb-2 small text-muted">{{ nombre }}: sin datos todavía</div>
-{% endif %}
