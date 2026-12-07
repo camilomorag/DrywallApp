@@ -93,3 +93,36 @@ class FacturaItem(models.Model):
             self.descripcion = str(self.material)[:250]
         self.total = self.calcular_total()
         super().save(*args, **kwargs)
+
+class PagoManoObra(models.Model):
+    proyecto = models.ForeignKey("proyectos.Proyecto", on_delete=models.PROTECT, related_name="pagos_mano_obra")
+    fecha = models.DateField(default=timezone.localdate)
+    monto = models.DecimalField(max_digits=14, decimal_places=2, validators=[MinValueValidator(Decimal("0.01"))])
+    descripcion = models.CharField("descripción / periodo", max_length=250, blank=True)
+    creado_por = models.ForeignKey(
+        settings.AUTH_USER_MODEL, null=True, blank=True, on_delete=models.SET_NULL, related_name="+"
+    )
+    creado_en = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ["-fecha", "-id"]
+        verbose_name = "pago de mano de obra"
+        verbose_name_plural = "pagos de mano de obra"
+
+    def __str__(self):
+        return f"{self.proyecto} · {self.fecha} · {self.monto}"
+
+
+class PresupuestoManoObra(models.Model):
+    """Monto presupuestado para mano de obra de un proyecto (uno por proyecto)."""
+
+    proyecto = models.OneToOneField(
+        "proyectos.Proyecto", on_delete=models.CASCADE, related_name="presupuesto_mano_obra"
+    )
+    monto = models.DecimalField(
+        "presupuesto de mano de obra", max_digits=14, decimal_places=2, default=0,
+        validators=[MinValueValidator(Decimal("0"))],
+    )
+
+    def __str__(self):
+        return f"{self.proyecto}: {self.monto}"
