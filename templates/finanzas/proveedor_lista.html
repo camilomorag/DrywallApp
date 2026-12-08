@@ -1,25 +1,26 @@
 {% extends "base.html" %}
-{% block title %}Proveedores{% endblock %}
+{% load i18n %}
+{% block title %}{% trans "Proveedores" %}{% endblock %}
 {% block content %}
 <div class="d-flex justify-content-between align-items-center mb-3">
-  <h1 class="h3 dw-titulo mb-0">Proveedores</h1>
-  <a class="btn btn-primary" href="{% url 'finanzas:proveedor_crear' %}">Nuevo proveedor</a>
+  <h1 class="h3 dw-titulo mb-0">{% trans "Proveedores" %}</h1>
+  <a class="btn btn-primary" href="{% url 'finanzas:proveedor_crear' %}">{% trans "Nuevo proveedor" %}</a>
 </div>
 <table class="table table-striped bg-white align-middle">
-  <thead><tr><th>Nombre</th><th>NIT / documento</th><th>Contacto</th><th>Teléfono</th><th>Estado</th><th></th></tr></thead>
+  <thead><tr><th>{% trans "Nombre" %}</th><th>{% trans "NIT / documento" %}</th><th>{% trans "Contacto" %}</th><th>{% trans "Teléfono" %}</th><th>{% trans "Estado" %}</th><th></th></tr></thead>
   <tbody>
   {% for p in proveedores %}
     <tr>
       <td>{{ p.nombre }}</td><td>{{ p.documento }}</td><td>{{ p.contacto }}{% if p.email %}<br><small class="text-muted">{{ p.email }}</small>{% endif %}</td><td>{{ p.telefono }}</td>
-      <td>{% if p.activo %}<span class="badge text-bg-success">Activo</span>{% else %}<span class="badge text-bg-secondary">Inactivo</span>{% endif %}</td>
+      <td>{% if p.activo %}<span class="badge text-bg-success">{% trans "Activo" %}</span>{% else %}<span class="badge text-bg-secondary">{% trans "Inactivo" %}</span>{% endif %}</td>
       <td class="text-end">
-        <a class="btn btn-sm btn-outline-secondary" href="{% url 'finanzas:proveedor_editar' p.pk %}">Editar</a>
+        <a class="btn btn-sm btn-outline-secondary" href="{% url 'finanzas:proveedor_editar' p.pk %}">{% trans "Editar" %}</a>
         <form class="d-inline" method="post" action="{% url 'finanzas:proveedor_toggle' p.pk %}">{% csrf_token %}
-          <button class="btn btn-sm btn-outline-danger">{% if p.activo %}Desactivar{% else %}Activar{% endif %}</button></form>
+          <button class="btn btn-sm btn-outline-danger">{% if p.activo %}{% trans "Desactivar" %}{% else %}{% trans "Activar" %}{% endif %}</button></form>
       </td>
     </tr>
   {% empty %}
-    <tr><td colspan="6" class="text-center text-muted py-4">Aún no hay proveedores.</td></tr>
+    <tr><td colspan="6" class="text-center text-muted py-4">{% trans "Aún no hay proveedores." %}</td></tr>
   {% endfor %}
   </tbody>
 </table>

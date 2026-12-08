@@ -1,9 +1,10 @@
 {% extends "base.html" %}
-{% block title %}Materiales · {{ proyecto.nombre }}{% endblock %}
+{% load i18n %}
+{% block title %}{% blocktrans with nombre=proyecto.nombre %}Materiales · {{ nombre }}{% endblocktrans %}{% endblock %}
 {% block content %}
 <div class="d-flex justify-content-between align-items-center mb-3">
-  <h1 class="h3 dw-titulo mb-0">Materiales recibidos · {{ proyecto.nombre }}</h1>
-  <a class="btn btn-outline-secondary btn-sm" href="{% url 'proyectos:detalle' proyecto.pk %}?tab=materiales">← Proyecto</a>
+  <h1 class="h3 dw-titulo mb-0">{% blocktrans with nombre=proyecto.nombre %}Materiales recibidos · {{ nombre }}{% endblocktrans %}</h1>
+  <a class="btn btn-outline-secondary btn-sm" href="{% url 'proyectos:detalle' proyecto.pk %}?tab=materiales">← {% trans "Proyecto" %}</a>
 </div>
 {% include "operaciones/_materiales_panel.html" %}
 {% endblock %}

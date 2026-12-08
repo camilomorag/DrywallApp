@@ -1,4 +1,5 @@
 from django import forms
+from django.utils.translation import gettext_lazy as _
 
 from cuentas.models import Usuario
 
@@ -10,20 +11,20 @@ class ProyectoForm(forms.ModelForm):
         queryset=Usuario.objects.none(),
         required=False,
         widget=forms.CheckboxSelectMultiple,
-        label="Supervisores asignados",
-        help_text="Selecciona uno o varios supervisores que tendrán visibilidad sobre este proyecto.",
+        label=_("Supervisores asignados"),
+        help_text=_("Selecciona uno o varios supervisores que tendrán visibilidad sobre este proyecto."),
     )
 
     class Meta:
         model = Proyecto
         fields = ("nombre", "direccion", "cliente", "estado", "umbral_alerta")
         widgets = {
-            "nombre": forms.TextInput(attrs={"class": "form-control", "placeholder": "Ej. Torre Mirador Fase 2"}),
+            "nombre": forms.TextInput(attrs={"class": "form-control", "placeholder": _("Ej. Torre Mirador Fase 2")}),
             "direccion": forms.TextInput(
                 attrs={"class": "form-control",
-                       "placeholder": "Ej. 10871 SW 188 St, Miami, FL"}
+                       "placeholder": _("Ej. 10871 SW 188 St, Miami, FL")}
             ),
-            "cliente": forms.TextInput(attrs={"class": "form-control", "placeholder": "Ej. Constructora Horizonte"}),
+            "cliente": forms.TextInput(attrs={"class": "form-control", "placeholder": _("Ej. Constructora Horizonte")}),
             "estado": forms.Select(attrs={"class": "form-select"}),
             "umbral_alerta": forms.NumberInput(
                 attrs={"class": "form-control", "step": "0.01",
@@ -67,9 +68,9 @@ class ProyectoForm(forms.ModelForm):
 class AsignacionSupervisorForm(forms.Form):
     usuario = forms.ModelChoiceField(
         queryset=Usuario.objects.none(),
-        label="Agregar supervisor",
+        label=_("Agregar supervisor"),
         widget=forms.Select(attrs={"class": "form-select"}),
-        empty_label="Selecciona un supervisor...",
+        empty_label=_("Selecciona un supervisor..."),
     )
 
     def __init__(self, *args, proyecto=None, **kwargs):

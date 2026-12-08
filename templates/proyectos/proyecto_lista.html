@@ -1,38 +1,39 @@
 ﻿{% extends "proyectos/base_proyectos.html" %}
+{% load i18n %}
 
-{% block title %}Proyectos{% endblock %}
+{% block title %}{% trans "Proyectos" %}{% endblock %}
 
 {% block content %}
 <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-4">
   <div>
-    <h1 class="h3 mb-1">Proyectos y edificios</h1>
-    <p class="text-muted mb-0">Gestiona los proyectos activos, su umbral de alerta y los supervisores asignados.</p>
+    <h1 class="h3 mb-1">{% trans "Proyectos y edificios" %}</h1>
+    <p class="text-muted mb-0">{% trans "Gestiona los proyectos activos, su umbral de alerta y los supervisores asignados." %}</p>
   </div>
   {% if puede_modificar %}
-  <a href="{% url 'proyectos:crear' %}" class="btn btn-primary">+ Nuevo proyecto</a>
+  <a href="{% url 'proyectos:crear' %}" class="btn btn-primary">+ {% trans "Nuevo proyecto" %}</a>
   {% endif %}
 </div>
 
 <form method="get" class="card card-body mb-4 shadow-sm">
   <div class="row g-2 align-items-end">
     <div class="col-md-6">
-      <label for="id_q" class="form-label mb-1">Buscar</label>
+      <label for="id_q" class="form-label mb-1">{% trans "Buscar" %}</label>
       <input type="text" id="id_q" name="q" value="{{ busqueda }}" class="form-control"
-        placeholder="Nombre, edificio/dirección o cliente...">
+        placeholder="{% trans 'Nombre, edificio/dirección o cliente...' %}">
     </div>
     <div class="col-md-3">
-      <label for="id_estado" class="form-label mb-1">Estado</label>
+      <label for="id_estado" class="form-label mb-1">{% trans "Estado" %}</label>
       <select id="id_estado" name="estado" class="form-select">
-        <option value="">Todos los estados</option>
+        <option value="">{% trans "Todos los estados" %}</option>
         {% for valor, etiqueta in estados %}
         <option value="{{ valor }}" {% if estado_actual == valor %}selected{% endif %}>{{ etiqueta }}</option>
         {% endfor %}
       </select>
     </div>
     <div class="col-md-3 d-flex gap-2">
-      <button type="submit" class="btn btn-primary flex-fill">Filtrar</button>
+      <button type="submit" class="btn btn-primary flex-fill">{% trans "Filtrar" %}</button>
       {% if busqueda or estado_actual %}
-      <a href="{% url 'proyectos:lista' %}" class="btn btn-outline-secondary">Limpiar</a>
+      <a href="{% url 'proyectos:lista' %}" class="btn btn-outline-secondary">{% trans "Limpiar" %}</a>
       {% endif %}
     </div>
   </div>
@@ -43,13 +44,13 @@
   <table class="table table-hover align-middle mb-0">
     <thead class="table-light">
       <tr>
-        <th>Proyecto</th>
-        <th>Edificio / Dirección</th>
-        <th>Cliente</th>
-        <th>Estado</th>
-        <th>Umbral alerta</th>
-        <th>Supervisores</th>
-        <th class="text-end">Acciones</th>
+        <th>{% trans "Proyecto" %}</th>
+        <th>{% trans "Edificio / Dirección" %}</th>
+        <th>{% trans "Cliente" %}</th>
+        <th>{% trans "Estado" %}</th>
+        <th>{% trans "Umbral alerta" %}</th>
+        <th>{% trans "Supervisores" %}</th>
+        <th class="text-end">{% trans "Acciones" %}</th>
       </tr>
     </thead>
     <tbody>
@@ -76,13 +77,13 @@
           {% for asig in proyecto.asignaciones_supervisor.all %}
           <span class="badge text-bg-light border text-dark">{{ asig.usuario }}</span>
           {% empty %}
-          <span class="text-muted small">Sin asignar</span>
+          <span class="text-muted small">{% trans "Sin asignar" %}</span>
           {% endfor %}
         </td>
         <td class="text-end text-nowrap">
-          <a href="{% url 'proyectos:detalle' proyecto.pk %}" class="btn btn-sm btn-outline-primary">Ver</a>
+          <a href="{% url 'proyectos:detalle' proyecto.pk %}" class="btn btn-sm btn-outline-primary">{% trans "Ver" %}</a>
           {% if puede_modificar %}
-          <a href="{% url 'proyectos:editar' proyecto.pk %}" class="btn btn-sm btn-outline-secondary">Editar</a>
+          <a href="{% url 'proyectos:editar' proyecto.pk %}" class="btn btn-sm btn-outline-secondary">{% trans "Editar" %}</a>
           {% endif %}
         </td>
       </tr>
@@ -92,9 +93,9 @@
 </div>
 {% else %}
 <div class="alert alert-light border text-center py-4">
-  <p class="mb-2 fw-semibold">No se encontraron proyectos.</p>
+  <p class="mb-2 fw-semibold">{% trans "No se encontraron proyectos." %}</p>
   {% if puede_modificar %}
-  <a href="{% url 'proyectos:crear' %}" class="btn btn-sm btn-primary">Crear el primer proyecto</a>
+  <a href="{% url 'proyectos:crear' %}" class="btn btn-sm btn-primary">{% trans "Crear el primer proyecto" %}</a>
   {% endif %}
 </div>
 {% endif %}

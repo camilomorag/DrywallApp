@@ -1,16 +1,16 @@
 from django.contrib import messages
-from django.db.models import Q
+from django.contrib.auth.decorators import login_required
 from django.contrib.auth.forms import SetPasswordForm
 from django.contrib.auth.views import LoginView
+from django.db.models import ProtectedError, Q
 from django.shortcuts import get_object_or_404, redirect, render
+from django.utils.translation import gettext as _
 from django.views.decorators.http import require_POST
 
 from .forms import PermisosForm, UsuarioCrearForm, UsuarioEditarForm
 from .models import PermisoModulo, Usuario
 from .permisos import aplicar_permisos_por_defecto, nivel_de, solo_master
-from django.contrib.auth.decorators import login_required
 
-from django.db.models import ProtectedError, Q
 
 class IngresarView(LoginView):
     template_name = "cuentas/login.html"
@@ -22,18 +22,19 @@ class IngresarView(LoginView):
 def usuario_eliminar(request, pk):
     usuario = get_object_or_404(Usuario, pk=pk)
     if usuario.pk == request.user.pk:
-        messages.error(request, "No puedes eliminar tu propio usuario.")
+        messages.error(request, _("No puedes eliminar tu propio usuario."))
     elif _quedaria_sin_master(usuario, sigue_activo=False, sigue_master=False):
-        messages.error(request, "No puedes eliminar al último Master activo.")
+        messages.error(request, _("No puedes eliminar al último Master activo."))
     else:
         nombre = usuario.username
         try:
             usuario.delete()
-            messages.success(request, f"Usuario {nombre} eliminado.")
+            messages.success(request, _("Usuario %(nombre)s eliminado.") % {"nombre": nombre})
         except ProtectedError:
             messages.error(
                 request,
-                f"{nombre} tiene registros asociados y no se puede eliminar. Desactívalo en su lugar.",
+                _("%(nombre)s tiene registros asociados y no se puede eliminar. "
+                  "Desactívalo en su lugar.") % {"nombre": nombre},
             )
     return redirect("cuentas:usuarios_lista")
 
@@ -71,9 +72,12 @@ def usuario_crear(request):
     if form.is_valid():
         usuario = form.save()
         aplicar_permisos_por_defecto(usuario)
-        messages.success(request, f"Usuario {usuario.username} creado con los permisos de su rol.")
+        messages.success(
+            request,
+            _("Usuario %(usuario)s creado con los permisos de su rol.") % {"usuario": usuario.username},
+        )
         return redirect("cuentas:usuario_permisos", pk=usuario.pk)
-    return render(request, "cuentas/usuario_form.html", {"form": form, "titulo": "Nuevo usuario"})
+    return render(request, "cuentas/usuario_form.html", {"form": form, "titulo": _("Nuevo usuario")})
 
 
 @solo_master
@@ -87,12 +91,13 @@ def usuario_editar(request, pk):
         if era_master and not (nuevo.is_active and sigue_master) and not Usuario.objects.exclude(
             pk=usuario.pk
         ).filter(is_active=True).filter(Q(rol=Usuario.Rol.MASTER) | Q(is_superuser=True)).exists():
-            form.add_error(None, "No puedes dejar al sistema sin un Master activo.")
+            form.add_error(None, _("No puedes dejar al sistema sin un Master activo."))
         else:
             nuevo.save()
-            messages.success(request, "Usuario actualizado.")
+            messages.success(request, _("Usuario actualizado."))
             return redirect("cuentas:usuarios_lista")
-    return render(request, "cuentas/usuario_form.html", {"form": form, "titulo": f"Editar {usuario.username}", "usuario": usuario})
+    titulo = _("Editar %(usuario)s") % {"usuario": usuario.username}
+    return render(request, "cuentas/usuario_form.html", {"form": form, "titulo": titulo, "usuario": usuario})
 
 
 @solo_master
@@ -100,11 +105,15 @@ def usuario_editar(request, pk):
 def usuario_toggle_activo(request, pk):
     usuario = get_object_or_404(Usuario, pk=pk)
     if _quedaria_sin_master(usuario, sigue_activo=not usuario.is_active, sigue_master=True):
-        messages.error(request, "No puedes desactivar al último Master activo.")
+        messages.error(request, _("No puedes desactivar al último Master activo."))
     else:
         usuario.is_active = not usuario.is_active
         usuario.save(update_fields=["is_active"])
-        messages.success(request, f"{usuario.username} {'activado' if usuario.is_active else 'desactivado'}.")
+        if usuario.is_active:
+            texto = _("%(usuario)s activado.")
+        else:
+            texto = _("%(usuario)s desactivado.")
+        messages.success(request, texto % {"usuario": usuario.username})
     return redirect("cuentas:usuarios_lista")
 
 
@@ -114,9 +123,10 @@ def usuario_password(request, pk):
     form = SetPasswordForm(usuario, request.POST or None)
     if form.is_valid():
         form.save()
-        messages.success(request, "Contraseña restablecida.")
+        messages.success(request, _("Contraseña restablecida."))
         return redirect("cuentas:usuarios_lista")
-    return render(request, "cuentas/usuario_form.html", {"form": form, "titulo": f"Contraseña de {usuario.username}", "usuario": usuario})
+    titulo = _("Contraseña de %(usuario)s") % {"usuario": usuario.username}
+    return render(request, "cuentas/usuario_form.html", {"form": form, "titulo": titulo, "usuario": usuario})
 
 
 @solo_master
@@ -124,11 +134,11 @@ def usuario_permisos(request, pk):
     usuario = get_object_or_404(Usuario, pk=pk)
     if request.method == "POST" and "restaurar" in request.POST:
         aplicar_permisos_por_defecto(usuario)
-        messages.success(request, "Permisos restaurados a los valores por defecto del rol.")
+        messages.success(request, _("Permisos restaurados a los valores por defecto del rol."))
         return redirect("cuentas:usuario_permisos", pk=pk)
     form = PermisosForm(request.POST or None, usuario=usuario)
     if form.is_valid():
         form.guardar(usuario)
-        messages.success(request, "Permisos guardados.")
+        messages.success(request, _("Permisos guardados."))
         return redirect("cuentas:usuarios_lista")
     return render(request, "cuentas/usuario_permisos.html", {"form": form, "usuario": usuario})

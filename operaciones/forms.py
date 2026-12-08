@@ -1,6 +1,7 @@
 from django import forms
 from django.forms.models import BaseInlineFormSet, inlineformset_factory
 from django.utils import timezone
+from django.utils.translation import gettext_lazy as _
 
 from proyectos.models import PresupuestoMaterial
 
@@ -23,7 +24,8 @@ class BootstrapMixin:
 
 
 class ElegirProyectoForm(BootstrapMixin, forms.Form):
-    proyecto = forms.ModelChoiceField(queryset=None, empty_label="— Elige un proyecto —")
+    proyecto = forms.ModelChoiceField(
+        queryset=None, label=_("Proyecto"), empty_label=_("— Elige un proyecto —"))
 
     def __init__(self, *args, proyectos_visibles, **kwargs):
         super().__init__(*args, **kwargs)
@@ -35,6 +37,7 @@ class RecepcionForm(BootstrapMixin, forms.ModelForm):
     class Meta:
         model = RecepcionMaterial
         fields = ("fecha", "lugar")
+        labels = {"fecha": _("Fecha"), "lugar": _("Lugar")}
         widgets = {"fecha": forms.DateInput(attrs={"type": "date"}, format="%Y-%m-%d")}
 
     def __init__(self, *args, **kwargs):
@@ -48,6 +51,11 @@ class RecepcionItemForm(BootstrapMixin, forms.ModelForm):
     class Meta:
         model = RecepcionItem
         fields = ("material", "descripcion", "cantidad")
+        labels = {
+            "material": _("Material del presupuesto"),
+            "descripcion": _("Descripción"),
+            "cantidad": _("Cantidad"),
+        }
 
     def __init__(self, *args, proyecto=None, **kwargs):
         super().__init__(*args, **kwargs)
@@ -56,22 +64,23 @@ class RecepcionItemForm(BootstrapMixin, forms.ModelForm):
             PresupuestoMaterial.objects.filter(proyecto=proyecto).order_by("codigo", "id")
             if proyecto else PresupuestoMaterial.objects.none()
         )
-        self.fields["material"].empty_label = "— fuera de presupuesto —"
-        self.fields["descripcion"].widget.attrs["placeholder"] = "Si no eliges material"
+        self.fields["material"].empty_label = _("— fuera de presupuesto —")
+        self.fields["descripcion"].widget.attrs["placeholder"] = _("Si no eliges material")
         self._bootstrap()
 
     def clean(self):
         datos = super().clean()
         if datos and not datos.get("DELETE") and not datos.get("material") \
                 and not (datos.get("descripcion") or "").strip():
-            raise forms.ValidationError("Elige un material del presupuesto o escribe una descripción.")
+            raise forms.ValidationError(
+                _("Elige un material del presupuesto o escribe una descripción."))
         return datos
 
 
 class BaseRecepcionItemFormSet(BaseInlineFormSet):
     default_error_messages = {
         **BaseInlineFormSet.default_error_messages,
-        "too_few_forms": "Agrega al menos %(num)d ítem a la recepción.",
+        "too_few_forms": _("Agrega al menos %(num)d ítem a la recepción."),
     }
 
 
@@ -83,9 +92,9 @@ RecepcionItemFormSet = inlineformset_factory(
 
 class AnulacionForm(BootstrapMixin, forms.Form):
     motivo = forms.CharField(
-        label="Motivo de la anulación", max_length=300,
+        label=_("Motivo de la anulación"), max_length=300,
         widget=forms.Textarea(attrs={"rows": 3}),
-        error_messages={"required": "Debes indicar el motivo de la anulación."},
+        error_messages={"required": _("Debes indicar el motivo de la anulación.")},
     )
 
     def __init__(self, *args, **kwargs):
@@ -95,5 +104,5 @@ class AnulacionForm(BootstrapMixin, forms.Form):
     def clean_motivo(self):
         motivo = self.cleaned_data["motivo"].strip()
         if not motivo:
-            raise forms.ValidationError("Debes indicar el motivo de la anulación.")
+            raise forms.ValidationError(_("Debes indicar el motivo de la anulación."))
         return motivo
