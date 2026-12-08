@@ -5,13 +5,14 @@ from django.core.validators import FileExtensionValidator, MinValueValidator
 from django.db import models
 from django.db.models import Sum
 from django.utils import timezone
+from django.utils.translation import gettext_lazy as _
 
 CENTAVOS = Decimal("0.01")
 
 
 class Proveedor(models.Model):
     nombre = models.CharField(max_length=150, unique=True)
-    documento = models.CharField("NIT / documento", max_length=40, blank=True)
+    documento = models.CharField(_("NIT / documento"), max_length=40, blank=True)
     contacto = models.CharField(max_length=120, blank=True)
     telefono = models.CharField(max_length=40, blank=True)
     email = models.EmailField(blank=True)
@@ -19,7 +20,7 @@ class Proveedor(models.Model):
 
     class Meta:
         ordering = ["nombre"]
-        verbose_name_plural = "proveedores"
+        verbose_name_plural = _("proveedores")
 
     def __str__(self):
         return self.nombre
@@ -32,11 +33,11 @@ def _ruta_factura(instance, filename):
 class Factura(models.Model):
     proyecto = models.ForeignKey("proyectos.Proyecto", on_delete=models.PROTECT, related_name="facturas")
     proveedor = models.ForeignKey(Proveedor, on_delete=models.PROTECT, related_name="facturas")
-    numero = models.CharField("número de factura", max_length=50)
+    numero = models.CharField(_("número de factura"), max_length=50)
     fecha = models.DateField(default=timezone.localdate)
     total = models.DecimalField(max_digits=14, decimal_places=2, default=0, editable=False)
     archivo = models.FileField(
-        "PDF o foto de la factura", upload_to=_ruta_factura, blank=True,
+        _("PDF o foto de la factura"), upload_to=_ruta_factura, blank=True,
         validators=[FileExtensionValidator(["pdf", "jpg", "jpeg", "png"])],
     )
     creado_por = models.ForeignKey(
@@ -50,7 +51,7 @@ class Factura(models.Model):
             models.UniqueConstraint(
                 fields=["proveedor", "numero"],
                 name="factura_unica_por_proveedor",
-                violation_error_message="Ya existe una factura de este proveedor con ese número.",
+                violation_error_message=_("Ya existe una factura de este proveedor con ese número."),
             )
         ]
 
@@ -70,7 +71,7 @@ class FacturaItem(models.Model):
     material = models.ForeignKey(
         "proyectos.PresupuestoMaterial", null=True, blank=True,
         on_delete=models.SET_NULL, related_name="facturas_items",
-        verbose_name="material del presupuesto",
+        verbose_name=_("material del presupuesto"),
     )
     descripcion = models.CharField(max_length=250, blank=True)
     cantidad = models.DecimalField(max_digits=14, decimal_places=2, validators=[MinValueValidator(Decimal("0.01"))])
@@ -98,7 +99,7 @@ class PagoManoObra(models.Model):
     proyecto = models.ForeignKey("proyectos.Proyecto", on_delete=models.PROTECT, related_name="pagos_mano_obra")
     fecha = models.DateField(default=timezone.localdate)
     monto = models.DecimalField(max_digits=14, decimal_places=2, validators=[MinValueValidator(Decimal("0.01"))])
-    descripcion = models.CharField("descripción / periodo", max_length=250, blank=True)
+    descripcion = models.CharField(_("descripción / periodo"), max_length=250, blank=True)
     creado_por = models.ForeignKey(
         settings.AUTH_USER_MODEL, null=True, blank=True, on_delete=models.SET_NULL, related_name="+"
     )
@@ -106,8 +107,8 @@ class PagoManoObra(models.Model):
 
     class Meta:
         ordering = ["-fecha", "-id"]
-        verbose_name = "pago de mano de obra"
-        verbose_name_plural = "pagos de mano de obra"
+        verbose_name = _("pago de mano de obra")
+        verbose_name_plural = _("pagos de mano de obra")
 
     def __str__(self):
         return f"{self.proyecto} · {self.fecha} · {self.monto}"
@@ -120,7 +121,7 @@ class PresupuestoManoObra(models.Model):
         "proyectos.Proyecto", on_delete=models.CASCADE, related_name="presupuesto_mano_obra"
     )
     monto = models.DecimalField(
-        "presupuesto de mano de obra", max_digits=14, decimal_places=2, default=0,
+        _("presupuesto de mano de obra"), max_digits=14, decimal_places=2, default=0,
         validators=[MinValueValidator(Decimal("0"))],
     )
 

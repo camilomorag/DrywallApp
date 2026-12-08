@@ -1,4 +1,5 @@
 {% extends "base.html" %}
+{% load i18n %}
 {% block title %}{{ titulo }}{% endblock %}
 {% block content %}
 <h1 class="h3 dw-titulo">{{ titulo }}</h1>
@@ -11,19 +12,19 @@
         <label class="form-label" for="{{ campo.id_for_label }}">{{ campo.label }}</label>
         {{ campo }}
         {% for e in campo.errors %}<div class="text-danger small">{{ e }}</div>{% endfor %}
-        {% if campo.name == 'archivo' %}<div class="form-text">PDF, JPG o PNG, máximo 10 MB. Opcional.</div>{% endif %}
+        {% if campo.name == 'archivo' %}<div class="form-text">{% trans "PDF, JPG o PNG, máximo 10 MB. Opcional." %}</div>{% endif %}
       </div>
       {% endfor %}
     </div>
   </div>
 
   <div class="card card-body shadow-sm mb-3">
-    <h2 class="h5">Ítems de la factura</h2>
+    <h2 class="h5">{% trans "Ítems de la factura" %}</h2>
     {{ formset.management_form }}
     {% if formset.non_form_errors %}<div class="alert alert-danger">{{ formset.non_form_errors|join:" " }}</div>{% endif %}
     <div class="table-responsive">
     <table class="table align-middle">
-      <thead><tr><th style="min-width:240px">Material del presupuesto</th><th>Descripción</th><th style="width:120px">Cantidad</th><th style="width:140px">Precio unit.</th><th class="text-end">Total</th>{% if factura.pk %}<th>Quitar</th>{% endif %}</tr></thead>
+      <thead><tr><th style="min-width:240px">{% trans "Material del presupuesto" %}</th><th>{% trans "Descripción" %}</th><th style="width:120px">{% trans "Cantidad" %}</th><th style="width:140px">{% trans "Precio unit." %}</th><th class="text-end">{% trans "Total" %}</th>{% if factura.pk %}<th>{% trans "Quitar" %}</th>{% endif %}</tr></thead>
       <tbody>
       {% for f in formset %}
         <tr>
@@ -39,10 +40,10 @@
       </tbody>
     </table>
     </div>
-    <div class="form-text">Deja en blanco las filas que no uses. El total se calcula al guardar.</div>
+    <div class="form-text">{% trans "Deja en blanco las filas que no uses. El total se calcula al guardar." %}</div>
   </div>
 
-  <button class="btn btn-primary">Guardar factura</button>
-  <a class="btn btn-link" href="{% url 'finanzas:factura_lista' %}">Cancelar</a>
+  <button class="btn btn-primary">{% trans "Guardar factura" %}</button>
+  <a class="btn btn-link" href="{% url 'finanzas:factura_lista' %}">{% trans "Cancelar" %}</a>
 </form>
 {% endblock %}

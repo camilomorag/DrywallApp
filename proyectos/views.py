@@ -1,6 +1,7 @@
 from django.contrib import messages
 from django.db.models import Q
 from django.shortcuts import get_object_or_404, redirect, render
+from django.utils.translation import gettext as _
 from django.views.decorators.http import require_POST
 
 from cuentas.permisos import (
@@ -79,12 +80,14 @@ def proyecto_crear(request):
         proyecto = form.save()
         form.guardar_asignaciones(proyecto)
         messages.success(
-            request, f"Proyecto '{proyecto.nombre}' creado correctamente.")
+            request,
+            _("Proyecto '%(nombre)s' creado correctamente.") % {"nombre": proyecto.nombre},
+        )
         return redirect("proyectos:detalle", pk=proyecto.pk)
     return render(
         request,
         "proyectos/proyecto_form.html",
-        {"form": form, "titulo": "Nuevo proyecto"},
+        {"form": form, "titulo": _("Nuevo proyecto")},
     )
 
 
@@ -95,12 +98,17 @@ def proyecto_editar(request, pk):
     if form.is_valid():
         proyecto = form.save()
         form.guardar_asignaciones(proyecto)
-        messages.success(request, f"Proyecto '{proyecto.nombre}' actualizado.")
+        messages.success(
+            request, _("Proyecto '%(nombre)s' actualizado.") % {"nombre": proyecto.nombre})
         return redirect("proyectos:detalle", pk=proyecto.pk)
     return render(
         request,
         "proyectos/proyecto_form.html",
-        {"form": form, "titulo": f"Editar {proyecto.nombre}", "proyecto": proyecto},
+        {
+            "form": form,
+            "titulo": _("Editar %(nombre)s") % {"nombre": proyecto.nombre},
+            "proyecto": proyecto,
+        },
     )
 
 
@@ -111,17 +119,17 @@ def asignar_supervisor(request, pk):
     form = AsignacionSupervisorForm(request.POST, proyecto=proyecto)
     if form.is_valid():
         usuario = form.cleaned_data["usuario"]
-        _, creado = AsignacionSupervisor.objects.get_or_create(
+        _asignacion, creado = AsignacionSupervisor.objects.get_or_create(
             proyecto=proyecto, usuario=usuario)
         if creado:
             messages.success(
-                request, f"Supervisor {usuario} asignado al proyecto.")
+                request, _("Supervisor %(usuario)s asignado al proyecto.") % {"usuario": usuario})
         else:
             messages.info(
-                request, f"{usuario} ya estaba asignado a este proyecto.")
+                request, _("%(usuario)s ya estaba asignado a este proyecto.") % {"usuario": usuario})
     else:
         messages.error(
-            request, "Selecciona un supervisor válido para asignar.")
+            request, _("Selecciona un supervisor válido para asignar."))
     return redirect("proyectos:detalle", pk=proyecto.pk)
 
 
@@ -134,5 +142,5 @@ def quitar_supervisor(request, pk, asignacion_id):
     nombre_sup = str(asignacion.usuario)
     asignacion.delete()
     messages.success(
-        request, f"Supervisor {nombre_sup} retirado del proyecto.")
+        request, _("Supervisor %(nombre)s retirado del proyecto.") % {"nombre": nombre_sup})
     return redirect("proyectos:detalle", pk=proyecto.pk)

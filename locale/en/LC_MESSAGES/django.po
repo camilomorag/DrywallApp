@@ -1,7 +1,12 @@
+#
 msgid ""
 msgstr ""
 "Project-Id-Version: DrywallApp\n"
 "Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-08 22:39+0000\n"
+"PO-Revision-Date: 2026-12-08 00:00+0000\n"
+"Last-Translator: DrywallApp\n"
+"Language-Team: English\n"
 "Language: en\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -14,47 +19,106 @@ msgstr "Español"
 msgid "English"
 msgstr "English"
 
-msgid "Sistema de control de presupuesto de proyectos"
-msgstr "Project budget control system"
+msgid "Sin acceso"
+msgstr "No access"
 
-msgid "Idioma"
-msgstr "Language"
+msgid "Rol"
+msgstr "Role"
 
-msgid "Salir"
-msgstr "Log out"
-
-msgid "Inicio"
-msgstr "Home"
-
-msgid "Dashboard"
-msgstr "Dashboard"
+msgid "Activo"
+msgstr "Active"
 
 msgid "Proyectos"
 msgstr "Projects"
 
-msgid "Usuarios"
-msgstr "Users"
+msgid "Asistencia"
+msgstr "Attendance"
 
-msgid "Facturas"
-msgstr "Invoices"
+msgid "Materiales"
+msgstr "Materials"
 
-msgid "Proveedores"
-msgstr "Suppliers"
+msgid "Facturas y costos"
+msgstr "Invoices and costs"
 
-msgid "Precios vs. presupuesto"
-msgstr "Prices vs. budget"
+msgid "Dashboard"
+msgstr "Dashboard"
 
-msgid "Sistema interno de control de presupuesto"
-msgstr "Internal budget control system"
+msgid "Solo consulta"
+msgstr "View only"
 
-msgid "Confirmar acción"
-msgstr "Confirm action"
+msgid "Modificación"
+msgstr "Can edit"
 
-msgid "Cancelar"
-msgstr "Cancel"
+msgid "roles"
+msgstr "roles"
 
-msgid "Sí, eliminar"
-msgstr "Yes, delete"
+msgid "Master / Superusuario"
+msgstr "Master / Superuser"
+
+msgid "Supervisor"
+msgstr "Supervisor"
+
+msgid "Administrador"
+msgstr "Administrator"
+
+msgid "No puedes eliminar tu propio usuario."
+msgstr "You cannot delete your own user."
+
+msgid "No puedes eliminar al último Master activo."
+msgstr "You cannot delete the last active Master."
+
+#, python-format
+msgid "Usuario %(nombre)s eliminado."
+msgstr "User %(nombre)s deleted."
+
+#, python-format
+msgid ""
+"%(nombre)s tiene registros asociados y no se puede eliminar. Desactívalo en "
+"su lugar."
+msgstr ""
+"%(nombre)s has associated records and cannot be deleted. Deactivate it "
+"instead."
+
+#, python-format
+msgid "Usuario %(usuario)s creado con los permisos de su rol."
+msgstr "User %(usuario)s created with their role's permissions."
+
+msgid "Nuevo usuario"
+msgstr "New user"
+
+msgid "No puedes dejar al sistema sin un Master activo."
+msgstr "You cannot leave the system without an active Master."
+
+msgid "Usuario actualizado."
+msgstr "User updated."
+
+#, python-format
+msgid "Editar %(usuario)s"
+msgstr "Edit %(usuario)s"
+
+msgid "No puedes desactivar al último Master activo."
+msgstr "You cannot deactivate the last active Master."
+
+#, python-format
+msgid "%(usuario)s activado."
+msgstr "%(usuario)s activated."
+
+#, python-format
+msgid "%(usuario)s desactivado."
+msgstr "%(usuario)s deactivated."
+
+msgid "Contraseña restablecida."
+msgstr "Password reset."
+
+#, python-format
+msgid "Contraseña de %(usuario)s"
+msgstr "Password for %(usuario)s"
+
+msgid "Permisos restaurados a los valores por defecto del rol."
+msgstr "Permissions restored to the role's default values."
+
+msgid "Permisos guardados."
+msgstr "Permissions saved."
 
 msgid "Proyecto"
 msgstr "Project"
@@ -96,6 +160,33 @@ msgstr "Reason for voiding"
 msgid "Debes indicar el motivo de la anulación."
 msgstr "You must provide the reason for voiding."
 
+msgid "Trabajador"
+msgstr "Worker"
+
+msgid "Trabajadores"
+msgstr "Workers"
+
+msgid "Asistencias"
+msgstr "Attendance records"
+
+msgid "Bodega"
+msgstr "Warehouse"
+
+msgid "Obra"
+msgstr "Job site"
+
+msgid "Recepción de material"
+msgstr "Material receipt"
+
+msgid "Recepciones de material"
+msgstr "Material receipts"
+
+msgid "Ítem recibido"
+msgstr "Received item"
+
+msgid "Ítems recibidos"
+msgstr "Received items"
+
 msgid "Recepción de materiales guardada."
 msgstr "Materials receipt saved."
 
@@ -106,12 +197,12 @@ msgstr "Record received materials"
 msgid "Materiales recibidos · %(proyecto)s"
 msgstr "Received materials · %(proyecto)s"
 
+msgid "Una recepción anulada no se puede editar."
+msgstr "A voided receipt cannot be edited."
+
 #, python-format
 msgid "Editar recepción · %(proyecto)s"
 msgstr "Edit receipt · %(proyecto)s"
-
-msgid "Una recepción anulada no se puede editar."
-msgstr "A voided receipt cannot be edited."
 
 msgid "La recepción ya estaba anulada."
 msgstr "The receipt was already voided."
@@ -119,28 +210,129 @@ msgstr "The receipt was already voided."
 msgid "Recepción anulada. Ya no cuenta en el contraste."
 msgstr "Receipt voided. It no longer counts in the comparison."
 
-#, python-format
-msgid "Materiales · %(nombre)s"
-msgstr "Materials · %(nombre)s"
+msgid "Sin permiso"
+msgstr "No permission"
+
+msgid "No tienes permiso para ver esta página"
+msgstr "You don't have permission to view this page"
+
+msgid ""
+"Si crees que es un error, pide al administrador del sistema que revise tus "
+"permisos."
+msgstr ""
+"If you think this is a mistake, ask the system administrator to review your "
+"permissions."
+
+msgid "Volver al inicio"
+msgstr "Back to home"
+
+msgid "Sistema de control de presupuesto de proyectos"
+msgstr "Project budget control system"
+
+msgid "Idioma"
+msgstr "Language"
+
+msgid "Salir"
+msgstr "Log out"
+
+msgid "Inicio"
+msgstr "Home"
+
+msgid "Usuarios"
+msgstr "Users"
+
+msgid "Facturas"
+msgstr "Invoices"
+
+msgid "Proveedores"
+msgstr "Suppliers"
+
+msgid "Precios vs. presupuesto"
+msgstr "Prices vs. budget"
+
+msgid "Sistema interno de control de presupuesto"
+msgstr "Internal budget control system"
+
+msgid "Confirmar acción"
+msgstr "Confirm action"
+
+msgid "Cancelar"
+msgstr "Cancel"
+
+msgid "Sí, eliminar"
+msgstr "Yes, delete"
 
 #, python-format
-msgid "Materiales recibidos · %(nombre)s"
-msgstr "Received materials · %(nombre)s"
+msgid "Hola, %(nombre)s"
+msgstr "Hello, %(nombre)s"
 
-msgid "Continuar"
-msgstr "Continue"
+msgid "Tu rol"
+msgstr "Your role"
 
-msgid "Ítems recibidos"
-msgstr "Received items"
+msgid "Tus módulos"
+msgstr "Your modules"
 
-msgid "Quitar"
-msgstr "Remove"
+msgid "Aún no tienes módulos asignados. Pídelo al Master."
+msgstr "You don't have any modules assigned yet. Ask the Master."
 
-msgid "Deja en blanco las filas que no uses. Si el material no está en el presupuesto, déjalo en «fuera de presupuesto» y escribe la descripción."
-msgstr "Leave unused rows blank. If the material is not in the budget, leave it as “outside budget” and write the description."
+msgid "Ingresar"
+msgstr "Log in"
 
-msgid "Guardar recepción"
-msgstr "Save receipt"
+msgid "Iniciar sesión"
+msgstr "Log in"
+
+msgid "Usuario"
+msgstr "User"
+
+msgid "Contraseña"
+msgstr "Password"
+
+msgid "Entrar"
+msgstr "Log in"
+
+msgid "Guardar"
+msgstr "Save"
+
+#, python-format
+msgid "Permisos de %(nombre)s"
+msgstr "Permissions for %(nombre)s"
+
+msgid "Los Master tienen acceso total; esta matriz no les aplica."
+msgstr "Masters have full access; this matrix does not apply to them."
+
+msgid "Restaurar valores del rol"
+msgstr "Restore role defaults"
+
+msgid "Volver"
+msgstr "Back"
+
+msgid "Nombre"
+msgstr "Name"
+
+msgid "Estado"
+msgstr "Status"
+
+msgid "Inactivo"
+msgstr "Inactive"
+
+msgid "Permisos"
+msgstr "Permissions"
+
+msgid "Editar"
+msgstr "Edit"
+
+msgid "Desactivar"
+msgstr "Deactivate"
+
+msgid "Activar"
+msgstr "Activate"
+
+#, python-format
+msgid "¿Eliminar a %(nombre)s? Esta acción no se puede deshacer."
+msgstr "Delete %(nombre)s? This action cannot be undone."
+
+msgid "Eliminar"
+msgstr "Delete"
 
 msgid "Contraste contra presupuesto"
 msgstr "Comparison against budget"
@@ -162,9 +354,6 @@ msgstr "Shortfall"
 
 msgid "Excedente"
 msgstr "Excess"
-
-msgid "Estado"
-msgstr "Status"
 
 msgid "Excedido"
 msgstr "Exceeded"
@@ -199,21 +388,582 @@ msgstr "Items"
 msgid "Registró"
 msgstr "Recorded by"
 
-msgid "Editar"
-msgstr "Edit"
-
-msgid "Anular"
-msgstr "Void"
-
-msgid "Confirmar anulación"
-msgstr "Confirm voiding"
-
-msgid "Motivo (obligatorio)"
-msgstr "Reason (required)"
-
 #, python-format
 msgid "Anulada: %(motivo)s (%(fecha)s)"
 msgstr "Voided: %(motivo)s (%(fecha)s)"
 
+msgid "Anular"
+msgstr "Void"
+
+msgid "Motivo (obligatorio)"
+msgstr "Reason (required)"
+
+msgid "Confirmar anulación"
+msgstr "Confirm voiding"
+
 msgid "Todavía no se han registrado recepciones."
 msgstr "No receipts have been recorded yet."
+
+msgid "Continuar"
+msgstr "Continue"
+
+#, python-format
+msgid "Materiales · %(nombre)s"
+msgstr "Materials · %(nombre)s"
+
+#, python-format
+msgid "Materiales recibidos · %(nombre)s"
+msgstr "Received materials · %(nombre)s"
+
+msgid "Quitar"
+msgstr "Remove"
+
+msgid ""
+"Deja en blanco las filas que no uses. Si el material no está en el "
+"presupuesto, déjalo en «fuera de presupuesto» y escribe la descripción."
+msgstr ""
+"Leave unused rows blank. If the material is not in the budget, leave it as "
+"“outside budget” and write the description."
+
+msgid "Guardar recepción"
+msgstr "Save receipt"
+
+msgid "Proyectos y edificios"
+msgstr "Projects and buildings"
+
+msgid ""
+"Gestiona los proyectos activos, su umbral de alerta y los supervisores "
+"asignados."
+msgstr ""
+"Manage active projects, their alert threshold and the assigned supervisors."
+
+msgid "Nuevo proyecto"
+msgstr "New project"
+
+msgid "Buscar"
+msgstr "Search"
+
+msgid "Nombre, edificio/dirección o cliente..."
+msgstr "Name, building/address or client..."
+
+msgid "Todos los estados"
+msgstr "All statuses"
+
+msgid "Filtrar"
+msgstr "Filter"
+
+msgid "Limpiar"
+msgstr "Clear"
+
+msgid "Edificio / Dirección"
+msgstr "Building / Address"
+
+msgid "Cliente"
+msgstr "Client"
+
+msgid "Umbral alerta"
+msgstr "Alert threshold"
+
+msgid "Supervisores"
+msgstr "Supervisors"
+
+msgid "Acciones"
+msgstr "Actions"
+
+msgid "Sin asignar"
+msgstr "Unassigned"
+
+msgid "Ver"
+msgstr "View"
+
+msgid "No se encontraron proyectos."
+msgstr "No projects found."
+
+msgid "Crear el primer proyecto"
+msgstr "Create the first project"
+
+msgid "Umbral de alerta"
+msgstr "Alert threshold"
+
+msgid "Editar proyecto"
+msgstr "Edit project"
+
+msgid "Resumen y Supervisores"
+msgstr "Summary and Supervisors"
+
+msgid "Presupuesto"
+msgstr "Budget"
+
+msgid "Costos"
+msgstr "Costs"
+
+msgid "Información general"
+msgstr "General information"
+
+msgid "Creado"
+msgstr "Created"
+
+msgid "Supervisores asignados"
+msgstr "Assigned supervisors"
+
+msgid "Este proyecto todavía no tiene supervisores asignados."
+msgstr "This project has no supervisors assigned yet."
+
+msgid "Asignar"
+msgstr "Assign"
+
+msgid "Todos los supervisores activos ya están asignados a este proyecto."
+msgstr "All active supervisors are already assigned to this project."
+
+msgid "Presupuesto aprobado"
+msgstr "Approved budget"
+
+msgid ""
+"Aquí se conectará la importación de Excel y el detalle de materiales y mano "
+"de obra presupuestados (T4)."
+msgstr ""
+"The Excel import and the detail of budgeted materials and labor will be "
+"connected here (T4)."
+
+msgid "Registro diario de asistencia"
+msgstr "Daily attendance record"
+
+msgid ""
+"Aquí se conectará el control de entrada/salida de trabajadores y el "
+"acumulado de horas (T6)."
+msgstr ""
+"Worker clock-in/clock-out tracking and accumulated hours will be connected "
+"here (T6)."
+
+msgid "Materiales recibidos"
+msgstr "Received materials"
+
+msgid "Registro de entregas en bodega u obra y contraste contra presupuesto."
+msgstr ""
+"Record of deliveries to the warehouse or job site, compared against the "
+"budget."
+
+msgid "Ver materiales del proyecto"
+msgstr "View project materials"
+
+msgid "Facturas y costos reales"
+msgstr "Invoices and actual costs"
+
+msgid ""
+"Presupuesto vs. gasto real, pagos de mano de obra y semáforo por rubro."
+msgstr ""
+"Budget vs. actual spending, labor payments and traffic-light status per "
+"category."
+
+msgid "Ver costos del proyecto"
+msgstr "View project costs"
+
+msgid "No hay usuarios activos con rol Supervisor registrados todavía."
+msgstr "There are no active users with the Supervisor role yet."
+
+msgid "Guardar proyecto"
+msgstr "Save project"
+
+msgid "Filtrar por estado"
+msgstr "Filter by status"
+
+msgid "Todos"
+msgstr "All"
+
+msgid "Dentro"
+msgstr "Within limit"
+
+msgid "No hay proyectos para mostrar."
+msgstr "There are no projects to show."
+
+msgid "sin datos todavía"
+msgstr "no data yet"
+
+#, python-format
+msgid "Dashboard · %(proyecto)s"
+msgstr "Dashboard · %(proyecto)s"
+
+msgid "El registro de recepciones (T7) aún no está disponible."
+msgstr "The receipts record (T7) is not available yet."
+
+msgid "Sin materiales presupuestados."
+msgstr "No budgeted materials."
+
+msgid "Rubro"
+msgstr "Category"
+
+msgid "Gasto real"
+msgstr "Actual spending"
+
+msgid "Diferencia"
+msgstr "Difference"
+
+#, python-format
+msgid "Costos · %(proyecto)s"
+msgstr "Costs · %(proyecto)s"
+
+#, python-format
+msgid "Costos del proyecto · %(proyecto)s"
+msgstr "Project costs · %(proyecto)s"
+
+msgid "consumido"
+msgstr "used"
+
+msgid "Total"
+msgstr "Total"
+
+#, python-format
+msgid ""
+"Diferencia = gasto real − presupuesto (negativa: queda margen). Umbral de "
+"alerta: %(umbral)s %%."
+msgstr ""
+"Difference = actual spending − budget (negative: margin remaining). Alert "
+"threshold: %(umbral)s %%."
+
+msgid "Pagos de mano de obra"
+msgstr "Labor payments"
+
+msgid "Editar presupuesto de mano de obra"
+msgstr "Edit labor budget"
+
+msgid "Registrar pago"
+msgstr "Record payment"
+
+msgid "Descripción / periodo"
+msgstr "Description / period"
+
+msgid "Monto"
+msgstr "Amount"
+
+#, python-format
+msgid "¿Eliminar este pago de %(monto)s? Esta acción no se puede deshacer."
+msgstr "Delete this payment of %(monto)s? This action cannot be undone."
+
+msgid "Aún no hay pagos registrados."
+msgstr "No payments recorded yet."
+
+msgid "Precio real vs. presupuestado"
+msgstr "Actual vs. budgeted price"
+
+#, python-format
+msgid "Precio real vs. presupuestado · %(proyecto)s"
+msgstr "Actual vs. budgeted price · %(proyecto)s"
+
+msgid "Cambiar proyecto"
+msgstr "Change project"
+
+msgid "Presupuesto de materiales"
+msgstr "Materials budget"
+
+msgid "Facturado en materiales"
+msgstr "Invoiced for materials"
+
+msgid "De eso, fuera de presupuesto"
+msgstr "Of which, outside budget"
+
+msgid "Cant. facturada"
+msgstr "Qty. invoiced"
+
+msgid "Costo presup."
+msgstr "Budgeted cost"
+
+msgid "Precio real (prom.)"
+msgstr "Actual price (avg.)"
+
+msgid "del presup."
+msgstr "of budget"
+
+msgid "Sobrecosto"
+msgstr "Cost overrun"
+
+msgid "Sin facturas todavía"
+msgstr "No invoices yet"
+
+msgid ""
+"El precio real es el promedio ponderado de todas las facturas del material. "
+"Sobrecosto = (precio real − presupuestado) × cantidad facturada; positivo "
+"significa que se pagó de más."
+msgstr ""
+"The actual price is the weighted average of all invoices for the material. "
+"Cost overrun = (actual price − budgeted) × quantity invoiced; a positive "
+"value means more was paid than budgeted."
+
+msgid "Nueva factura"
+msgstr "New invoice"
+
+msgid "Proveedor"
+msgstr "Supplier"
+
+msgid "Desde"
+msgstr "From"
+
+msgid "Hasta"
+msgstr "To"
+
+msgid "N.º"
+msgstr "No."
+
+msgid "Archivo"
+msgstr "File"
+
+msgid "Detalle"
+msgstr "Details"
+
+msgid "No hay facturas con esos filtros."
+msgstr "There are no invoices matching those filters."
+
+msgid "Total de las facturas filtradas"
+msgstr "Total of filtered invoices"
+
+#, python-format
+msgid "Ver precio real vs. presupuestado de %(proyecto)s"
+msgstr "View actual vs. budgeted price for %(proyecto)s"
+
+msgid "Anterior"
+msgstr "Previous"
+
+#, python-format
+msgid "Página %(numero)s de %(total)s"
+msgstr "Page %(numero)s of %(total)s"
+
+msgid "Siguiente"
+msgstr "Next"
+
+#, python-format
+msgid "Factura %(numero)s"
+msgstr "Invoice %(numero)s"
+
+msgid "¿Eliminar esta factura y sus ítems? Esta acción no se puede deshacer."
+msgstr "Delete this invoice and its items? This action cannot be undone."
+
+msgid "Ver factura"
+msgstr "View invoice"
+
+msgid "Sin archivo"
+msgstr "No file"
+
+msgid "Ítem"
+msgstr "Item"
+
+msgid "Precio unit."
+msgstr "Unit price"
+
+msgid "Estado del precio"
+msgstr "Price status"
+
+msgid "Fuera de presupuesto"
+msgstr "Outside budget"
+
+msgid "Ver precio real vs. presupuestado del proyecto"
+msgstr "View the project's actual vs. budgeted price"
+
+msgid "PDF, JPG o PNG, máximo 10 MB. Opcional."
+msgstr "PDF, JPG or PNG, 10 MB maximum. Optional."
+
+msgid "Ítems de la factura"
+msgstr "Invoice items"
+
+msgid "Deja en blanco las filas que no uses. El total se calcula al guardar."
+msgstr "Leave unused rows blank. The total is calculated when saving."
+
+msgid "Guardar factura"
+msgstr "Save invoice"
+
+msgid "Nuevo proveedor"
+msgstr "New supplier"
+
+msgid "NIT / documento"
+msgstr "Tax ID / document"
+
+msgid "Contacto"
+msgstr "Contact"
+
+msgid "Teléfono"
+msgstr "Phone"
+
+msgid "Aún no hay proveedores."
+msgstr "No suppliers yet."
+
+msgid "Nombre del proyecto"
+msgstr "Project name"
+
+msgid "Umbral de alerta (%)"
+msgstr "Alert threshold (%)"
+
+msgid "Asignación de supervisor"
+msgstr "Supervisor assignment"
+
+msgid "Asignaciones de supervisores"
+msgstr "Supervisor assignments"
+
+msgid "Pausado"
+msgstr "Paused"
+
+msgid "Cerrado"
+msgstr "Closed"
+
+msgid "Porcentaje preventivo para activar alerta amarilla (por defecto 90%)."
+msgstr ""
+"Preventive percentage that triggers the yellow alert (90% by default)."
+
+msgid ""
+"Selecciona uno o varios supervisores que tendrán visibilidad sobre este "
+"proyecto."
+msgstr ""
+"Select one or more supervisors who will have visibility over this project."
+
+msgid "Agregar supervisor"
+msgstr "Add supervisor"
+
+msgid "Selecciona un supervisor..."
+msgstr "Select a supervisor..."
+
+msgid "Ej. Torre Mirador Fase 2"
+msgstr "E.g. Mirador Tower Phase 2"
+
+msgid "Ej. 10871 SW 188 St, Miami, FL"
+msgstr "E.g. 10871 SW 188 St, Miami, FL"
+
+msgid "Ej. Constructora Horizonte"
+msgstr "E.g. Horizonte Construction"
+
+msgid "Selecciona un supervisor válido para asignar."
+msgstr "Select a valid supervisor to assign."
+
+#, python-format
+msgid "Supervisor %(nombre)s retirado del proyecto."
+msgstr "Supervisor %(nombre)s removed from the project."
+
+#, python-format
+msgid "Proyecto '%(nombre)s' creado correctamente."
+msgstr "Project '%(nombre)s' created successfully."
+
+#, python-format
+msgid "Proyecto '%(nombre)s' actualizado."
+msgstr "Project '%(nombre)s' updated."
+
+#, python-format
+msgid "Editar %(nombre)s"
+msgstr "Edit %(nombre)s"
+
+#, python-format
+msgid "Supervisor %(usuario)s asignado al proyecto."
+msgstr "Supervisor %(usuario)s assigned to the project."
+
+#, python-format
+msgid "%(usuario)s ya estaba asignado a este proyecto."
+msgstr "%(usuario)s was already assigned to this project."
+
+msgid "Horas"
+msgstr "Hours"
+
+msgid "Pago eliminado."
+msgstr "Payment deleted."
+
+msgid "Pago de mano de obra registrado."
+msgstr "Labor payment recorded."
+
+msgid "Pago actualizado."
+msgstr "Payment updated."
+
+msgid "Presupuesto de mano de obra actualizado."
+msgstr "Labor budget updated."
+
+#, python-format
+msgid "Nuevo pago de mano de obra · %(proyecto)s"
+msgstr "New labor payment · %(proyecto)s"
+
+#, python-format
+msgid "Editar pago · %(proyecto)s"
+msgstr "Edit payment · %(proyecto)s"
+
+#, python-format
+msgid "Presupuesto de mano de obra · %(proyecto)s"
+msgstr "Labor budget · %(proyecto)s"
+
+msgid "Mano de obra"
+msgstr "Labor"
+
+msgid "proveedores"
+msgstr "suppliers"
+
+msgid "número de factura"
+msgstr "invoice number"
+
+msgid "PDF o foto de la factura"
+msgstr "PDF or photo of the invoice"
+
+msgid "descripción / periodo"
+msgstr "description / period"
+
+msgid "pago de mano de obra"
+msgstr "labor payment"
+
+msgid "pagos de mano de obra"
+msgstr "labor payments"
+
+msgid "presupuesto de mano de obra"
+msgstr "labor budget"
+
+msgid "material del presupuesto"
+msgstr "budget material"
+
+msgid "Ya existe una factura de este proveedor con ese número."
+msgstr "An invoice from this supplier with that number already exists."
+
+msgid "— Elige un proveedor —"
+msgstr "— Choose a supplier —"
+
+#, python-format
+msgid "Agrega al menos %(num)d ítem a la factura."
+msgstr "Add at least %(num)d item to the invoice."
+
+msgid "Correo electrónico"
+msgstr "Email"
+
+msgid "Precio unitario"
+msgstr "Unit price"
+
+msgid "Ya existe un proveedor con ese nombre."
+msgstr "A supplier with that name already exists."
+
+#, python-format
+msgid "El archivo no puede pesar más de %(max)d MB."
+msgstr "The file cannot be larger than %(max)d MB."
+
+msgid "La fecha «desde» no puede ser posterior a «hasta»."
+msgstr "The “from” date cannot be later than the “to” date."
+
+#, python-format
+msgid "%(nombre)s activado."
+msgstr "%(nombre)s activated."
+
+#, python-format
+msgid "%(nombre)s desactivado."
+msgstr "%(nombre)s deactivated."
+
+msgid "Proveedor actualizado."
+msgstr "Supplier updated."
+
+#, python-format
+msgid "Nueva factura · %(proyecto)s"
+msgstr "New invoice · %(proyecto)s"
+
+#, python-format
+msgid "Editar factura %(numero)s"
+msgstr "Edit invoice %(numero)s"
+
+#, python-format
+msgid "Factura %(numero)s eliminada."
+msgstr "Invoice %(numero)s deleted."
+
+#, python-format
+msgid "Proveedor «%(nombre)s» creado."
+msgstr "Supplier “%(nombre)s” created."
+
+#, python-format
+msgid "Factura %(numero)s guardada. Total: %(total)s."
+msgstr "Invoice %(numero)s saved. Total: %(total)s."
+
+msgid "Ver comparación"
+msgstr "View comparison"

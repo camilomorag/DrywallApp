@@ -3,6 +3,7 @@ from django.core.paginator import Paginator
 from django.db import IntegrityError, transaction
 from django.db.models import Sum
 from django.shortcuts import get_object_or_404, redirect, render
+from django.utils.translation import gettext as _
 from django.views.decorators.http import require_POST
 
 from cuentas.permisos import proyectos_visibles, requiere_permiso
@@ -33,9 +34,9 @@ def proveedor_crear(request):
     form = ProveedorForm(request.POST or None)
     if form.is_valid():
         proveedor = form.save()
-        messages.success(request, f"Proveedor «{proveedor}» creado.")
+        messages.success(request, _("Proveedor «%(nombre)s» creado.") % {"nombre": proveedor})
         return redirect("finanzas:proveedor_lista")
-    return render(request, "finanzas/proveedor_form.html", {"form": form, "titulo": "Nuevo proveedor"})
+    return render(request, "finanzas/proveedor_form.html", {"form": form, "titulo": _("Nuevo proveedor")})
 
 
 @requiere_permiso(MODULO, "modificacion")
@@ -44,9 +45,9 @@ def proveedor_editar(request, pk):
     form = ProveedorForm(request.POST or None, instance=proveedor)
     if form.is_valid():
         form.save()
-        messages.success(request, "Proveedor actualizado.")
+        messages.success(request, _("Proveedor actualizado."))
         return redirect("finanzas:proveedor_lista")
-    return render(request, "finanzas/proveedor_form.html", {"form": form, "titulo": f"Editar {proveedor}"})
+    return render(request, "finanzas/proveedor_form.html", {"form": form, "titulo": _("Editar %(nombre)s") % {"nombre": proveedor}})
 
 
 @requiere_permiso(MODULO, "modificacion")
@@ -56,7 +57,8 @@ def proveedor_toggle(request, pk):
     proveedor = get_object_or_404(Proveedor, pk=pk)
     proveedor.activo = not proveedor.activo
     proveedor.save(update_fields=["activo"])
-    messages.success(request, f"{proveedor} {'activado' if proveedor.activo else 'desactivado'}.")
+    texto = _("%(nombre)s activado.") if proveedor.activo else _("%(nombre)s desactivado.")
+    messages.success(request, texto % {"nombre": proveedor})
     return redirect("finanzas:proveedor_lista")
 
 
@@ -106,7 +108,7 @@ def _guardar_factura(request, factura, form, formset):
             factura.recalcular_total()
     except IntegrityError:
         # Carrera: otra persona registró el mismo proveedor + número un instante antes.
-        form.add_error(None, "Ya existe una factura de este proveedor con ese número.")
+        form.add_error(None, _("Ya existe una factura de este proveedor con ese número."))
         return False
     return True
 
@@ -120,7 +122,11 @@ def _form_factura(request, factura, visibles, titulo):
     if request.method == "POST" and _guardar_factura(request, factura, form, formset):
         if archivo_anterior and archivo_anterior != form.instance.archivo.name:
             form.instance.archivo.storage.delete(archivo_anterior)  # ya guardó bien: borra el viejo
-        messages.success(request, f"Factura {form.instance.numero} guardada. Total: {form.instance.total}.")
+        messages.success(
+            request,
+            _("Factura %(numero)s guardada. Total: %(total)s.")
+            % {"numero": form.instance.numero, "total": form.instance.total},
+        )
         return redirect("finanzas:factura_detalle", pk=form.instance.pk)
     return render(request, "finanzas/factura_form.html", {
         "form": form, "formset": formset, "titulo": titulo, "factura": factura,
@@ -135,17 +141,19 @@ def factura_crear(request):
     if proyecto is None:  # paso 1: elegir el proyecto (de él dependen los materiales)
         return render(request, "finanzas/elegir_proyecto.html", {
             "form": ElegirProyectoForm(proyectos_visibles=visibles),
-            "titulo": "Nueva factura", "accion": request.path, "boton": "Continuar",
+            "titulo": _("Nueva factura"), "accion": request.path, "boton": _("Continuar"),
         })
     factura = Factura(proyecto=proyecto, creado_por=request.user)
-    return _form_factura(request, factura, visibles, f"Nueva factura · {proyecto}")
+    return _form_factura(
+        request, factura, visibles, _("Nueva factura · %(proyecto)s") % {"proyecto": proyecto})
 
 
 @requiere_permiso(MODULO, "modificacion")
 def factura_editar(request, pk):
     visibles = _visibles(request)
     factura = get_object_or_404(Factura.objects.filter(proyecto__in=visibles), pk=pk)
-    return _form_factura(request, factura, visibles, f"Editar factura {factura.numero}")
+    return _form_factura(
+        request, factura, visibles, _("Editar factura %(numero)s") % {"numero": factura.numero})
 
 
 @requiere_permiso(MODULO, "consulta")
@@ -171,7 +179,7 @@ def factura_eliminar(request, pk):
     factura.delete()
     if archivo:
         archivo.delete(save=False)
-    messages.success(request, f"Factura {numero} eliminada.")
+    messages.success(request, _("Factura %(numero)s eliminada.") % {"numero": numero})
     return redirect("finanzas:factura_lista")
 
 
@@ -185,7 +193,8 @@ def comparacion_precios(request):
     if proyecto is None:
         return render(request, "finanzas/elegir_proyecto.html", {
             "form": ElegirProyectoForm(proyectos_visibles=visibles),
-            "titulo": "Precio real vs. presupuestado", "accion": request.path, "boton": "Ver comparación",
+            "titulo": _("Precio real vs. presupuestado"), "accion": request.path,
+            "boton": _("Ver comparación"),
         })
     return render(request, "finanzas/comparacion_precios.html", {
         "proyecto": proyecto, "datos": comparar_precios(proyecto),

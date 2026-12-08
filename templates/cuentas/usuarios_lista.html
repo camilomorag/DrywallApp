@@ -1,27 +1,29 @@
 {% extends "base.html" %}
-{% block title %}Usuarios{% endblock %}
+{% load i18n cuentas_i18n %}
+{% block title %}{% trans "Usuarios" %}{% endblock %}
 {% block content %}
 <div class="d-flex justify-content-between align-items-center mb-3">
-  <h1 class="h3 dw-titulo mb-0">Usuarios</h1>
-  <a class="btn btn-primary" href="{% url 'cuentas:usuario_crear' %}">Nuevo usuario</a>
+  <h1 class="h3 dw-titulo mb-0">{% trans "Usuarios" %}</h1>
+  <a class="btn btn-primary" href="{% url 'cuentas:usuario_crear' %}">{% trans "Nuevo usuario" %}</a>
 </div>
 <table class="table table-striped bg-white align-middle">
-  <thead><tr><th>Usuario</th><th>Nombre</th><th>Rol</th><th>Estado</th><th></th></tr></thead>
+  <thead><tr><th>{% trans "Usuario" %}</th><th>{% trans "Nombre" %}</th><th>{% trans "Rol" %}</th><th>{% trans "Estado" %}</th><th></th></tr></thead>
   <tbody>
   {% for u in usuarios %}
     <tr>
-      <td>{{ u.username }}</td><td>{{ u.get_full_name }}</td><td>{{ u.rol.nombre }}</td>
-      <td>{% if u.is_active %}<span class="badge text-bg-success">Activo</span>{% else %}<span class="badge text-bg-secondary">Inactivo</span>{% endif %}</td>
+      <td>{{ u.username }}</td><td>{{ u.get_full_name }}</td><td>{{ u.rol|nombre_rol }}</td>
+      <td>{% if u.is_active %}<span class="badge text-bg-success">{% trans "Activo" %}</span>{% else %}<span class="badge text-bg-secondary">{% trans "Inactivo" %}</span>{% endif %}</td>
       <td class="text-end">
-        <a class="btn btn-sm btn-outline-primary" href="{% url 'cuentas:usuario_permisos' u.pk %}">Permisos</a>
-        <a class="btn btn-sm btn-outline-secondary" href="{% url 'cuentas:usuario_editar' u.pk %}">Editar</a>
-        <a class="btn btn-sm btn-outline-secondary" href="{% url 'cuentas:usuario_password' u.pk %}">Contraseña</a>
+        <a class="btn btn-sm btn-outline-primary" href="{% url 'cuentas:usuario_permisos' u.pk %}">{% trans "Permisos" %}</a>
+        <a class="btn btn-sm btn-outline-secondary" href="{% url 'cuentas:usuario_editar' u.pk %}">{% trans "Editar" %}</a>
+        <a class="btn btn-sm btn-outline-secondary" href="{% url 'cuentas:usuario_password' u.pk %}">{% trans "Contraseña" %}</a>
         <form class="d-inline" method="post" action="{% url 'cuentas:usuario_toggle' u.pk %}">{% csrf_token %}
-          <button class="btn btn-sm btn-outline-danger">{% if u.is_active %}Desactivar{% else %}Activar{% endif %}</button></form>
+          <button class="btn btn-sm btn-outline-danger">{% if u.is_active %}{% trans "Desactivar" %}{% else %}{% trans "Activar" %}{% endif %}</button></form>
+        {% blocktrans with nombre=u.username asvar texto_confirmar %}¿Eliminar a {{ nombre }}? Esta acción no se puede deshacer.{% endblocktrans %}
         <form method="post" action="{% url 'cuentas:usuario_eliminar' u.pk %}" class="d-inline"
-      data-confirm="¿Eliminar a {{ u.username }}? Esta acción no se puede deshacer.">
+      data-confirm="{{ texto_confirmar }}">
   {% csrf_token %}
-  <button class="btn btn-sm btn-outline-danger">Eliminar</button>
+  <button class="btn btn-sm btn-outline-danger">{% trans "Eliminar" %}</button>
 </form>
       </td>
     </tr>

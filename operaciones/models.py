@@ -4,6 +4,7 @@ from django.conf import settings
 from django.core.validators import MinValueValidator
 from django.db import models
 from django.utils import timezone
+from django.utils.translation import gettext_lazy as _
 
 
 class Trabajador(models.Model):
@@ -13,8 +14,8 @@ class Trabajador(models.Model):
 
     class Meta:
         ordering = ["nombre"]
-        verbose_name = "Trabajador"
-        verbose_name_plural = "Trabajadores"
+        verbose_name = _("Trabajador")
+        verbose_name_plural = _("Trabajadores")
 
     def __str__(self):
         return self.nombre
@@ -37,8 +38,8 @@ class Asistencia(models.Model):
 
     class Meta:
         ordering = ["-fecha", "-hora_entrada"]
-        verbose_name = "Asistencia"
-        verbose_name_plural = "Asistencias"
+        verbose_name = _("Asistencia")
+        verbose_name_plural = _("Asistencias")
 
     def __str__(self):
         return f"{self.trabajador} · {self.fecha}"
@@ -46,8 +47,8 @@ class Asistencia(models.Model):
 
 class RecepcionMaterial(models.Model):
     class Lugar(models.TextChoices):
-        BODEGA = "BODEGA", "Bodega"
-        OBRA = "OBRA", "Obra"
+        BODEGA = "BODEGA", _("Bodega")
+        OBRA = "OBRA", _("Obra")
 
     proyecto = models.ForeignKey(
         "proyectos.Proyecto", on_delete=models.CASCADE, related_name="recepciones_material"
@@ -69,8 +70,8 @@ class RecepcionMaterial(models.Model):
 
     class Meta:
         ordering = ["-fecha", "-id"]
-        verbose_name = "Recepción de material"
-        verbose_name_plural = "Recepciones de material"
+        verbose_name = _("Recepción de material")
+        verbose_name_plural = _("Recepciones de material")
 
     def __str__(self):
         return f"{self.proyecto} · {self.fecha} · {self.get_lugar_display()}"
@@ -102,8 +103,8 @@ class RecepcionItem(models.Model):
     )
 
     class Meta:
-        verbose_name = "Ítem recibido"
-        verbose_name_plural = "Ítems recibidos"
+        verbose_name = _("Ítem recibido")
+        verbose_name_plural = _("Ítems recibidos")
 
     def __str__(self):
         return f"{self.material or self.descripcion} × {self.cantidad}"

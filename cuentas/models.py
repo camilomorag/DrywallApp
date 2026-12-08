@@ -1,5 +1,6 @@
 from django.contrib.auth.models import AbstractUser
 from django.db import models
+from django.utils.translation import gettext_lazy as _
 
 
 class Usuario(AbstractUser):
@@ -30,15 +31,15 @@ class PermisoModulo(models.Model):
     """Una fila por usuario y módulo. Si no hay fila, el usuario no tiene acceso."""
 
     class Modulo(models.TextChoices):
-        PROYECTOS = "proyectos", "Proyectos"
-        ASISTENCIA = "asistencia", "Asistencia"
-        MATERIALES = "materiales", "Materiales"
-        FINANZAS = "finanzas", "Facturas y costos"
-        DASHBOARD = "dashboard", "Dashboard"
+        PROYECTOS = "proyectos", _("Proyectos")
+        ASISTENCIA = "asistencia", _("Asistencia")
+        MATERIALES = "materiales", _("Materiales")
+        FINANZAS = "finanzas", _("Facturas y costos")
+        DASHBOARD = "dashboard", _("Dashboard")
 
     class Nivel(models.TextChoices):
-        CONSULTA = "consulta", "Solo consulta"
-        MODIFICACION = "modificacion", "Modificación"
+        CONSULTA = "consulta", _("Solo consulta")
+        MODIFICACION = "modificacion", _("Modificación")
 
     usuario = models.ForeignKey(Usuario, on_delete=models.CASCADE, related_name="permisos")
     modulo = models.CharField(max_length=20, choices=Modulo.choices)
@@ -60,7 +61,7 @@ class Rol(models.Model):
 
     class Meta:
         ordering = ["nombre"]
-        verbose_name_plural = "roles"
+        verbose_name_plural = _("roles")
 
     def __str__(self):
         return self.nombre

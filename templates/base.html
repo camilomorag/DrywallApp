@@ -1,4 +1,4 @@
-﻿{% load static finanzas_tags i18n %}
+﻿{% load static finanzas_tags i18n cuentas_i18n %}
 {% get_current_language as LANGUAGE_CODE %}
 <!doctype html>
 <html lang="{{ LANGUAGE_CODE }}">
@@ -37,7 +37,7 @@
             class="btn btn-outline-light {% if LANGUAGE_CODE == 'en' %}active{% endif %}">EN</button>
         </form>
         {% if user.is_authenticated %}
-        <div class="dw-usuario text-end">{{ user }}<small>{{ user.get_rol_display }}</small></div>
+        <div class="dw-usuario text-end">{{ user }}<small>{{ user.rol|nombre_rol }}</small></div>
         <form method="post" action="{% url 'cuentas:logout' %}">{% csrf_token %}
           <button class="btn btn-sm btn-outline-light">{% trans "Salir" %}</button>
         </form>

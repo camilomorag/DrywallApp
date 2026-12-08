@@ -1,17 +1,18 @@
 {% extends "base.html" %}
-{% block title %}Inicio{% endblock %}
+{% load i18n cuentas_i18n %}
+{% block title %}{% trans "Inicio" %}{% endblock %}
 {% block banda %}
 <div class="dw-banda"><div class="container">
-  <h1>Hola, {{ user.first_name|default:user.username }}</h1>
-  <p>Tu rol: {{ user.rol.nombre }}</p>
+  <h1>{% blocktrans with nombre=user.first_name|default:user.username %}Hola, {{ nombre }}{% endblocktrans %}</h1>
+  <p>{% trans "Tu rol" %}: {{ user.rol|nombre_rol }}</p>
 </div></div>
 {% endblock %}
 {% block content %}
-<h2 class="h4 dw-titulo">Tus módulos</h2>
+<h2 class="h4 dw-titulo">{% trans "Tus módulos" %}</h2>
 {% for etiqueta, nivel in modulos %}
   <div class="dw-modulo"><strong>{{ etiqueta }}</strong>
-    <span class="badge text-bg-{% if nivel == 'modificacion' %}success{% else %}secondary{% endif %}">{% if nivel == 'modificacion' %}Modificación{% else %}Solo consulta{% endif %}</span></div>
+    <span class="badge text-bg-{% if nivel == 'modificacion' %}success{% else %}secondary{% endif %}">{% if nivel == 'modificacion' %}{% trans "Modificación" %}{% else %}{% trans "Solo consulta" %}{% endif %}</span></div>
 {% empty %}
-  <p class="text-muted">Aún no tienes módulos asignados. Pídelo al Master.</p>
+  <p class="text-muted">{% trans "Aún no tienes módulos asignados. Pídelo al Master." %}</p>
 {% endfor %}
 {% endblock %}
