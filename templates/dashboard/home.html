@@ -21,6 +21,8 @@
   .chip-verde    { --c: #2e7d32; }
   .filtro-estado .chip.activo { background: #5c6bc0; border-color: #5c6bc0; color: #fff; }
   .filtro-estado .chip.activo .punto { box-shadow: 0 0 0 2px #fff; }
+  .dw-proyecto-link { color: #313652; text-decoration: none; font-style: italic; font-weight: 700; }
+  .dw-proyecto-link:hover { color: #5c6bc0; text-decoration: underline; text-underline-offset: .25rem; }
 </style>
 {% endblock %}
 {% block content %}
@@ -40,7 +42,7 @@
   <div class="col-md-6 col-lg-4">
     <div class="card shadow-sm h-100"><div class="card-body">
       <div class="d-flex justify-content-between align-items-start mb-3">
-        <a class="h5 dw-titulo" href="{% url 'dashboard:detalle' t.proyecto.pk %}">{{ t.proyecto.nombre }}</a>
+        <a class="h5 dw-proyecto-link" href="{% url 'dashboard:detalle' t.proyecto.pk %}">{{ t.proyecto.nombre }}</a>
         {% include "finanzas/_semaforo.html" with estado=t.estado %}
       </div>
       {% for nombre, ind in t.indicadores %}{% include "dashboard/_barra.html" with nombre=nombre ind=ind %}{% endfor %}
