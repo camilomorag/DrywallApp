@@ -1,4 +1,4 @@
-﻿{% load static finanzas_tags %}
+{% load static finanzas_tags %}
 <!doctype html>
 <html lang="es">
 
@@ -43,6 +43,11 @@
       <ul class="nav">
         <li class="nav-item"><a class="nav-link {% if request.resolver_match.url_name == 'inicio' %}active{% endif %}"
             href="{% url 'cuentas:inicio' %}">Inicio</a></li>
+        {% if user.es_master or user.rol_id == "ADMINISTRADOR" %}
+        <li class="nav-item"><a
+            class="nav-link {% if request.resolver_match.app_name == 'dashboard' %}active{% endif %}"
+            href="{% url 'dashboard:home' %}">Dashboard</a></li>
+        {% endif %}
         <li class="nav-item"><a
             class="nav-link {% if request.resolver_match.app_name == 'proyectos' %}active{% endif %}"
             href="{% url 'proyectos:lista' %}">Proyectos</a></li>
