@@ -1,15 +1,16 @@
 {% extends "base.html" %}
-{% block title %}Costos · {{ proyecto }}{% endblock %}
+{% load i18n %}
+{% block title %}{% blocktrans %}Costos · {{ proyecto }}{% endblocktrans %}{% endblock %}
 {% block content %}
 <div class="d-flex justify-content-between align-items-center mb-3">
-  <h1 class="h3 dw-titulo mb-0">Costos del proyecto · {{ proyecto }}</h1>
-  <a class="btn btn-outline-secondary" href="{% url 'proyectos:detalle' proyecto.pk %}">← Proyecto</a>
+  <h1 class="h3 dw-titulo mb-0">{% blocktrans %}Costos del proyecto · {{ proyecto }}{% endblocktrans %}</h1>
+  <a class="btn btn-outline-secondary" href="{% url 'proyectos:detalle' proyecto.pk %}">← {% trans "Proyecto" %}</a>
 </div>
 
 <table class="table bg-white align-middle">
   <thead>
-    <tr><th>Rubro</th><th class="text-end">Presupuesto</th><th class="text-end">Gasto real</th>
-        <th class="text-end">Diferencia</th><th class="text-end">% consumido</th><th>Estado</th></tr>
+    <tr><th>{% trans "Rubro" %}</th><th class="text-end">{% trans "Presupuesto" %}</th><th class="text-end">{% trans "Gasto real" %}</th>
+        <th class="text-end">{% trans "Diferencia" %}</th><th class="text-end">% {% trans "consumido" %}</th><th>{% trans "Estado" %}</th></tr>
   </thead>
   <tbody>
     {% for r in resumen.rubros %}
@@ -26,7 +27,7 @@
   <tfoot>
     {% with t=resumen.total %}
     <tr class="fw-bold">
-      <td>Total</td>
+      <td>{% trans "Total" %}</td>
       <td class="text-end">{{ t.presupuestado|floatformat:"2g" }}</td>
       <td class="text-end">{{ t.real|floatformat:"2g" }}</td>
       <td class="text-end">{{ t.diferencia|floatformat:"2g" }}</td>
@@ -36,20 +37,20 @@
     {% endwith %}
   </tfoot>
 </table>
-<p class="text-muted small">Diferencia = gasto real − presupuesto (negativa: queda margen). Umbral de alerta: {{ proyecto.umbral_alerta }} %.</p>
+<p class="text-muted small">{% blocktrans with umbral=proyecto.umbral_alerta %}Diferencia = gasto real − presupuesto (negativa: queda margen). Umbral de alerta: {{ umbral }} %.{% endblocktrans %}</p>
 
 <div class="d-flex justify-content-between align-items-center mt-4 mb-2">
-  <h2 class="h5 dw-titulo mb-0">Pagos de mano de obra</h2>
+  <h2 class="h5 dw-titulo mb-0">{% trans "Pagos de mano de obra" %}</h2>
   {% if puede_editar %}
   <div class="d-flex gap-2">
-    <a class="btn btn-outline-secondary" href="{% url 'finanzas:presupuesto_mo_editar' proyecto.pk %}">Editar presupuesto de mano de obra</a>
-    <a class="btn btn-primary" href="{% url 'finanzas:pago_crear' proyecto.pk %}">Registrar pago</a>
+    <a class="btn btn-outline-secondary" href="{% url 'finanzas:presupuesto_mo_editar' proyecto.pk %}">{% trans "Editar presupuesto de mano de obra" %}</a>
+    <a class="btn btn-primary" href="{% url 'finanzas:pago_crear' proyecto.pk %}">{% trans "Registrar pago" %}</a>
   </div>
   {% endif %}
 </div>
 
 <table class="table table-striped bg-white align-middle">
-  <thead><tr><th>Fecha</th><th>Descripción / periodo</th><th class="text-end">Monto</th><th></th></tr></thead>
+  <thead><tr><th>{% trans "Fecha" %}</th><th>{% trans "Descripción / periodo" %}</th><th class="text-end">{% trans "Monto" %}</th><th></th></tr></thead>
   <tbody>
     {% for p in pagos %}
     <tr>
@@ -58,15 +59,16 @@
       <td class="text-end">{{ p.monto|floatformat:"2g" }}</td>
       <td class="text-end">
         {% if puede_editar %}
-        <a class="btn btn-sm btn-outline-secondary" href="{% url 'finanzas:pago_editar' p.pk %}">Editar</a>
+        <a class="btn btn-sm btn-outline-secondary" href="{% url 'finanzas:pago_editar' p.pk %}">{% trans "Editar" %}</a>
+        {% blocktrans with monto=p.monto asvar texto_confirmar %}¿Eliminar este pago de {{ monto }}? Esta acción no se puede deshacer.{% endblocktrans %}
         <form class="d-inline" method="post" action="{% url 'finanzas:pago_eliminar' p.pk %}"
-              data-confirm="¿Eliminar este pago de {{ p.monto }}? Esta acción no se puede deshacer.">{% csrf_token %}
-          <button class="btn btn-sm btn-outline-danger">Eliminar</button></form>
+              data-confirm="{{ texto_confirmar }}">{% csrf_token %}
+          <button class="btn btn-sm btn-outline-danger">{% trans "Eliminar" %}</button></form>
         {% endif %}
       </td>
     </tr>
     {% empty %}
-    <tr><td colspan="4" class="text-center text-muted">Aún no hay pagos registrados.</td></tr>
+    <tr><td colspan="4" class="text-center text-muted">{% trans "Aún no hay pagos registrados." %}</td></tr>
     {% endfor %}
   </tbody>
 </table>

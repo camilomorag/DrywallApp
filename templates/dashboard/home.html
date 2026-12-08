@@ -1,5 +1,6 @@
 {% extends "base.html" %}
-{% block title %}Dashboard{% endblock %}
+{% load i18n %}
+{% block title %}{% trans "Dashboard" %}{% endblock %}
 {% block extra_head %}
 <style>
   .filtro-estado { display: flex; gap: .5rem; flex-wrap: wrap; }
@@ -24,12 +25,12 @@
 {% endblock %}
 {% block content %}
 <div class="d-flex justify-content-between align-items-center mb-3">
-  <h1 class="h3 dw-titulo mb-0">Dashboard</h1>
-  <div class="filtro-estado" role="group" aria-label="Filtrar por estado">
-    <a class="chip {% if not estado_actual %}activo{% endif %}" href="{% url 'dashboard:home' %}">Todos</a>
+  <h1 class="h3 dw-titulo mb-0">{% trans "Dashboard" %}</h1>
+  <div class="filtro-estado" role="group" aria-label="{% trans 'Filtrar por estado' %}">
+    <a class="chip {% if not estado_actual %}activo{% endif %}" href="{% url 'dashboard:home' %}">{% trans "Todos" %}</a>
     {% for e in estados %}
     <a class="chip chip-{{ e }} {% if estado_actual == e %}activo{% endif %}" href="?estado={{ e }}">
-      <span class="punto"></span>{% if e == "rojo" %}Excedido{% elif e == "amarillo" %}Cerca del límite{% else %}Dentro{% endif %}
+      <span class="punto"></span>{% if e == "rojo" %}{% trans "Excedido" %}{% elif e == "amarillo" %}{% trans "Cerca del límite" %}{% else %}{% trans "Dentro" %}{% endif %}
     </a>
     {% endfor %}
   </div>
@@ -46,7 +47,7 @@
     </div></div>
   </div>
   {% empty %}
-  <p class="text-muted">No hay proyectos para mostrar.</p>
+  <p class="text-muted">{% trans "No hay proyectos para mostrar." %}</p>
   {% endfor %}
 </div>
 {% endblock %}

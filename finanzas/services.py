@@ -5,6 +5,7 @@ T8 deja `materiales` real. T9 completa `mano_obra` (suma de PagoManoObra).
 from decimal import ROUND_HALF_UP, Decimal
 
 from django.db.models import Sum
+from django.utils.translation import gettext as _
 
 from proyectos.semaforo import comparar
 
@@ -50,8 +51,8 @@ def resumen_costos(proyecto):
     umbral = proyecto.umbral_alerta
     return {
         "rubros": [
-            {"nombre": "Materiales", **comparar(gasto["materiales"], pres_mat, umbral)},
-            {"nombre": "Mano de obra", **comparar(gasto["mano_obra"], pres_mo, umbral)},
+            {"nombre": _("Materiales"), **comparar(gasto["materiales"], pres_mat, umbral)},
+            {"nombre": _("Mano de obra"), **comparar(gasto["mano_obra"], pres_mo, umbral)},
         ],
         "total": comparar(gasto["total"], pres_mat + pres_mo, umbral),
         "presupuesto_materiales": pres_mat,

@@ -2,6 +2,8 @@
 from decimal import Decimal
 from importlib import import_module
 
+from django.utils.translation import gettext as _
+
 from cuentas.permisos import proyectos_visibles
 from finanzas.services import resumen_costos
 from proyectos.semaforo import comparar, comparar_material, peor_estado
@@ -69,11 +71,11 @@ def indicador_materiales(proyecto):
 
 def tarjeta(proyecto):
     indicadores = [
-        ("Horas", indicador_horas(proyecto)),
-        ("Materiales", indicador_materiales(proyecto)),
-        ("Costos", indicador_costos(proyecto)),
+        (_("Horas"), indicador_horas(proyecto)),
+        (_("Materiales"), indicador_materiales(proyecto)),
+        (_("Costos"), indicador_costos(proyecto)),
     ]
-    estado = peor_estado(i["estado"] for _, i in indicadores if i)
+    estado = peor_estado(i["estado"] for _nombre, i in indicadores if i)
     return {"proyecto": proyecto, "estado": estado, "indicadores": indicadores}
 
 

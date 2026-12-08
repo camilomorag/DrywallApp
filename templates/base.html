@@ -1,6 +1,7 @@
-{% load static finanzas_tags %}
+﻿{% load static finanzas_tags i18n cuentas_i18n %}
+{% get_current_language as LANGUAGE_CODE %}
 <!doctype html>
-<html lang="es">
+<html lang="{{ LANGUAGE_CODE }}">
 
 <head>
   <meta charset="utf-8">
@@ -17,7 +18,7 @@
 <body>
   <div class="dw-topbar">
     <div class="container d-flex justify-content-between">
-      <span>Sistema de control de presupuesto de proyectos</span>
+      <span>{% trans "Sistema de control de presupuesto de proyectos" %}</span>
       <span>{% now "l, j F Y" %}</span>
     </div>
   </div>
@@ -26,14 +27,22 @@
     <div class="container d-flex justify-content-between align-items-center">
       <a href="{% url 'cuentas:inicio' %}"><img class="dw-logo" src="{% static 'img/logo.svg' %}"
           alt="Diaza Drywall Systems"></a>
-      {% if user.is_authenticated %}
       <div class="d-flex align-items-center gap-3">
-        <div class="dw-usuario text-end">{{ user }}<small>{{ user.get_rol_display }}</small></div>
-        <form method="post" action="{% url 'cuentas:logout' %}">{% csrf_token %}
-          <button class="btn btn-sm btn-outline-light">Salir</button>
+        <form action="{% url 'set_language' %}" method="post" class="btn-group btn-group-sm"
+          role="group" aria-label="{% trans 'Idioma' %}">{% csrf_token %}
+          <input type="hidden" name="next" value="{{ request.get_full_path }}">
+          <button type="submit" name="language" value="es"
+            class="btn btn-outline-light {% if LANGUAGE_CODE == 'es' %}active{% endif %}">ES</button>
+          <button type="submit" name="language" value="en"
+            class="btn btn-outline-light {% if LANGUAGE_CODE == 'en' %}active{% endif %}">EN</button>
         </form>
+        {% if user.is_authenticated %}
+        <div class="dw-usuario text-end">{{ user }}<small>{{ user.rol|nombre_rol }}</small></div>
+        <form method="post" action="{% url 'cuentas:logout' %}">{% csrf_token %}
+          <button class="btn btn-sm btn-outline-light">{% trans "Salir" %}</button>
+        </form>
+        {% endif %}
       </div>
-      {% endif %}
     </div>
   </header>
 
@@ -42,30 +51,30 @@
     <div class="container">
       <ul class="nav">
         <li class="nav-item"><a class="nav-link {% if request.resolver_match.url_name == 'inicio' %}active{% endif %}"
-            href="{% url 'cuentas:inicio' %}">Inicio</a></li>
+            href="{% url 'cuentas:inicio' %}">{% trans "Inicio" %}</a></li>
         {% if user.es_master or user.rol_id == "ADMINISTRADOR" %}
         <li class="nav-item"><a
             class="nav-link {% if request.resolver_match.app_name == 'dashboard' %}active{% endif %}"
-            href="{% url 'dashboard:home' %}">Dashboard</a></li>
+            href="{% url 'dashboard:home' %}">{% trans "Dashboard" %}</a></li>
         {% endif %}
         <li class="nav-item"><a
             class="nav-link {% if request.resolver_match.app_name == 'proyectos' %}active{% endif %}"
-            href="{% url 'proyectos:lista' %}">Proyectos</a></li>
+            href="{% url 'proyectos:lista' %}">{% trans "Proyectos" %}</a></li>
         {% if user.es_master %}
         <li class="nav-item"><a class="nav-link {% if 'usuario' in request.resolver_match.url_name %}active{% endif %}"
-            href="{% url 'cuentas:usuarios_lista' %}">Usuarios</a></li>
+            href="{% url 'cuentas:usuarios_lista' %}">{% trans "Usuarios" %}</a></li>
         {% endif %}
         {% puede_finanzas as ver_finanzas %}
         {% if ver_finanzas %}
         <li class="nav-item"><a
             class="nav-link {% if request.resolver_match.app_name == 'finanzas' and 'factura' in request.resolver_match.url_name %}active{% endif %}"
-            href="{% url 'finanzas:factura_lista' %}">Facturas</a></li>
+            href="{% url 'finanzas:factura_lista' %}">{% trans "Facturas" %}</a></li>
         <li class="nav-item"><a
             class="nav-link {% if request.resolver_match.app_name == 'finanzas' and 'proveedor' in request.resolver_match.url_name %}active{% endif %}"
-            href="{% url 'finanzas:proveedor_lista' %}">Proveedores</a></li>
+            href="{% url 'finanzas:proveedor_lista' %}">{% trans "Proveedores" %}</a></li>
         <li class="nav-item"><a
             class="nav-link {% if request.resolver_match.url_name == 'comparacion_precios' %}active{% endif %}"
-            href="{% url 'finanzas:comparacion_precios' %}">Precios vs. presupuesto</a></li>
+            href="{% url 'finanzas:comparacion_precios' %}">{% trans "Precios vs. presupuesto" %}</a></li>
         {% endif %}
         {% block nav_extra %}{% endblock %}
       </ul>
@@ -86,18 +95,18 @@
 
   <footer class="dw-footer">
     <div class="container d-flex justify-content-between flex-wrap gap-2">
-      <span>© Diaza Drywall Systems Corp · Sistema interno de control de presupuesto</span>
+      <span>© Diaza Drywall Systems Corp · {% trans "Sistema interno de control de presupuesto" %}</span>
       <span>10871 SW 188 St, Miami, FL 33157</span>
     </div>
   </footer>
 
   <dialog id="dw-confirm">
     <form method="dialog">
-      <h2 class="h5 dw-titulo mb-2">Confirmar acción</h2>
+      <h2 class="h5 dw-titulo mb-2">{% trans "Confirmar acción" %}</h2>
       <p id="dw-confirm-texto" class="mb-4"></p>
       <div class="d-flex justify-content-end gap-2">
-        <button value="cancel" class="btn btn-outline-secondary">Cancelar</button>
-        <button value="ok" class="btn btn-danger">Sí, eliminar</button>
+        <button value="cancel" class="btn btn-outline-secondary">{% trans "Cancelar" %}</button>
+        <button value="ok" class="btn btn-danger">{% trans "Sí, eliminar" %}</button>
       </div>
     </form>
   </dialog>
@@ -127,6 +136,7 @@
       d.showModal();
     });
   </script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 
 </html>

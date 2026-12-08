@@ -1,22 +1,33 @@
 from django import forms
 from django.contrib.auth.forms import UserCreationForm
+from django.utils.translation import gettext_lazy as _
 
 from .models import PermisoModulo, Usuario
+from .traducciones import nombre_rol
 
-OPCIONES_NIVEL = [("", "Sin acceso")] + list(PermisoModulo.Nivel.choices)
+OPCIONES_NIVEL = [("", _("Sin acceso"))] + list(PermisoModulo.Nivel.choices)
 
 
 class UsuarioCrearForm(UserCreationForm):
     class Meta:
         model = Usuario
         fields = ("username", "first_name", "last_name", "email", "rol")
+        labels = {"rol": _("Rol")}
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.fields["rol"].label_from_instance = nombre_rol  # nombres de rol traducidos
 
 
 class UsuarioEditarForm(forms.ModelForm):
     class Meta:
         model = Usuario
         fields = ("first_name", "last_name", "email", "rol", "is_active")
-        labels = {"is_active": "Activo"}
+        labels = {"is_active": _("Activo"), "rol": _("Rol")}
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.fields["rol"].label_from_instance = nombre_rol
 
 
 class PermisosForm(forms.Form):

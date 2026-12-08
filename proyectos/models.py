@@ -3,26 +3,27 @@ from decimal import Decimal
 from django.conf import settings
 from django.core.validators import MaxValueValidator, MinValueValidator
 from django.db import models
+from django.utils.translation import gettext_lazy as _
 
 
 class Proyecto(models.Model):
     class Estado(models.TextChoices):
-        ACTIVO = "ACTIVO", "Activo"
-        PAUSADO = "PAUSADO", "Pausado"
-        CERRADO = "CERRADO", "Cerrado"
+        ACTIVO = "ACTIVO", _("Activo")
+        PAUSADO = "PAUSADO", _("Pausado")
+        CERRADO = "CERRADO", _("Cerrado")
 
-    nombre = models.CharField("Nombre del proyecto", max_length=150)
+    nombre = models.CharField(_("Nombre del proyecto"), max_length=150)
     direccion = models.CharField(
-        "Edificio / Dirección", max_length=250, blank=True)
-    cliente = models.CharField("Cliente", max_length=150, blank=True)
+        _("Edificio / Dirección"), max_length=250, blank=True)
+    cliente = models.CharField(_("Cliente"), max_length=150, blank=True)
     estado = models.CharField(
-        "Estado",
+        _("Estado"),
         max_length=10,
         choices=Estado.choices,
         default=Estado.ACTIVO,
     )
     umbral_alerta = models.DecimalField(
-        "Umbral de alerta (%)",
+        _("Umbral de alerta (%)"),
         max_digits=5,
         decimal_places=2,
         default=Decimal("90.00"),
@@ -30,15 +31,15 @@ class Proyecto(models.Model):
             MinValueValidator(Decimal("0.01")),
             MaxValueValidator(Decimal("100.00")),
         ],
-        help_text="Porcentaje preventivo para activar alerta amarilla (por defecto 90%).",
+        help_text=_("Porcentaje preventivo para activar alerta amarilla (por defecto 90%)."),
     )
     creado_en = models.DateTimeField(auto_now_add=True)
     actualizado_en = models.DateTimeField(auto_now=True)
 
     class Meta:
         ordering = ["nombre"]
-        verbose_name = "Proyecto"
-        verbose_name_plural = "Proyectos"
+        verbose_name = _("Proyecto")
+        verbose_name_plural = _("Proyectos")
 
     def __str__(self):
         return self.nombre
@@ -58,8 +59,8 @@ class AsignacionSupervisor(models.Model):
     asignado_en = models.DateTimeField(auto_now_add=True)
 
     class Meta:
-        verbose_name = "Asignación de supervisor"
-        verbose_name_plural = "Asignaciones de supervisores"
+        verbose_name = _("Asignación de supervisor")
+        verbose_name_plural = _("Asignaciones de supervisores")
         constraints = [
             models.UniqueConstraint(
                 fields=["proyecto", "usuario"],

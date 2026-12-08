@@ -1,5 +1,6 @@
 from django.contrib import messages
 from django.shortcuts import get_object_or_404, redirect, render
+from django.utils.translation import gettext as _
 from django.views.decorators.http import require_POST
 
 from cuentas.permisos import proyectos_visibles, requiere_permiso, tiene_permiso
@@ -40,10 +41,10 @@ def pago_crear(request, pk):
         pago.proyecto = proyecto
         pago.creado_por = request.user
         pago.save()
-        messages.success(request, "Pago de mano de obra registrado.")
+        messages.success(request, _("Pago de mano de obra registrado."))
         return redirect("finanzas:costos_proyecto", pk=proyecto.pk)
     return render(request, "finanzas/costos_form.html", {
-        "form": form, "proyecto": proyecto, "titulo": f"Nuevo pago de mano de obra · {proyecto}",
+        "form": form, "proyecto": proyecto, "titulo": _("Nuevo pago de mano de obra · %(proyecto)s") % {"proyecto": proyecto},
     })
 
 
@@ -53,10 +54,10 @@ def pago_editar(request, pk):
     form = PagoManoObraForm(request.POST or None, instance=pago)
     if form.is_valid():
         form.save()
-        messages.success(request, "Pago actualizado.")
+        messages.success(request, _("Pago actualizado."))
         return redirect("finanzas:costos_proyecto", pk=pago.proyecto_id)
     return render(request, "finanzas/costos_form.html", {
-        "form": form, "proyecto": pago.proyecto, "titulo": f"Editar pago · {pago.proyecto}",
+        "form": form, "proyecto": pago.proyecto, "titulo": _("Editar pago · %(proyecto)s") % {"proyecto": pago.proyecto},
     })
 
 
@@ -66,19 +67,19 @@ def pago_eliminar(request, pk):
     pago = _pago(request, pk)
     proyecto_id = pago.proyecto_id
     pago.delete()
-    messages.success(request, "Pago eliminado.")
+    messages.success(request, _("Pago eliminado."))
     return redirect("finanzas:costos_proyecto", pk=proyecto_id)
 
 
 @requiere_permiso(MODULO, "modificacion")
 def presupuesto_mo_editar(request, pk):
     proyecto = _proyecto(request, pk)
-    fila, _ = PresupuestoManoObra.objects.get_or_create(proyecto=proyecto)
+    fila, _creada = PresupuestoManoObra.objects.get_or_create(proyecto=proyecto)
     form = PresupuestoManoObraForm(request.POST or None, instance=fila)
     if form.is_valid():
         form.save()
-        messages.success(request, "Presupuesto de mano de obra actualizado.")
+        messages.success(request, _("Presupuesto de mano de obra actualizado."))
         return redirect("finanzas:costos_proyecto", pk=proyecto.pk)
     return render(request, "finanzas/costos_form.html", {
-        "form": form, "proyecto": proyecto, "titulo": f"Presupuesto de mano de obra · {proyecto}",
-    })
+        "form": form, "proyecto": proyecto, "titulo": _("Presupuesto de mano de obra · %(proyecto)s") % {"proyecto": proyecto},
+    })
