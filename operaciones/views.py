@@ -1,9 +1,12 @@
 from django.contrib import messages
 from django.db import transaction
 from django.shortcuts import get_object_or_404, redirect, render
+from django.utils.translation import gettext as _
 from django.views.decorators.http import require_POST
 
-from cuentas.permisos import CONSULTA, MODIFICACION, proyectos_visibles, requiere_permiso
+from cuentas.permisos import (
+    CONSULTA, MODIFICACION, proyectos_visibles, requiere_permiso, tiene_permiso,
+)
 
 from .forms import AnulacionForm, ElegirProyectoForm, RecepcionForm, RecepcionItemFormSet
 from .models import RecepcionMaterial
@@ -20,13 +23,8 @@ def _visibles(request):
 def materiales_proyecto(request, pk):
     proyecto = get_object_or_404(_visibles(request), pk=pk)
     contexto = datos_panel(proyecto)
-    contexto["puede_modificar"] = request.user.is_authenticated and _puede_modificar(request)
+    contexto["puede_modificar"] = tiene_permiso(request.user, MODULO, MODIFICACION)
     return render(request, "operaciones/materiales.html", contexto)
-
-
-def _puede_modificar(request):
-    from cuentas.permisos import tiene_permiso
-    return tiene_permiso(request.user, MODULO, MODIFICACION)
 
 
 def _form_recepcion(request, recepcion, titulo):
@@ -42,7 +40,7 @@ def _form_recepcion(request, recepcion, titulo):
                 recepcion = form.save()
                 formset.instance = recepcion
                 formset.save()
-            messages.success(request, "Recepción de materiales guardada.")
+            messages.success(request, _("Recepción de materiales guardada."))
             return redirect("operaciones:materiales_proyecto", pk=recepcion.proyecto_id)
     return render(request, "operaciones/recepcion_form.html", {
         "form": form, "formset": formset, "titulo": titulo, "recepcion": recepcion,
@@ -57,10 +55,11 @@ def recepcion_crear(request):
     if proyecto is None:  # paso 1: elegir proyecto (de él dependen los materiales)
         return render(request, "operaciones/elegir_proyecto.html", {
             "form": ElegirProyectoForm(proyectos_visibles=visibles),
-            "titulo": "Registrar materiales recibidos",
+            "titulo": _("Registrar materiales recibidos"),
         })
     recepcion = RecepcionMaterial(proyecto=proyecto, registrado_por=request.user)
-    return _form_recepcion(request, recepcion, f"Materiales recibidos · {proyecto}")
+    titulo = _("Materiales recibidos · %(proyecto)s") % {"proyecto": proyecto}
+    return _form_recepcion(request, recepcion, titulo)
 
 
 @requiere_permiso(MODULO, MODIFICACION)
@@ -69,9 +68,10 @@ def recepcion_editar(request, pk):
         RecepcionMaterial.objects.filter(proyecto__in=_visibles(request)).select_related("proyecto"), pk=pk
     )
     if recepcion.anulada:
-        messages.error(request, "Una recepción anulada no se puede editar.")
+        messages.error(request, _("Una recepción anulada no se puede editar."))
         return redirect("operaciones:materiales_proyecto", pk=recepcion.proyecto_id)
-    return _form_recepcion(request, recepcion, f"Editar recepción · {recepcion.proyecto}")
+    titulo = _("Editar recepción · %(proyecto)s") % {"proyecto": recepcion.proyecto}
+    return _form_recepcion(request, recepcion, titulo)
 
 
 @requiere_permiso(MODULO, MODIFICACION)
@@ -82,10 +82,10 @@ def recepcion_anular(request, pk):
     )
     form = AnulacionForm(request.POST)
     if recepcion.anulada:
-        messages.error(request, "La recepción ya estaba anulada.")
+        messages.error(request, _("La recepción ya estaba anulada."))
     elif form.is_valid():
         recepcion.anular(request.user, form.cleaned_data["motivo"])
-        messages.success(request, "Recepción anulada. Ya no cuenta en el contraste.")
+        messages.success(request, _("Recepción anulada. Ya no cuenta en el contraste."))
     else:
         messages.error(request, "; ".join(form.errors["motivo"]))
     return redirect("operaciones:materiales_proyecto", pk=recepcion.proyecto_id)

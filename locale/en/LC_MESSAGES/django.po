@@ -1,0 +1,219 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: DrywallApp\n"
+"Report-Msgid-Bugs-To: \n"
+"Language: en\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "Español"
+msgstr "Español"
+
+msgid "English"
+msgstr "English"
+
+msgid "Sistema de control de presupuesto de proyectos"
+msgstr "Project budget control system"
+
+msgid "Idioma"
+msgstr "Language"
+
+msgid "Salir"
+msgstr "Log out"
+
+msgid "Inicio"
+msgstr "Home"
+
+msgid "Dashboard"
+msgstr "Dashboard"
+
+msgid "Proyectos"
+msgstr "Projects"
+
+msgid "Usuarios"
+msgstr "Users"
+
+msgid "Facturas"
+msgstr "Invoices"
+
+msgid "Proveedores"
+msgstr "Suppliers"
+
+msgid "Precios vs. presupuesto"
+msgstr "Prices vs. budget"
+
+msgid "Sistema interno de control de presupuesto"
+msgstr "Internal budget control system"
+
+msgid "Confirmar acción"
+msgstr "Confirm action"
+
+msgid "Cancelar"
+msgstr "Cancel"
+
+msgid "Sí, eliminar"
+msgstr "Yes, delete"
+
+msgid "Proyecto"
+msgstr "Project"
+
+msgid "— Elige un proyecto —"
+msgstr "— Choose a project —"
+
+msgid "Fecha"
+msgstr "Date"
+
+msgid "Lugar"
+msgstr "Location"
+
+msgid "Material del presupuesto"
+msgstr "Budget material"
+
+msgid "Descripción"
+msgstr "Description"
+
+msgid "Cantidad"
+msgstr "Quantity"
+
+msgid "— fuera de presupuesto —"
+msgstr "— outside budget —"
+
+msgid "Si no eliges material"
+msgstr "If you don't choose a material"
+
+msgid "Elige un material del presupuesto o escribe una descripción."
+msgstr "Choose a budget material or write a description."
+
+#, python-format
+msgid "Agrega al menos %(num)d ítem a la recepción."
+msgstr "Add at least %(num)d item to the receipt."
+
+msgid "Motivo de la anulación"
+msgstr "Reason for voiding"
+
+msgid "Debes indicar el motivo de la anulación."
+msgstr "You must provide the reason for voiding."
+
+msgid "Recepción de materiales guardada."
+msgstr "Materials receipt saved."
+
+msgid "Registrar materiales recibidos"
+msgstr "Record received materials"
+
+#, python-format
+msgid "Materiales recibidos · %(proyecto)s"
+msgstr "Received materials · %(proyecto)s"
+
+#, python-format
+msgid "Editar recepción · %(proyecto)s"
+msgstr "Edit receipt · %(proyecto)s"
+
+msgid "Una recepción anulada no se puede editar."
+msgstr "A voided receipt cannot be edited."
+
+msgid "La recepción ya estaba anulada."
+msgstr "The receipt was already voided."
+
+msgid "Recepción anulada. Ya no cuenta en el contraste."
+msgstr "Receipt voided. It no longer counts in the comparison."
+
+#, python-format
+msgid "Materiales · %(nombre)s"
+msgstr "Materials · %(nombre)s"
+
+#, python-format
+msgid "Materiales recibidos · %(nombre)s"
+msgstr "Received materials · %(nombre)s"
+
+msgid "Continuar"
+msgstr "Continue"
+
+msgid "Ítems recibidos"
+msgstr "Received items"
+
+msgid "Quitar"
+msgstr "Remove"
+
+msgid "Deja en blanco las filas que no uses. Si el material no está en el presupuesto, déjalo en «fuera de presupuesto» y escribe la descripción."
+msgstr "Leave unused rows blank. If the material is not in the budget, leave it as “outside budget” and write the description."
+
+msgid "Guardar recepción"
+msgstr "Save receipt"
+
+msgid "Contraste contra presupuesto"
+msgstr "Comparison against budget"
+
+msgid "Material"
+msgstr "Material"
+
+msgid "Unidad"
+msgstr "Unit"
+
+msgid "Presupuestado"
+msgstr "Budgeted"
+
+msgid "Recibido"
+msgstr "Received"
+
+msgid "Faltante"
+msgstr "Shortfall"
+
+msgid "Excedente"
+msgstr "Excess"
+
+msgid "Estado"
+msgstr "Status"
+
+msgid "Excedido"
+msgstr "Exceeded"
+
+msgid "Cerca del límite"
+msgstr "Near the limit"
+
+msgid "En rango"
+msgstr "Within range"
+
+msgid "Sin datos"
+msgstr "No data"
+
+msgid "Este proyecto no tiene materiales presupuestados."
+msgstr "This project has no budgeted materials."
+
+msgid "Recibido fuera de presupuesto"
+msgstr "Received outside budget"
+
+msgid "Estos ítems llegaron sin estar en el presupuesto aprobado."
+msgstr "These items arrived without being in the approved budget."
+
+msgid "No hay ítems recibidos fuera de presupuesto."
+msgstr "There are no items received outside budget."
+
+msgid "Historial de recepciones"
+msgstr "Receipt history"
+
+msgid "Ítems"
+msgstr "Items"
+
+msgid "Registró"
+msgstr "Recorded by"
+
+msgid "Editar"
+msgstr "Edit"
+
+msgid "Anular"
+msgstr "Void"
+
+msgid "Confirmar anulación"
+msgstr "Confirm voiding"
+
+msgid "Motivo (obligatorio)"
+msgstr "Reason (required)"
+
+#, python-format
+msgid "Anulada: %(motivo)s (%(fecha)s)"
+msgstr "Voided: %(motivo)s (%(fecha)s)"
+
+msgid "Todavía no se han registrado recepciones."
+msgstr "No receipts have been recorded yet."
