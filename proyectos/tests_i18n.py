@@ -10,13 +10,16 @@ from proyectos.models import Proyecto
 
 class ProyectosIdiomaTests(TestCase):
     def setUp(self):
-        self.master = Usuario.objects.create_user("ana", password="x", rol_id="MASTER")
+        self.master = Usuario.objects.create_user(
+            "ana", password="x", rol_id="MASTER")
         aplicar_permisos_por_defecto(self.master)
-        self.proyecto = Proyecto.objects.create(nombre="Torre Mirador", cliente="Constructora Horizonte")
+        self.proyecto = Proyecto.objects.create(
+            nombre="Torre Mirador", cliente="Constructora Horizonte")
         self.client.force_login(self.master)
 
     def idioma(self, codigo):
-        self.client.post(reverse("set_language"), {"language": codigo, "next": "/"})
+        self.client.post(reverse("set_language"), {
+                         "language": codigo, "next": "/"})
 
     def test_lista_en_espanol_y_en_ingles(self):
         r = self.client.get(reverse("proyectos:lista"))
@@ -38,11 +41,13 @@ class ProyectosIdiomaTests(TestCase):
 
     def test_detalle_y_pestanas_en_ingles(self):
         self.idioma("en")
-        r = self.client.get(reverse("proyectos:detalle", args=[self.proyecto.pk]))
+        r = self.client.get(
+            reverse("proyectos:detalle", args=[self.proyecto.pk]))
         self.assertContains(r, "Summary and Supervisors")
         self.assertContains(r, "General information")
         self.assertContains(r, "Assigned supervisors")
-        r = self.client.get(reverse("proyectos:detalle", args=[self.proyecto.pk]) + "?tab=costos")
+        r = self.client.get(reverse("proyectos:detalle", args=[
+                            self.proyecto.pk]) + "?tab=costos")
         self.assertContains(r, "View project costs")
 
     def test_formulario_y_mensajes_en_ingles(self):
@@ -54,4 +59,5 @@ class ProyectosIdiomaTests(TestCase):
         self.assertContains(r, "← Back")
         r = self.client.post(reverse("proyectos:crear"), {
             "nombre": "Edificio Sol", "estado": "ACTIVO", "umbral_alerta": "90.00"}, follow=True)
-        self.assertContains(r, "Project &#x27;Edificio Sol&#x27; created successfully.")
+        self.assertContains(
+            r, "Project &#x27;Edificio Sol&#x27; created successfully.")

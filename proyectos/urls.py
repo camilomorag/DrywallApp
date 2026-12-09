@@ -16,4 +16,14 @@ urlpatterns = [
         views.quitar_supervisor,
         name="quitar_supervisor",
     ),
+    path(
+        "<int:pk>/presupuesto/importar/",
+        views.importar_presupuesto,
+        name="importar_presupuesto",
+    ),
+    path(
+        "<int:pk>/presupuesto/confirmar/",
+        views.confirmar_importacion_presupuesto,
+        name="confirmar_importacion_presupuesto",
+    ),
 ]

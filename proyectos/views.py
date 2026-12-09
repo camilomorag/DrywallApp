@@ -1,3 +1,5 @@
+import base64
+
 from django.contrib import messages
 from django.db.models import Q
 from django.shortcuts import get_object_or_404, redirect, render
@@ -13,7 +15,14 @@ from cuentas.permisos import (
 )
 
 from .forms import AsignacionSupervisorForm, ProyectoForm
+from .forms_importacion import ImportarPresupuestoForm
+from .importers import guardar_presupuesto_importado, parsear_excel_presupuesto
 from .models import AsignacionSupervisor, Proyecto
+from .services import resumen_presupuesto
+
+
+def _clave_sesion_importacion(proyecto_id):
+    return f"importacion_presupuesto_proyecto_{proyecto_id}"
 
 
 @requiere_permiso("proyectos", CONSULTA)
@@ -70,6 +79,12 @@ def proyecto_detalle(request, pk):
         "puede_modificar": puede_modificar,
         "pestana_activa": pestana_activa,
     }
+    if pestana_activa == "presupuesto":
+        contexto.update({
+            "resumen_pres": resumen_presupuesto(proyecto),
+            "materiales_presupuesto": proyecto.materiales_presupuestados.all(),
+            "importaciones_presupuesto": proyecto.importaciones_presupuesto.select_related("usuario")[:10],
+        })
     return render(request, "proyectos/proyecto_detalle.html", contexto)
 
 
@@ -81,7 +96,8 @@ def proyecto_crear(request):
         form.guardar_asignaciones(proyecto)
         messages.success(
             request,
-            _("Proyecto '%(nombre)s' creado correctamente.") % {"nombre": proyecto.nombre},
+            _("Proyecto '%(nombre)s' creado correctamente.") % {
+                "nombre": proyecto.nombre},
         )
         return redirect("proyectos:detalle", pk=proyecto.pk)
     return render(
@@ -144,3 +160,87 @@ def quitar_supervisor(request, pk, asignacion_id):
     messages.success(
         request, _("Supervisor %(nombre)s retirado del proyecto.") % {"nombre": nombre_sup})
     return redirect("proyectos:detalle", pk=proyecto.pk)
+
+
+@requiere_permiso("proyectos", MODIFICACION)
+def importar_presupuesto(request, pk):
+    """Paso 1: subir .xlsx y mostrar pantalla de validación y previsualización."""
+    proyecto = get_object_or_404(proyectos_visibles(request.user), pk=pk)
+    clave_sesion = _clave_sesion_importacion(proyecto.pk)
+    previsualizacion = None
+    nombre_archivo = ""
+
+    if request.method == "POST":
+        form = ImportarPresupuestoForm(request.POST, request.FILES)
+        if form.is_valid():
+            archivo = form.cleaned_data["archivo"]
+            contenido = archivo.read()
+            archivo.seek(0)
+            nombre_archivo = archivo.name
+            previsualizacion = parsear_excel_presupuesto(archivo)
+            if previsualizacion["valido"]:
+                request.session[clave_sesion] = {
+                    "nombre_archivo": nombre_archivo,
+                    "datos": previsualizacion,
+                    "contenido_b64": base64.b64encode(contenido).decode("ascii"),
+                }
+            else:
+                request.session.pop(clave_sesion, None)
+        else:
+            request.session.pop(clave_sesion, None)
+    else:
+        form = ImportarPresupuestoForm()
+        request.session.pop(clave_sesion, None)
+
+    return render(
+        request,
+        "proyectos/importar_presupuesto.html",
+        {
+            "proyecto": proyecto,
+            "form": form,
+            "previsualizacion": previsualizacion,
+            "nombre_archivo": nombre_archivo,
+            "tiene_presupuesto_previo": proyecto.materiales_presupuestados.exists(),
+        },
+    )
+
+
+@requiere_permiso("proyectos", MODIFICACION)
+@require_POST
+def confirmar_importacion_presupuesto(request, pk):
+    """Paso 2: guarda de forma atómica el presupuesto previamente validado."""
+    proyecto = get_object_or_404(proyectos_visibles(request.user), pk=pk)
+    clave_sesion = _clave_sesion_importacion(proyecto.pk)
+    pendiente = request.session.get(clave_sesion)
+
+    if not pendiente:
+        messages.error(request, _(
+            "No hay una importación pendiente por confirmar. Sube el archivo nuevamente."))
+        return redirect("proyectos:importar_presupuesto", pk=proyecto.pk)
+
+    try:
+        contenido_bytes = base64.b64decode(pendiente["contenido_b64"])
+        importacion = guardar_presupuesto_importado(
+            proyecto=proyecto,
+            datos_parseados=pendiente["datos"],
+            usuario=request.user,
+            nombre_archivo=pendiente["nombre_archivo"],
+            contenido_bytes=contenido_bytes,
+        )
+    except ValueError as exc:
+        messages.error(request, str(exc))
+        return redirect("proyectos:importar_presupuesto", pk=proyecto.pk)
+    finally:
+        request.session.pop(clave_sesion, None)
+
+    messages.success(
+        request,
+        _("Presupuesto importado correctamente: %(n)d materiales, %(h)s horas de mano de obra.")
+        % {"n": importacion.cantidad_materiales, "h": importacion.horas_mano_obra},
+    )
+    return redirect(f"{proyecto_detalle_url(proyecto.pk)}?tab=presupuesto")
+
+
+def proyecto_detalle_url(pk):
+    from django.urls import reverse
+    return reverse("proyectos:detalle", args=[pk])

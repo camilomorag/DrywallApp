@@ -1,5 +1,4 @@
 {% extends "proyectos/base_proyectos.html" %}
-{% load i18n %}
 
 {% block title %}{{ proyecto.nombre }}{% endblock %}
 
@@ -17,36 +16,37 @@
       {% endif %}
     </div>
     <p class="text-muted mb-0">
-      {{ proyecto.direccion|default:_("Dirección no especificada") }}
-      {% if proyecto.cliente %} · {% trans "Cliente" %}: <strong>{{ proyecto.cliente }}</strong>{% endif %}
-      · {% trans "Umbral de alerta" %}: <strong>{{ proyecto.umbral_alerta }}%</strong>
+      {{ proyecto.direccion|default:"Dirección no especificada" }}
+      {% if proyecto.cliente %} · Cliente: <strong>{{ proyecto.cliente }}</strong>{% endif %}
+      · Umbral de alerta: <strong>{{ proyecto.umbral_alerta }}%</strong>
     </p>
   </div>
   <div class="d-flex gap-2">
-    <a href="{% url 'proyectos:lista' %}" class="btn btn-outline-secondary btn-sm">← {% trans "Proyectos" %}</a>
+    <a href="{% url 'proyectos:lista' %}" class="btn btn-outline-secondary btn-sm">← Proyectos</a>
     {% if puede_modificar %}
-    <a href="{% url 'proyectos:editar' proyecto.pk %}" class="btn btn-primary btn-sm">{% trans "Editar proyecto" %}</a>
+    <a href="{% url 'proyectos:editar' proyecto.pk %}" class="btn btn-primary btn-sm">Editar proyecto</a>
     {% endif %}
   </div>
 </div>
 
-<!-- Pestañas preparadas para las siguientes tareas (T4, T6, T7, T8/T9) -->
+<!-- Pestañas del proyecto -->
 <ul class="nav nav-tabs mb-4">
   <li class="nav-item">
-    <a class="nav-link {% if pestana_activa == 'resumen' %}active{% endif %}" href="?tab=resumen">{% trans "Resumen y Supervisores" %}</a>
+    <a class="nav-link {% if pestana_activa == 'resumen' %}active{% endif %}" href="?tab=resumen">Resumen y
+      Supervisores</a>
   </li>
   <li class="nav-item">
     <a class="nav-link {% if pestana_activa == 'presupuesto' %}active{% endif %}"
-      href="?tab=presupuesto">{% trans "Presupuesto" %}</a>
+      href="?tab=presupuesto">Presupuesto</a>
   </li>
   <li class="nav-item">
-    <a class="nav-link {% if pestana_activa == 'asistencia' %}active{% endif %}" href="?tab=asistencia">{% trans "Asistencia" %}</a>
+    <a class="nav-link {% if pestana_activa == 'asistencia' %}active{% endif %}" href="?tab=asistencia">Asistencia</a>
   </li>
   <li class="nav-item">
-    <a class="nav-link {% if pestana_activa == 'materiales' %}active{% endif %}" href="?tab=materiales">{% trans "Materiales" %}</a>
+    <a class="nav-link {% if pestana_activa == 'materiales' %}active{% endif %}" href="?tab=materiales">Materiales</a>
   </li>
   <li class="nav-item">
-    <a class="nav-link {% if pestana_activa == 'costos' %}active{% endif %}" href="?tab=costos">{% trans "Costos" %}</a>
+    <a class="nav-link {% if pestana_activa == 'costos' %}active{% endif %}" href="?tab=costos">Costos</a>
   </li>
 </ul>
 
@@ -54,25 +54,25 @@
 <div class="row g-4">
   <div class="col-lg-5">
     <div class="card shadow-sm h-100">
-      <div class="card-header fw-semibold">{% trans "Información general" %}</div>
+      <div class="card-header fw-semibold">Información general</div>
       <div class="card-body">
         <dl class="row mb-0">
-          <dt class="col-sm-5 text-muted">{% trans "Nombre" %}</dt>
+          <dt class="col-sm-5 text-muted">Nombre</dt>
           <dd class="col-sm-7">{{ proyecto.nombre }}</dd>
 
-          <dt class="col-sm-5 text-muted">{% trans "Edificio / Dirección" %}</dt>
-          <dd class="col-sm-7">{{ proyecto.direccion|default:_("No especificada") }}</dd>
+          <dt class="col-sm-5 text-muted">Edificio / Dirección</dt>
+          <dd class="col-sm-7">{{ proyecto.direccion|default:"No especificada" }}</dd>
 
-          <dt class="col-sm-5 text-muted">{% trans "Cliente" %}</dt>
-          <dd class="col-sm-7">{{ proyecto.cliente|default:_("No especificado") }}</dd>
+          <dt class="col-sm-5 text-muted">Cliente</dt>
+          <dd class="col-sm-7">{{ proyecto.cliente|default:"No especificado" }}</dd>
 
-          <dt class="col-sm-5 text-muted">{% trans "Estado" %}</dt>
+          <dt class="col-sm-5 text-muted">Estado</dt>
           <dd class="col-sm-7">{{ proyecto.get_estado_display }}</dd>
 
-          <dt class="col-sm-5 text-muted">{% trans "Umbral de alerta" %}</dt>
+          <dt class="col-sm-5 text-muted">Umbral de alerta</dt>
           <dd class="col-sm-7">{{ proyecto.umbral_alerta }}%</dd>
 
-          <dt class="col-sm-5 text-muted">{% trans "Creado" %}</dt>
+          <dt class="col-sm-5 text-muted">Creado</dt>
           <dd class="col-sm-7">{{ proyecto.creado_en|date:"d/m/Y H:i" }}</dd>
         </dl>
       </div>
@@ -81,7 +81,7 @@
 
   <div class="col-lg-7">
     <div class="card shadow-sm h-100">
-      <div class="card-header fw-semibold">{% trans "Supervisores asignados" %}</div>
+      <div class="card-header fw-semibold">Supervisores asignados</div>
       <div class="card-body">
         {% if asignaciones %}
         <ul class="list-group list-group-flush mb-3">
@@ -95,14 +95,14 @@
             {% if puede_modificar %}
             <form method="post" action="{% url 'proyectos:quitar_supervisor' proyecto.pk asig.pk %}">
               {% csrf_token %}
-              <button type="submit" class="btn btn-sm btn-outline-danger">{% trans "Quitar" %}</button>
+              <button type="submit" class="btn btn-sm btn-outline-danger">Quitar</button>
             </form>
             {% endif %}
           </li>
           {% endfor %}
         </ul>
         {% else %}
-        <p class="text-muted">{% trans "Este proyecto todavía no tiene supervisores asignados." %}</p>
+        <p class="text-muted">Este proyecto todavía no tiene supervisores asignados.</p>
         {% endif %}
 
         {% if puede_modificar and form_supervisor %}
@@ -117,12 +117,12 @@
             {{ form_supervisor.usuario }}
           </div>
           <div class="col-sm-4">
-            <button type="submit" class="btn btn-primary w-100">{% trans "Asignar" %}</button>
+            <button type="submit" class="btn btn-primary w-100">Asignar</button>
           </div>
         </form>
         {% else %}
         <div class="text-muted small pt-2 border-top">
-          {% trans "Todos los supervisores activos ya están asignados a este proyecto." %}
+          Todos los supervisores activos ya están asignados a este proyecto.
         </div>
         {% endif %}
         {% endif %}
@@ -132,36 +132,150 @@
 </div>
 
 {% elif pestana_activa == "presupuesto" %}
-<div class="card shadow-sm">
-  <div class="card-body text-center py-5">
-    <h2 class="h5">{% trans "Presupuesto aprobado" %}</h2>
-    <p class="text-muted mb-0">{% trans "Aquí se conectará la importación de Excel y el detalle de materiales y mano de obra presupuestados (T4)." %}</p>
+<div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
+  <div>
+    <h2 class="h5 mb-0">Presupuesto aprobado</h2>
+    <p class="text-muted small mb-0">Materiales, horas y mano de obra cargados desde Excel.</p>
+  </div>
+  {% if puede_modificar %}
+  <a class="btn btn-primary btn-sm" href="{% url 'proyectos:importar_presupuesto' proyecto.pk %}">
+    Importar Excel de presupuesto
+  </a>
+  {% endif %}
+</div>
+
+<div class="row g-3 mb-4">
+  <div class="col-sm-6 col-lg-3">
+    <div class="card shadow-sm h-100">
+      <div class="card-body">
+        <div class="text-muted small">Materiales presupuestados</div>
+        <div class="h5 mb-0">${{ resumen_pres.materiales|floatformat:"2g" }}</div>
+        <div class="small text-muted">{{ resumen_pres.cantidad_items }} ítems</div>
+      </div>
+    </div>
+  </div>
+  <div class="col-sm-6 col-lg-3">
+    <div class="card shadow-sm h-100">
+      <div class="card-body">
+        <div class="text-muted small">Mano de obra presupuestada</div>
+        <div class="h5 mb-0">${{ resumen_pres.mano_obra|floatformat:"2g" }}</div>
+      </div>
+    </div>
+  </div>
+  <div class="col-sm-6 col-lg-3">
+    <div class="card shadow-sm h-100">
+      <div class="card-body">
+        <div class="text-muted small">Horas presupuestadas</div>
+        <div class="h5 mb-0">{% if resumen_pres.horas is not None %}{{ resumen_pres.horas|floatformat:"2g" }} h{% else
+          %}—{% endif %}</div>
+      </div>
+    </div>
+  </div>
+  <div class="col-sm-6 col-lg-3">
+    <div class="card shadow-sm h-100 border-primary">
+      <div class="card-body">
+        <div class="text-muted small">Total presupuesto</div>
+        <div class="h5 mb-0 text-primary">${{ resumen_pres.total|floatformat:"2g" }}</div>
+      </div>
+    </div>
   </div>
 </div>
+
+<div class="card shadow-sm mb-4">
+  <div class="card-header fw-semibold">Detalle de materiales presupuestados</div>
+  <div class="table-responsive">
+    <table class="table table-hover align-middle mb-0">
+      <thead class="table-light">
+        <tr>
+          <th>Código</th>
+          <th>Descripción</th>
+          <th>Unidad</th>
+          <th class="text-end">Cantidad</th>
+          <th class="text-end">Costo unitario</th>
+          <th class="text-end">Subtotal</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for m in materiales_presupuesto %}
+        <tr>
+          <td>{{ m.codigo|default:"—" }}</td>
+          <td>{{ m.descripcion }}</td>
+          <td>{{ m.unidad|default:"—" }}</td>
+          <td class="text-end">{{ m.cantidad_presupuestada|floatformat:"2g" }}</td>
+          <td class="text-end">${{ m.costo_unitario|floatformat:"2g" }}</td>
+          <td class="text-end fw-semibold">${{ m.subtotal|floatformat:"2g" }}</td>
+        </tr>
+        {% empty %}
+        <tr>
+          <td colspan="6" class="text-center text-muted py-4">
+            Aún no hay materiales cargados en el presupuesto de este proyecto.
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+
+{% if importaciones_presupuesto %}
+<div class="card shadow-sm">
+  <div class="card-header fw-semibold">Historial de importaciones</div>
+  <div class="table-responsive">
+    <table class="table table-sm align-middle mb-0">
+      <thead class="table-light">
+        <tr>
+          <th>Fecha</th>
+          <th>Archivo</th>
+          <th>Usuario</th>
+          <th class="text-end">Ítems</th>
+          <th class="text-end">Horas</th>
+          <th class="text-end">Materiales</th>
+          <th class="text-end">Mano de obra</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for imp in importaciones_presupuesto %}
+        <tr>
+          <td>{{ imp.fecha|date:"d/m/Y H:i" }}</td>
+          <td>{{ imp.nombre_archivo|default:"—" }}</td>
+          <td>{{ imp.usuario|default:"—" }}</td>
+          <td class="text-end">{{ imp.cantidad_materiales }}</td>
+          <td class="text-end">{{ imp.horas_mano_obra|floatformat:"2g" }}</td>
+          <td class="text-end">${{ imp.total_materiales|floatformat:"2g" }}</td>
+          <td class="text-end">${{ imp.costo_mano_obra|floatformat:"2g" }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endif %}
 
 {% elif pestana_activa == "asistencia" %}
 <div class="card shadow-sm">
   <div class="card-body text-center py-5">
-    <h2 class="h5">{% trans "Registro diario de asistencia" %}</h2>
-    <p class="text-muted mb-0">{% trans "Aquí se conectará el control de entrada/salida de trabajadores y el acumulado de horas (T6)." %}</p>
+    <h2 class="h5">Registro diario de asistencia</h2>
+    <p class="text-muted mb-0">Aquí se conectará el control de entrada/salida de trabajadores y el acumulado de horas
+      (T6).</p>
   </div>
 </div>
 
 {% elif pestana_activa == "materiales" %}
 <div class="card shadow-sm">
   <div class="card-body text-center py-5">
-    <h2 class="h5">{% trans "Materiales recibidos" %}</h2>
-    <p class="text-muted mb-3">{% trans "Registro de entregas en bodega u obra y contraste contra presupuesto." %}</p>
-    <a class="btn btn-primary" href="{% url 'operaciones:materiales_proyecto' proyecto.pk %}">{% trans "Ver materiales del proyecto" %}</a>
+    <h2 class="h5">Materiales recibidos</h2>
+    <p class="text-muted mb-3">Registro de entregas en bodega u obra y contraste contra presupuesto.</p>
+    <a class="btn btn-primary" href="{% url 'operaciones:materiales_proyecto' proyecto.pk %}">Ver materiales del
+      proyecto</a>
   </div>
 </div>
 
 {% elif pestana_activa == "costos" %}
 <div class="card shadow-sm">
   <div class="card-body text-center py-5">
-    <h2 class="h5">{% trans "Facturas y costos reales" %}</h2>
-    <p class="text-muted mb-3">{% trans "Presupuesto vs. gasto real, pagos de mano de obra y semáforo por rubro." %}</p>
-    <a class="btn btn-primary" href="{% url 'finanzas:costos_proyecto' proyecto.pk %}">{% trans "Ver costos del proyecto" %}</a>
+    <h2 class="h5">Facturas y costos reales</h2>
+    <p class="text-muted mb-3">Presupuesto vs. gasto real, pagos de mano de obra y semáforo por rubro.</p>
+    <a class="btn btn-primary" href="{% url 'finanzas:costos_proyecto' proyecto.pk %}">Ver costos del proyecto</a>
   </div>
 </div>
 {% endif %}

@@ -3,7 +3,12 @@ from decimal import Decimal
 from django.conf import settings
 from django.core.validators import MaxValueValidator, MinValueValidator
 from django.db import models
+from django.utils import timezone
 from django.utils.translation import gettext_lazy as _
+
+
+def _ruta_importacion_presupuesto(instance, filename):
+    return f"presupuestos/{timezone.now():%Y/%m}/{filename}"
 
 
 class Proyecto(models.Model):
@@ -31,7 +36,16 @@ class Proyecto(models.Model):
             MinValueValidator(Decimal("0.01")),
             MaxValueValidator(Decimal("100.00")),
         ],
-        help_text=_("Porcentaje preventivo para activar alerta amarilla (por defecto 90%)."),
+        help_text=_(
+            "Porcentaje preventivo para activar alerta amarilla (por defecto 90%)."),
+    )
+    horas_presupuestadas = models.DecimalField(
+        _("Horas presupuestadas"),
+        max_digits=10,
+        decimal_places=2,
+        null=True,
+        blank=True,
+        validators=[MinValueValidator(Decimal("0.00"))],
     )
     creado_en = models.DateTimeField(auto_now_add=True)
     actualizado_en = models.DateTimeField(auto_now=True)
@@ -89,5 +103,49 @@ class PresupuestoMaterial(models.Model):
     class Meta:
         ordering = ["codigo", "descripcion"]
 
+    @property
+    def subtotal(self):
+        return (self.cantidad_presupuestada * self.costo_unitario).quantize(Decimal("0.01"))
+
     def __str__(self):
         return f"{self.codigo} {self.descripcion}".strip()
+
+
+class ImportacionPresupuesto(models.Model):
+    """Historial de cargas de Excel de presupuesto aprobado por proyecto."""
+
+    proyecto = models.ForeignKey(
+        Proyecto,
+        on_delete=models.CASCADE,
+        related_name="importaciones_presupuesto",
+    )
+    archivo = models.FileField(
+        _("Archivo Excel"),
+        upload_to=_ruta_importacion_presupuesto,
+        blank=True,
+    )
+    nombre_archivo = models.CharField(
+        _("Nombre del archivo"), max_length=255, blank=True)
+    fecha = models.DateTimeField(_("Fecha de importación"), auto_now_add=True)
+    usuario = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        null=True,
+        blank=True,
+        on_delete=models.SET_NULL,
+        related_name="+",
+    )
+    cantidad_materiales = models.PositiveIntegerField(default=0)
+    total_materiales = models.DecimalField(
+        max_digits=14, decimal_places=2, default=0)
+    horas_mano_obra = models.DecimalField(
+        max_digits=10, decimal_places=2, default=0)
+    costo_mano_obra = models.DecimalField(
+        max_digits=14, decimal_places=2, default=0)
+
+    class Meta:
+        ordering = ["-fecha", "-id"]
+        verbose_name = _("Importación de presupuesto")
+        verbose_name_plural = _("Importaciones de presupuesto")
+
+    def __str__(self):
+        return f"{self.proyecto} · {self.nombre_archivo or self.archivo.name} ({self.fecha:%d/%m/%Y})"
