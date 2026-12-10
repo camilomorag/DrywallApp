@@ -1,16 +1,20 @@
-from decimal import Decimal
+from datetime import datetime
+from decimal import ROUND_HALF_UP, Decimal
 
 from django.conf import settings
+from django.core.exceptions import ValidationError
 from django.core.validators import MinValueValidator
 from django.db import models
 from django.utils import timezone
 from django.utils.translation import gettext_lazy as _
 
+DOS_DECIMALES = Decimal("0.01")
+
 
 class Trabajador(models.Model):
-    nombre = models.CharField(max_length=150)
-    documento = models.CharField(max_length=50, blank=True)
-    activo = models.BooleanField(default=True)
+    nombre = models.CharField(_("Nombre"), max_length=150)
+    documento = models.CharField(_("Documento"), max_length=50, blank=True)
+    activo = models.BooleanField(_("Activo"), default=True)
 
     class Meta:
         ordering = ["nombre"]
@@ -28,9 +32,9 @@ class Asistencia(models.Model):
     trabajador = models.ForeignKey(
         Trabajador, on_delete=models.PROTECT, related_name="asistencias"
     )
-    fecha = models.DateField()
-    hora_entrada = models.TimeField()
-    hora_salida = models.TimeField(null=True, blank=True)
+    fecha = models.DateField(_("Fecha"))
+    hora_entrada = models.TimeField(_("Hora de entrada"))
+    hora_salida = models.TimeField(_("Hora de salida"), null=True, blank=True)
     registrado_por = models.ForeignKey(
         settings.AUTH_USER_MODEL, on_delete=models.SET_NULL,
         null=True, blank=True, related_name="+",
@@ -44,6 +48,48 @@ class Asistencia(models.Model):
     def __str__(self):
         return f"{self.trabajador} · {self.fecha}"
 
+    @property
+    def esta_abierta(self):
+        return self.hora_salida is None
+
+    @property
+    def horas(self):
+        """Horas trabajadas en el registro (Decimal con 2 decimales) o 0.00 si sigue abierta."""
+        if not self.hora_entrada or not self.hora_salida:
+            return Decimal("0.00")
+        inicio = datetime.combine(self.fecha, self.hora_entrada)
+        fin = datetime.combine(self.fecha, self.hora_salida)
+        if fin <= inicio:
+            return Decimal("0.00")
+        segundos = Decimal(str((fin - inicio).total_seconds()))
+        return (segundos / Decimal("3600")).quantize(DOS_DECIMALES, rounding=ROUND_HALF_UP)
+
+    def clean(self):
+        super().clean()
+        errores = {}
+
+        if self.hora_entrada and self.hora_salida:
+            if self.hora_salida <= self.hora_entrada:
+                errores["hora_salida"] = _(
+                    "La hora de salida debe ser posterior a la hora de entrada (jornada en el mismo día)."
+                )
+
+        if self.trabajador_id and self.fecha and self.hora_salida is None:
+            abiertas = Asistencia.objects.filter(
+                trabajador_id=self.trabajador_id,
+                fecha=self.fecha,
+                hora_salida__isnull=True,
+            )
+            if self.pk:
+                abiertas = abiertas.exclude(pk=self.pk)
+            if abiertas.exists():
+                errores["trabajador"] = _(
+                    "Este trabajador ya tiene una entrada abierta en esta fecha. Registra su salida primero."
+                )
+
+        if errores:
+            raise ValidationError(errores)
+
 
 class RecepcionMaterial(models.Model):
     class Lugar(models.TextChoices):
@@ -54,7 +100,8 @@ class RecepcionMaterial(models.Model):
         "proyectos.Proyecto", on_delete=models.CASCADE, related_name="recepciones_material"
     )
     fecha = models.DateField()
-    lugar = models.CharField(max_length=10, choices=Lugar.choices, default=Lugar.BODEGA)
+    lugar = models.CharField(
+        max_length=10, choices=Lugar.choices, default=Lugar.BODEGA)
     registrado_por = models.ForeignKey(
         settings.AUTH_USER_MODEL, on_delete=models.SET_NULL,
         null=True, blank=True, related_name="+",
@@ -86,7 +133,8 @@ class RecepcionMaterial(models.Model):
         self.motivo_anulacion = motivo
         self.anulada_en = timezone.now()
         self.anulada_por = usuario
-        self.save(update_fields=["anulada", "motivo_anulacion", "anulada_en", "anulada_por"])
+        self.save(update_fields=[
+                  "anulada", "motivo_anulacion", "anulada_en", "anulada_por"])
 
 
 class RecepcionItem(models.Model):
@@ -111,5 +159,6 @@ class RecepcionItem(models.Model):
 
     def save(self, *args, **kwargs):
         if self.material_id and not self.descripcion.strip():
-            self.descripcion = f"{self.material.codigo} {self.material.descripcion}"[:250]
+            self.descripcion = f"{self.material.codigo} {self.material.descripcion}"[
+                :250]
         super().save(*args, **kwargs)

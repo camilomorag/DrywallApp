@@ -19,21 +19,38 @@ class Migration(migrations.Migration):
         migrations.AddField(
             model_name='proyecto',
             name='horas_presupuestadas',
-            field=models.DecimalField(blank=True, decimal_places=2, max_digits=10, null=True, validators=[django.core.validators.MinValueValidator(Decimal('0.00'))], verbose_name='Horas presupuestadas'),
+            field=models.DecimalField(
+                blank=True,
+                decimal_places=2,
+                max_digits=10,
+                null=True,
+                validators=[
+                    django.core.validators.MinValueValidator(Decimal('0.00'))],
+                verbose_name='Horas presupuestadas',
+            ),
         ),
         migrations.CreateModel(
             name='ImportacionPresupuesto',
             fields=[
-                ('id', models.BigAutoField(auto_created=True, primary_key=True, serialize=False, verbose_name='ID')),
-                ('archivo', models.FileField(blank=True, upload_to=proyectos.models._ruta_importacion_presupuesto, verbose_name='Archivo Excel')),
-                ('nombre_archivo', models.CharField(blank=True, max_length=255, verbose_name='Nombre del archivo')),
-                ('fecha', models.DateTimeField(auto_now_add=True, verbose_name='Fecha de importación')),
+                ('id', models.BigAutoField(auto_created=True,
+                 primary_key=True, serialize=False, verbose_name='ID')),
+                ('archivo', models.FileField(
+                    blank=True, upload_to=proyectos.models._ruta_importacion_presupuesto, verbose_name='Archivo Excel')),
+                ('nombre_archivo', models.CharField(blank=True,
+                 max_length=255, verbose_name='Nombre del archivo')),
+                ('fecha', models.DateTimeField(
+                    auto_now_add=True, verbose_name='Fecha de importación')),
                 ('cantidad_materiales', models.PositiveIntegerField(default=0)),
-                ('total_materiales', models.DecimalField(decimal_places=2, default=0, max_digits=14)),
-                ('horas_mano_obra', models.DecimalField(decimal_places=2, default=0, max_digits=10)),
-                ('costo_mano_obra', models.DecimalField(decimal_places=2, default=0, max_digits=14)),
-                ('proyecto', models.ForeignKey(on_delete=django.db.models.deletion.CASCADE, related_name='importaciones_presupuesto', to='proyectos.proyecto')),
-                ('usuario', models.ForeignKey(blank=True, null=True, on_delete=django.db.models.deletion.SET_NULL, related_name='+', to=settings.AUTH_USER_MODEL)),
+                ('total_materiales', models.DecimalField(
+                    decimal_places=2, default=0, max_digits=14)),
+                ('horas_mano_obra', models.DecimalField(
+                    decimal_places=2, default=0, max_digits=10)),
+                ('costo_mano_obra', models.DecimalField(
+                    decimal_places=2, default=0, max_digits=14)),
+                ('proyecto', models.ForeignKey(on_delete=django.db.models.deletion.CASCADE,
+                 related_name='importaciones_presupuesto', to='proyectos.proyecto')),
+                ('usuario', models.ForeignKey(blank=True, null=True,
+                 on_delete=django.db.models.deletion.SET_NULL, related_name='+', to=settings.AUTH_USER_MODEL)),
             ],
             options={
                 'verbose_name': 'Importación de presupuesto',

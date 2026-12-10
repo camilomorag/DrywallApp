@@ -19,7 +19,8 @@ class Proyecto(models.Model):
 
     nombre = models.CharField(_("Nombre del proyecto"), max_length=150)
     direccion = models.CharField(
-        _("Edificio / Dirección"), max_length=250, blank=True)
+        _("Edificio / Dirección"), max_length=250, blank=True
+    )
     cliente = models.CharField(_("Cliente"), max_length=150, blank=True)
     estado = models.CharField(
         _("Estado"),
@@ -37,7 +38,8 @@ class Proyecto(models.Model):
             MaxValueValidator(Decimal("100.00")),
         ],
         help_text=_(
-            "Porcentaje preventivo para activar alerta amarilla (por defecto 90%)."),
+            "Porcentaje preventivo para activar alerta amarilla (por defecto 90%)."
+        ),
     )
     horas_presupuestadas = models.DecimalField(
         _("Horas presupuestadas"),
@@ -96,16 +98,20 @@ class PresupuestoMaterial(models.Model):
     descripcion = models.CharField(max_length=250)
     unidad = models.CharField(max_length=20, blank=True)
     cantidad_presupuestada = models.DecimalField(
-        max_digits=14, decimal_places=2, default=0)
+        max_digits=14, decimal_places=2, default=0
+    )
     costo_unitario = models.DecimalField(
-        max_digits=14, decimal_places=2, default=0)
+        max_digits=14, decimal_places=2, default=0
+    )
 
     class Meta:
         ordering = ["codigo", "descripcion"]
 
     @property
     def subtotal(self):
-        return (self.cantidad_presupuestada * self.costo_unitario).quantize(Decimal("0.01"))
+        return (self.cantidad_presupuestada * self.costo_unitario).quantize(
+            Decimal("0.01")
+        )
 
     def __str__(self):
         return f"{self.codigo} {self.descripcion}".strip()
@@ -125,7 +131,8 @@ class ImportacionPresupuesto(models.Model):
         blank=True,
     )
     nombre_archivo = models.CharField(
-        _("Nombre del archivo"), max_length=255, blank=True)
+        _("Nombre del archivo"), max_length=255, blank=True
+    )
     fecha = models.DateTimeField(_("Fecha de importación"), auto_now_add=True)
     usuario = models.ForeignKey(
         settings.AUTH_USER_MODEL,
@@ -136,11 +143,14 @@ class ImportacionPresupuesto(models.Model):
     )
     cantidad_materiales = models.PositiveIntegerField(default=0)
     total_materiales = models.DecimalField(
-        max_digits=14, decimal_places=2, default=0)
+        max_digits=14, decimal_places=2, default=0
+    )
     horas_mano_obra = models.DecimalField(
-        max_digits=10, decimal_places=2, default=0)
+        max_digits=10, decimal_places=2, default=0
+    )
     costo_mano_obra = models.DecimalField(
-        max_digits=14, decimal_places=2, default=0)
+        max_digits=14, decimal_places=2, default=0
+    )
 
     class Meta:
         ordering = ["-fecha", "-id"]
@@ -148,4 +158,7 @@ class ImportacionPresupuesto(models.Model):
         verbose_name_plural = _("Importaciones de presupuesto")
 
     def __str__(self):
-        return f"{self.proyecto} · {self.nombre_archivo or self.archivo.name} ({self.fecha:%d/%m/%Y})"
+        return (
+            f"{self.proyecto} · {self.nombre_archivo or self.archivo.name} "
+            f"({self.fecha:%d/%m/%Y})"
+        )

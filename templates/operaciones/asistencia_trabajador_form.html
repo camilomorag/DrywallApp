@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}{{ titulo }}{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h1 class="h3 mb-0">{{ titulo }}</h1>
+  <a href="{% url 'operaciones:trabajadores_lista' %}" class="btn btn-outline-secondary btn-sm">← {% trans "Trabajadores" %}</a>
+</div>
+
+<div class="card shadow-sm" style="max-width: 520px;">
+  <div class="card-body">
+    <form method="post" novalidate>
+      {% csrf_token %}
+      {% for field in form %}
+      <div class="mb-3">
+        {% if field.field.widget.input_type == "checkbox" %}
+        <div class="form-check">
+          {{ field }}
+          <label for="{{ field.id_for_label }}" class="form-check-label">{{ field.label }}</label>
+        </div>
+        {% else %}
+        <label for="{{ field.id_for_label }}" class="form-label fw-semibold">{{ field.label }}</label>
+        {{ field }}
+        {% endif %}
+        {% if field.errors %}
+        <div class="text-danger small mt-1">{{ field.errors|join:", " }}</div>
+        {% endif %}
+      </div>
+      {% endfor %}
+      <button type="submit" class="btn btn-primary">{% trans "Guardar" %}</button>
+    </form>
+  </div>
+</div>
+{% endblock %}

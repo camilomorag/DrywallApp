@@ -5,7 +5,7 @@ from django.utils.translation import gettext_lazy as _
 
 from proyectos.models import PresupuestoMaterial
 
-from .models import RecepcionItem, RecepcionMaterial
+from .models import Asistencia, RecepcionItem, RecepcionMaterial, Trabajador
 
 
 class BootstrapMixin:
@@ -38,7 +38,8 @@ class RecepcionForm(BootstrapMixin, forms.ModelForm):
         model = RecepcionMaterial
         fields = ("fecha", "lugar")
         labels = {"fecha": _("Fecha"), "lugar": _("Lugar")}
-        widgets = {"fecha": forms.DateInput(attrs={"type": "date"}, format="%Y-%m-%d")}
+        widgets = {"fecha": forms.DateInput(
+            attrs={"type": "date"}, format="%Y-%m-%d")}
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
@@ -59,19 +60,19 @@ class RecepcionItemForm(BootstrapMixin, forms.ModelForm):
 
     def __init__(self, *args, proyecto=None, **kwargs):
         super().__init__(*args, **kwargs)
-        # Solo materiales del presupuesto de ESTE proyecto.
         self.fields["material"].queryset = (
-            PresupuestoMaterial.objects.filter(proyecto=proyecto).order_by("codigo", "id")
+            PresupuestoMaterial.objects.filter(
+                proyecto=proyecto).order_by("codigo", "id")
             if proyecto else PresupuestoMaterial.objects.none()
         )
         self.fields["material"].empty_label = _("— fuera de presupuesto —")
-        self.fields["descripcion"].widget.attrs["placeholder"] = _("Si no eliges material")
+        self.fields["descripcion"].widget.attrs["placeholder"] = _(
+            "Si no eliges material")
         self._bootstrap()
 
     def clean(self):
         datos = super().clean()
-        if datos and not datos.get("DELETE") and not datos.get("material") \
-                and not (datos.get("descripcion") or "").strip():
+        if datos and not datos.get("DELETE") and not datos.get("material") and not (datos.get("descripcion") or "").strip():
             raise forms.ValidationError(
                 _("Elige un material del presupuesto o escribe una descripción."))
         return datos
@@ -94,7 +95,8 @@ class AnulacionForm(BootstrapMixin, forms.Form):
     motivo = forms.CharField(
         label=_("Motivo de la anulación"), max_length=300,
         widget=forms.Textarea(attrs={"rows": 3}),
-        error_messages={"required": _("Debes indicar el motivo de la anulación.")},
+        error_messages={"required": _(
+            "Debes indicar el motivo de la anulación.")},
     )
 
     def __init__(self, *args, **kwargs):
@@ -104,5 +106,62 @@ class AnulacionForm(BootstrapMixin, forms.Form):
     def clean_motivo(self):
         motivo = self.cleaned_data["motivo"].strip()
         if not motivo:
-            raise forms.ValidationError(_("Debes indicar el motivo de la anulación."))
+            raise forms.ValidationError(
+                _("Debes indicar el motivo de la anulación."))
         return motivo
+
+
+# ==============================================================================
+# ASISTENCIA Y TRABAJADORES (T6)
+# ==============================================================================
+class TrabajadorForm(BootstrapMixin, forms.ModelForm):
+    class Meta:
+        model = Trabajador
+        fields = ("nombre", "documento", "activo")
+        labels = {
+            "nombre": _("Nombre completo"),
+            "documento": _("Documento (opcional)"),
+            "activo": _("Trabajador activo"),
+        }
+        widgets = {
+            "nombre": forms.TextInput(attrs={"placeholder": _("Ej. Juan Pérez")}),
+            "documento": forms.TextInput(attrs={"placeholder": _("Ej. 1094900123")}),
+        }
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        self._bootstrap()
+
+
+class MarcarHoraForm(forms.Form):
+    fecha = forms.DateField(required=False, input_formats=["%Y-%m-%d"])
+    hora = forms.TimeField(required=False, input_formats=["%H:%M", "%H:%M:%S"])
+
+    def clean(self):
+        datos = super().clean()
+        if not datos.get("fecha"):
+            datos["fecha"] = timezone.localdate()
+        if not datos.get("hora"):
+            datos["hora"] = timezone.localtime().time().replace(
+                second=0, microsecond=0)
+        return datos
+
+
+class AsistenciaEditarForm(BootstrapMixin, forms.ModelForm):
+    class Meta:
+        model = Asistencia
+        fields = ("fecha", "hora_entrada", "hora_salida")
+        labels = {
+            "fecha": _("Fecha"),
+            "hora_entrada": _("Hora de entrada"),
+            "hora_salida": _("Hora de salida"),
+        }
+        widgets = {
+            "fecha": forms.DateInput(attrs={"type": "date"}, format="%Y-%m-%d"),
+            "hora_entrada": forms.TimeInput(attrs={"type": "time"}, format="%H:%M"),
+            "hora_salida": forms.TimeInput(attrs={"type": "time"}, format="%H:%M"),
+        }
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        self._bootstrap()

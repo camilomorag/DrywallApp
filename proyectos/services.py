@@ -27,7 +27,8 @@ def resumen_presupuesto(proyecto):
     costo_mano_obra = _q(mo.monto) if mo else Decimal("0.00")
 
     ultima_importacion = proyecto.importaciones_presupuesto.select_related(
-        "usuario").first()
+        "usuario"
+    ).first()
 
     return {
         "horas": proyecto.horas_presupuestadas,

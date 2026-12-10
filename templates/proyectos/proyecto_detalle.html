@@ -32,12 +32,10 @@
 <!-- Pestañas del proyecto -->
 <ul class="nav nav-tabs mb-4">
   <li class="nav-item">
-    <a class="nav-link {% if pestana_activa == 'resumen' %}active{% endif %}" href="?tab=resumen">Resumen y
-      Supervisores</a>
+    <a class="nav-link {% if pestana_activa == 'resumen' %}active{% endif %}" href="?tab=resumen">Resumen y Supervisores</a>
   </li>
   <li class="nav-item">
-    <a class="nav-link {% if pestana_activa == 'presupuesto' %}active{% endif %}"
-      href="?tab=presupuesto">Presupuesto</a>
+    <a class="nav-link {% if pestana_activa == 'presupuesto' %}active{% endif %}" href="?tab=presupuesto">Presupuesto</a>
   </li>
   <li class="nav-item">
     <a class="nav-link {% if pestana_activa == 'asistencia' %}active{% endif %}" href="?tab=asistencia">Asistencia</a>
@@ -89,8 +87,7 @@
           <li class="list-group-item d-flex justify-content-between align-items-center px-0">
             <div>
               <div class="fw-semibold">{{ asig.usuario }}</div>
-              <small class="text-muted">{{ asig.usuario.username }}{% if asig.usuario.email %} · {{ asig.usuario.email
-                }}{% endif %}</small>
+              <small class="text-muted">{{ asig.usuario.username }}{% if asig.usuario.email %} · {{ asig.usuario.email }}{% endif %}</small>
             </div>
             {% if puede_modificar %}
             <form method="post" action="{% url 'proyectos:quitar_supervisor' proyecto.pk asig.pk %}">
@@ -107,8 +104,7 @@
 
         {% if puede_modificar and form_supervisor %}
         {% if form_supervisor.fields.usuario.queryset.exists %}
-        <form method="post" action="{% url 'proyectos:asignar_supervisor' proyecto.pk %}"
-          class="row g-2 align-items-end pt-2 border-top">
+        <form method="post" action="{% url 'proyectos:asignar_supervisor' proyecto.pk %}" class="row g-2 align-items-end pt-2 border-top">
           {% csrf_token %}
           <div class="col-sm-8">
             <label for="{{ form_supervisor.usuario.id_for_label }}" class="form-label small fw-semibold mb-1">
@@ -166,8 +162,7 @@
     <div class="card shadow-sm h-100">
       <div class="card-body">
         <div class="text-muted small">Horas presupuestadas</div>
-        <div class="h5 mb-0">{% if resumen_pres.horas is not None %}{{ resumen_pres.horas|floatformat:"2g" }} h{% else
-          %}—{% endif %}</div>
+        <div class="h5 mb-0">{% if resumen_pres.horas is not None %}{{ resumen_pres.horas|floatformat:"2g" }} h{% else %}—{% endif %}</div>
       </div>
     </div>
   </div>
@@ -255,8 +250,11 @@
 <div class="card shadow-sm">
   <div class="card-body text-center py-5">
     <h2 class="h5">Registro diario de asistencia</h2>
-    <p class="text-muted mb-0">Aquí se conectará el control de entrada/salida de trabajadores y el acumulado de horas
-      (T6).</p>
+    <p class="text-muted mb-3">Control de entrada/salida de trabajadores y acumulado de horas del proyecto.</p>
+    <div class="d-flex justify-content-center gap-2 flex-wrap">
+      <a class="btn btn-primary" href="{% url 'operaciones:asistencia_proyecto' proyecto.pk %}">Asistencia de hoy</a>
+      <a class="btn btn-outline-secondary" href="{% url 'operaciones:trabajadores_lista' %}">Gestionar trabajadores</a>
+    </div>
   </div>
 </div>
 
@@ -265,8 +263,7 @@
   <div class="card-body text-center py-5">
     <h2 class="h5">Materiales recibidos</h2>
     <p class="text-muted mb-3">Registro de entregas en bodega u obra y contraste contra presupuesto.</p>
-    <a class="btn btn-primary" href="{% url 'operaciones:materiales_proyecto' proyecto.pk %}">Ver materiales del
-      proyecto</a>
+    <a class="btn btn-primary" href="{% url 'operaciones:materiales_proyecto' proyecto.pk %}">Ver materiales del proyecto</a>
   </div>
 </div>
 

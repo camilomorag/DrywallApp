@@ -3,6 +3,7 @@ import base64
 from django.contrib import messages
 from django.db.models import Q
 from django.shortcuts import get_object_or_404, redirect, render
+from django.urls import reverse
 from django.utils.translation import gettext as _
 from django.views.decorators.http import require_POST
 
@@ -28,7 +29,8 @@ def _clave_sesion_importacion(proyecto_id):
 @requiere_permiso("proyectos", CONSULTA)
 def proyecto_lista(request):
     proyectos = proyectos_visibles(request.user).prefetch_related(
-        "asignaciones_supervisor__usuario")
+        "asignaciones_supervisor__usuario"
+    )
 
     busqueda = request.GET.get("q", "").strip()
     estado = request.GET.get("estado", "").strip()
@@ -56,19 +58,27 @@ def proyecto_lista(request):
 def proyecto_detalle(request, pk):
     proyecto = get_object_or_404(
         proyectos_visibles(request.user).prefetch_related(
-            "asignaciones_supervisor__usuario"),
+            "asignaciones_supervisor__usuario"
+        ),
         pk=pk,
     )
     puede_modificar = tiene_permiso(request.user, "proyectos", MODIFICACION)
     asignaciones = proyecto.asignaciones_supervisor.select_related("usuario").order_by(
         "usuario__first_name", "usuario__username"
     )
-    form_supervisor = AsignacionSupervisorForm(
-        proyecto=proyecto) if puede_modificar else None
+    form_supervisor = (
+        AsignacionSupervisorForm(
+            proyecto=proyecto) if puede_modificar else None
+    )
 
     pestana_activa = request.GET.get("tab", "resumen")
-    pestanas_validas = {"resumen", "presupuesto",
-                        "asistencia", "materiales", "costos"}
+    pestanas_validas = {
+        "resumen",
+        "presupuesto",
+        "asistencia",
+        "materiales",
+        "costos",
+    }
     if pestana_activa not in pestanas_validas:
         pestana_activa = "resumen"
 
@@ -83,7 +93,9 @@ def proyecto_detalle(request, pk):
         contexto.update({
             "resumen_pres": resumen_presupuesto(proyecto),
             "materiales_presupuesto": proyecto.materiales_presupuestados.all(),
-            "importaciones_presupuesto": proyecto.importaciones_presupuesto.select_related("usuario")[:10],
+            "importaciones_presupuesto": proyecto.importaciones_presupuesto.select_related(
+                "usuario"
+            )[:10],
         })
     return render(request, "proyectos/proyecto_detalle.html", contexto)
 
@@ -96,8 +108,8 @@ def proyecto_crear(request):
         form.guardar_asignaciones(proyecto)
         messages.success(
             request,
-            _("Proyecto '%(nombre)s' creado correctamente.") % {
-                "nombre": proyecto.nombre},
+            _("Proyecto '%(nombre)s' creado correctamente.")
+            % {"nombre": proyecto.nombre},
         )
         return redirect("proyectos:detalle", pk=proyecto.pk)
     return render(
@@ -115,7 +127,10 @@ def proyecto_editar(request, pk):
         proyecto = form.save()
         form.guardar_asignaciones(proyecto)
         messages.success(
-            request, _("Proyecto '%(nombre)s' actualizado.") % {"nombre": proyecto.nombre})
+            request,
+            _("Proyecto '%(nombre)s' actualizado.") % {
+                "nombre": proyecto.nombre},
+        )
         return redirect("proyectos:detalle", pk=proyecto.pk)
     return render(
         request,
@@ -136,16 +151,23 @@ def asignar_supervisor(request, pk):
     if form.is_valid():
         usuario = form.cleaned_data["usuario"]
         _asignacion, creado = AsignacionSupervisor.objects.get_or_create(
-            proyecto=proyecto, usuario=usuario)
+            proyecto=proyecto, usuario=usuario
+        )
         if creado:
             messages.success(
-                request, _("Supervisor %(usuario)s asignado al proyecto.") % {"usuario": usuario})
+                request,
+                _("Supervisor %(usuario)s asignado al proyecto.")
+                % {"usuario": usuario},
+            )
         else:
             messages.info(
-                request, _("%(usuario)s ya estaba asignado a este proyecto.") % {"usuario": usuario})
+                request,
+                _("%(usuario)s ya estaba asignado a este proyecto.")
+                % {"usuario": usuario},
+            )
     else:
-        messages.error(
-            request, _("Selecciona un supervisor válido para asignar."))
+        messages.error(request, _(
+            "Selecciona un supervisor válido para asignar."))
     return redirect("proyectos:detalle", pk=proyecto.pk)
 
 
@@ -154,11 +176,15 @@ def asignar_supervisor(request, pk):
 def quitar_supervisor(request, pk, asignacion_id):
     proyecto = get_object_or_404(proyectos_visibles(request.user), pk=pk)
     asignacion = get_object_or_404(
-        AsignacionSupervisor, pk=asignacion_id, proyecto=proyecto)
+        AsignacionSupervisor, pk=asignacion_id, proyecto=proyecto
+    )
     nombre_sup = str(asignacion.usuario)
     asignacion.delete()
     messages.success(
-        request, _("Supervisor %(nombre)s retirado del proyecto.") % {"nombre": nombre_sup})
+        request,
+        _("Supervisor %(nombre)s retirado del proyecto.") % {
+            "nombre": nombre_sup},
+    )
     return redirect("proyectos:detalle", pk=proyecto.pk)
 
 
@@ -214,8 +240,12 @@ def confirmar_importacion_presupuesto(request, pk):
     pendiente = request.session.get(clave_sesion)
 
     if not pendiente:
-        messages.error(request, _(
-            "No hay una importación pendiente por confirmar. Sube el archivo nuevamente."))
+        messages.error(
+            request,
+            _(
+                "No hay una importación pendiente por confirmar. Sube el archivo nuevamente."
+            ),
+        )
         return redirect("proyectos:importar_presupuesto", pk=proyecto.pk)
 
     try:
@@ -235,12 +265,9 @@ def confirmar_importacion_presupuesto(request, pk):
 
     messages.success(
         request,
-        _("Presupuesto importado correctamente: %(n)d materiales, %(h)s horas de mano de obra.")
+        _(
+            "Presupuesto importado correctamente: %(n)d materiales, %(h)s horas de mano de obra."
+        )
         % {"n": importacion.cantidad_materiales, "h": importacion.horas_mano_obra},
     )
-    return redirect(f"{proyecto_detalle_url(proyecto.pk)}?tab=presupuesto")
-
-
-def proyecto_detalle_url(pk):
-    from django.urls import reverse
-    return reverse("proyectos:detalle", args=[pk])
+    return redirect(f"{reverse('proyectos:detalle', args=[proyecto.pk])}?tab=presupuesto")

@@ -41,139 +41,136 @@
 </div>
 
 {% if previsualizacion %}
-{% if previsualizacion.errores_globales or previsualizacion.errores_filas %}
-<div class="card border-danger shadow-sm mb-4">
-  <div class="card-header bg-danger text-white fw-semibold">
-    Se encontraron errores en "{{ nombre_archivo }}" — no se guardó ningún dato
-  </div>
-  <div class="card-body">
-    {% if previsualizacion.errores_globales %}
-    <ul class="mb-3 text-danger">
-      {% for err in previsualizacion.errores_globales %}
-      <li>{{ err }}</li>
-      {% endfor %}
-    </ul>
-    {% endif %}
+  {% if previsualizacion.errores_globales or previsualizacion.errores_filas %}
+  <div class="card border-danger shadow-sm mb-4">
+    <div class="card-header bg-danger text-white fw-semibold">
+      Se encontraron errores en "{{ nombre_archivo }}" — no se guardó ningún dato
+    </div>
+    <div class="card-body">
+      {% if previsualizacion.errores_globales %}
+      <ul class="mb-3 text-danger">
+        {% for err in previsualizacion.errores_globales %}
+        <li>{{ err }}</li>
+        {% endfor %}
+      </ul>
+      {% endif %}
 
-    {% if previsualizacion.errores_filas %}
-    <div class="table-responsive">
-      <table class="table table-sm table-bordered align-middle mb-0">
-        <thead class="table-light">
-          <tr>
-            <th>Hoja</th>
-            <th>Fila</th>
-            <th>Detalle del error</th>
-          </tr>
-        </thead>
-        <tbody>
-          {% for err in previsualizacion.errores_filas %}
-          <tr>
-            <td>{{ err.hoja }}</td>
-            <td>{{ err.fila }}</td>
-            <td class="text-danger">{{ err.mensaje }}</td>
-          </tr>
-          {% endfor %}
-        </tbody>
-      </table>
+      {% if previsualizacion.errores_filas %}
+      <div class="table-responsive">
+        <table class="table table-sm table-bordered align-middle mb-0">
+          <thead class="table-light">
+            <tr>
+              <th>Hoja</th>
+              <th>Fila</th>
+              <th>Detalle del error</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for err in previsualizacion.errores_filas %}
+            <tr>
+              <td>{{ err.hoja }}</td>
+              <td>{{ err.fila }}</td>
+              <td class="text-danger">{{ err.mensaje }}</td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+      {% endif %}
     </div>
-    {% endif %}
   </div>
-</div>
-{% else %}
-<div class="card border-success shadow-sm mb-4">
-  <div class="card-header bg-success text-white d-flex justify-content-between align-items-center flex-wrap gap-2">
-    <span class="fw-semibold">Previsualización válida · {{ nombre_archivo }}</span>
-    <form method="post" action="{% url 'proyectos:confirmar_importacion_presupuesto' proyecto.pk %}">
-      {% csrf_token %}
-      <button type="submit" class="btn btn-light btn-sm fw-semibold">
-        Confirmar e importar presupuesto
-      </button>
-    </form>
-  </div>
-  <div class="card-body">
-    <div class="row g-3 mb-4">
-      <div class="col-sm-6 col-lg-3">
-        <div class="border rounded p-2">
-          <div class="small text-muted">Materiales</div>
-          <div class="fw-bold">{{ previsualizacion.totales.cantidad_materiales }} ítems · ${{
-            previsualizacion.totales.total_materiales }}</div>
-        </div>
-      </div>
-      <div class="col-sm-6 col-lg-3">
-        <div class="border rounded p-2">
-          <div class="small text-muted">Horas mano de obra</div>
-          <div class="fw-bold">{{ previsualizacion.totales.horas_mano_obra }} h</div>
-        </div>
-      </div>
-      <div class="col-sm-6 col-lg-3">
-        <div class="border rounded p-2">
-          <div class="small text-muted">Costo mano de obra</div>
-          <div class="fw-bold">${{ previsualizacion.totales.costo_mano_obra }}</div>
-        </div>
-      </div>
-      <div class="col-sm-6 col-lg-3">
-        <div class="border rounded p-2 bg-light">
-          <div class="small text-muted">Total general</div>
-          <div class="fw-bold text-primary">${{ previsualizacion.totales.total_general }}</div>
-        </div>
-      </div>
+  {% else %}
+  <div class="card border-success shadow-sm mb-4">
+    <div class="card-header bg-success text-white d-flex justify-content-between align-items-center flex-wrap gap-2">
+      <span class="fw-semibold">Previsualización válida · {{ nombre_archivo }}</span>
+      <form method="post" action="{% url 'proyectos:confirmar_importacion_presupuesto' proyecto.pk %}">
+        {% csrf_token %}
+        <button type="submit" class="btn btn-light btn-sm fw-semibold">
+          Confirmar e importar presupuesto
+        </button>
+      </form>
     </div>
+    <div class="card-body">
+      <div class="row g-3 mb-4">
+        <div class="col-sm-6 col-lg-3">
+          <div class="border rounded p-2">
+            <div class="small text-muted">Materiales</div>
+            <div class="fw-bold">{{ previsualizacion.totales.cantidad_materiales }} ítems · ${{ previsualizacion.totales.total_materiales }}</div>
+          </div>
+        </div>
+        <div class="col-sm-6 col-lg-3">
+          <div class="border rounded p-2">
+            <div class="small text-muted">Horas mano de obra</div>
+            <div class="fw-bold">{{ previsualizacion.totales.horas_mano_obra }} h</div>
+          </div>
+        </div>
+        <div class="col-sm-6 col-lg-3">
+          <div class="border rounded p-2">
+            <div class="small text-muted">Costo mano de obra</div>
+            <div class="fw-bold">${{ previsualizacion.totales.costo_mano_obra }}</div>
+          </div>
+        </div>
+        <div class="col-sm-6 col-lg-3">
+          <div class="border rounded p-2 bg-light">
+            <div class="small text-muted">Total general</div>
+            <div class="fw-bold text-primary">${{ previsualizacion.totales.total_general }}</div>
+          </div>
+        </div>
+      </div>
 
-    <h2 class="h6 fw-semibold">Materiales detectados</h2>
-    <div class="table-responsive mb-4">
-      <table class="table table-sm table-striped align-middle">
-        <thead>
-          <tr>
-            <th>Código</th>
-            <th>Descripción</th>
-            <th>Unidad</th>
-            <th class="text-end">Cantidad</th>
-            <th class="text-end">Costo unitario</th>
-            <th class="text-end">Subtotal</th>
-          </tr>
-        </thead>
-        <tbody>
-          {% for m in previsualizacion.materiales %}
-          <tr>
-            <td>{{ m.codigo|default:"—" }}</td>
-            <td>{{ m.descripcion }}</td>
-            <td>{{ m.unidad|default:"—" }}</td>
-            <td class="text-end">{{ m.cantidad }}</td>
-            <td class="text-end">${{ m.costo_unitario }}</td>
-            <td class="text-end fw-semibold">${{ m.subtotal }}</td>
-          </tr>
-          {% endfor %}
-        </tbody>
-      </table>
-    </div>
+      <h2 class="h6 fw-semibold">Materiales detectados</h2>
+      <div class="table-responsive mb-4">
+        <table class="table table-sm table-striped align-middle">
+          <thead>
+            <tr>
+              <th>Código</th>
+              <th>Descripción</th>
+              <th>Unidad</th>
+              <th class="text-end">Cantidad</th>
+              <th class="text-end">Costo unitario</th>
+              <th class="text-end">Subtotal</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for m in previsualizacion.materiales %}
+            <tr>
+              <td>{{ m.codigo|default:"—" }}</td>
+              <td>{{ m.descripcion }}</td>
+              <td>{{ m.unidad|default:"—" }}</td>
+              <td class="text-end">{{ m.cantidad }}</td>
+              <td class="text-end">${{ m.costo_unitario }}</td>
+              <td class="text-end fw-semibold">${{ m.subtotal }}</td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
 
-    <h2 class="h6 fw-semibold">Mano de obra detectada</h2>
-    <div class="table-responsive">
-      <table class="table table-sm table-striped align-middle mb-0">
-        <thead>
-          <tr>
-            <th>Concepto</th>
-            <th class="text-end">Horas</th>
-            <th class="text-end">Costo</th>
-          </tr>
-        </thead>
-        <tbody>
-          {% for mo in previsualizacion.mano_obra_filas %}
-          <tr>
-            <td>{{ mo.concepto }}</td>
-            <td class="text-end">{{ mo.horas }}</td>
-            <td class="text-end fw-semibold">${{ mo.costo }}</td>
-          </tr>
-          {% empty %}
-          <tr>
-            <td colspan="3" class="text-muted text-center">Sin filas de mano de obra.</td>
-          </tr>
-          {% endfor %}
-        </tbody>
-      </table>
+      <h2 class="h6 fw-semibold">Mano de obra detectada</h2>
+      <div class="table-responsive">
+        <table class="table table-sm table-striped align-middle mb-0">
+          <thead>
+            <tr>
+              <th>Concepto</th>
+              <th class="text-end">Horas</th>
+              <th class="text-end">Costo</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for mo in previsualizacion.mano_obra_filas %}
+            <tr>
+              <td>{{ mo.concepto }}</td>
+              <td class="text-end">{{ mo.horas }}</td>
+              <td class="text-end fw-semibold">${{ mo.costo }}</td>
+            </tr>
+            {% empty %}
+            <tr><td colspan="3" class="text-muted text-center">Sin filas de mano de obra.</td></tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
     </div>
   </div>
-</div>
-{% endif %}
+  {% endif %}
 {% endif %}
 {% endblock %}

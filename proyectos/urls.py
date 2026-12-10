@@ -9,8 +9,11 @@ urlpatterns = [
     path("nuevo/", views.proyecto_crear, name="crear"),
     path("<int:pk>/", views.proyecto_detalle, name="detalle"),
     path("<int:pk>/editar/", views.proyecto_editar, name="editar"),
-    path("<int:pk>/supervisores/asignar/",
-         views.asignar_supervisor, name="asignar_supervisor"),
+    path(
+        "<int:pk>/supervisores/asignar/",
+        views.asignar_supervisor,
+        name="asignar_supervisor",
+    ),
     path(
         "<int:pk>/supervisores/<int:asignacion_id>/quitar/",
         views.quitar_supervisor,

@@ -1,4 +1,5 @@
-﻿{% extends "proyectos/base_proyectos.html" %}
+﻿@'
+{% extends "proyectos/base_proyectos.html" %}
 {% load i18n %}
 
 {% block title %}{{ titulo }}{% endblock %}
@@ -39,8 +40,9 @@
         </div>
 
         <div class="col-12">
-          <label for="{{ form.direccion.id_for_label }}" class="form-label fw-semibold">{{ form.direccion.label
-            }}</label>
+          <label for="{{ form.direccion.id_for_label }}" class="form-label fw-semibold">
+            {{ form.direccion.label }}
+          </label>
           {{ form.direccion }}
           {% if form.direccion.errors %}
           <div class="text-danger small mt-1">{{ form.direccion.errors|join:", " }}</div>
@@ -56,8 +58,9 @@
         </div>
 
         <div class="col-md-6">
-          <label for="{{ form.umbral_alerta.id_for_label }}" class="form-label fw-semibold">{{ form.umbral_alerta.label
-            }}</label>
+          <label for="{{ form.umbral_alerta.id_for_label }}" class="form-label fw-semibold">
+            {{ form.umbral_alerta.label }}
+          </label>
           <div class="input-group">
             {{ form.umbral_alerta }}
             <span class="input-group-text">%</span>
@@ -79,8 +82,9 @@
             </div>
             {% endfor %}
             {% else %}
-            <p class="text-muted small mb-0">{% trans "No hay usuarios activos con rol Supervisor registrados todavía."
-              %}</p>
+            <p class="text-muted small mb-0">
+              {% trans "No hay usuarios activos con rol Supervisor registrados todavía." %}
+            </p>
             {% endif %}
           </div>
           <div class="form-text">{{ form.supervisores.help_text }}</div>
@@ -101,3 +105,4 @@
   </div>
 </div>
 {% endblock %}
+'@ | Set-Content -Encoding UTF8 templates/proyectos/proyecto_form.html

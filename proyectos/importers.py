@@ -36,7 +36,13 @@ CONFIG_EXCEL = {
             "descripcion": ("descripcion", "material", "nombre", "concepto"),
             "unidad": ("unidad", "und", "u.m.", "um"),
             "cantidad": ("cantidad", "cant", "cantidad presupuestada"),
-            "costo_unitario": ("costo unitario", "valor unitario", "precio unitario", "precio", "costo"),
+            "costo_unitario": (
+                "costo unitario",
+                "valor unitario",
+                "precio unitario",
+                "precio",
+                "costo",
+            ),
         },
         "obligatorias": ("descripcion", "cantidad", "costo_unitario"),
     },
@@ -57,8 +63,9 @@ def _normalizar(texto):
     if texto is None:
         return ""
     s = str(texto).strip().lower()
-    s = "".join(c for c in unicodedata.normalize(
-        "NFD", s) if unicodedata.category(c) != "Mn")
+    s = "".join(
+        c for c in unicodedata.normalize("NFD", s) if unicodedata.category(c) != "Mn"
+    )
     return " ".join(s.split())
 
 
@@ -68,7 +75,6 @@ def _a_decimal(valor):
     if isinstance(valor, bool):
         raise InvalidOperation("Booleano no es número")
     texto = str(valor).strip().replace("$", "").replace(" ", "")
-    # Soporta formato 1,234.56 o 1234,56
     if "," in texto and "." in texto:
         if texto.rfind(",") > texto.rfind("."):
             texto = texto.replace(".", "").replace(",", ".")
@@ -128,7 +134,14 @@ def _fila_vacia(ws, row_idx, columnas):
 
 def _es_fila_total(texto):
     t = _normalizar(texto)
-    return t in {"total", "totales", "subtotal", "total general", "total materiales", "total mano de obra"}
+    return t in {
+        "total",
+        "totales",
+        "subtotal",
+        "total general",
+        "total materiales",
+        "total mano de obra",
+    }
 
 
 def parsear_excel_presupuesto(archivo_obj):
@@ -176,12 +189,19 @@ def parsear_excel_presupuesto(archivo_obj):
             for r in range(header_row + 1, ws_mat.max_row + 1):
                 if _fila_vacia(ws_mat, r, mapa):
                     continue
-                codigo = str(ws_mat.cell(r, mapa["codigo"]).value or "").strip(
-                ) if "codigo" in mapa else ""
-                descripcion = str(ws_mat.cell(
-                    r, mapa["descripcion"]).value or "").strip()
-                unidad = str(ws_mat.cell(r, mapa["unidad"]).value or "").strip(
-                ) if "unidad" in mapa else ""
+                codigo = (
+                    str(ws_mat.cell(r, mapa["codigo"]).value or "").strip()
+                    if "codigo" in mapa
+                    else ""
+                )
+                descripcion = str(
+                    ws_mat.cell(r, mapa["descripcion"]).value or ""
+                ).strip()
+                unidad = (
+                    str(ws_mat.cell(r, mapa["unidad"]).value or "").strip()
+                    if "unidad" in mapa
+                    else ""
+                )
                 raw_cant = ws_mat.cell(r, mapa["cantidad"]).value
                 raw_costo = ws_mat.cell(r, mapa["costo_unitario"]).value
 
@@ -206,7 +226,8 @@ def parsear_excel_presupuesto(archivo_obj):
                     costo = _a_decimal(raw_costo)
                     if costo is None or costo < 0:
                         errores_esta_fila.append(
-                            "el costo unitario debe ser mayor o igual a 0")
+                            "el costo unitario debe ser mayor o igual a 0"
+                        )
                 except InvalidOperation:
                     costo = None
                     errores_esta_fila.append(
@@ -269,7 +290,8 @@ def parsear_excel_presupuesto(archivo_obj):
                     horas = _a_decimal(raw_horas)
                     if horas is None or horas < 0:
                         errores_esta_fila.append(
-                            "las horas deben ser mayores o iguales a 0")
+                            "las horas deben ser mayores o iguales a 0"
+                        )
                 except InvalidOperation:
                     horas = None
                     errores_esta_fila.append(
@@ -279,7 +301,8 @@ def parsear_excel_presupuesto(archivo_obj):
                     costo = _a_decimal(raw_costo)
                     if costo is None or costo < 0:
                         errores_esta_fila.append(
-                            "el costo debe ser mayor o igual a 0")
+                            "el costo debe ser mayor o igual a 0"
+                        )
                 except InvalidOperation:
                     costo = None
                     errores_esta_fila.append(f"costo inválido ({raw_costo!r})")
@@ -298,12 +321,17 @@ def parsear_excel_presupuesto(archivo_obj):
                     })
 
     # --- 3. Totales ---
-    total_mat = sum((Decimal(m["subtotal"])
-                    for m in resultado["materiales"]), Decimal("0"))
-    total_horas = sum((Decimal(mo["horas"])
-                      for mo in resultado["mano_obra_filas"]), Decimal("0"))
-    total_mo = sum((Decimal(mo["costo"])
-                   for mo in resultado["mano_obra_filas"]), Decimal("0"))
+    total_mat = sum(
+        (Decimal(m["subtotal"]) for m in resultado["materiales"]), Decimal("0")
+    )
+    total_horas = sum(
+        (Decimal(mo["horas"])
+         for mo in resultado["mano_obra_filas"]), Decimal("0")
+    )
+    total_mo = sum(
+        (Decimal(mo["costo"])
+         for mo in resultado["mano_obra_filas"]), Decimal("0")
+    )
 
     resultado["totales"] = {
         "cantidad_materiales": len(resultado["materiales"]),
@@ -320,11 +348,14 @@ def parsear_excel_presupuesto(archivo_obj):
     return resultado
 
 
-def guardar_presupuesto_importado(proyecto, datos_parseados, usuario, nombre_archivo="", contenido_bytes=None):
+def guardar_presupuesto_importado(
+    proyecto, datos_parseados, usuario, nombre_archivo="", contenido_bytes=None
+):
     """Guarda de forma atómica materiales, horas, mano de obra y el registro de importación."""
     if not datos_parseados.get("valido"):
         raise ValueError(
-            "No se puede guardar un presupuesto con errores de validación.")
+            "No se puede guardar un presupuesto con errores de validación."
+        )
 
     totales = datos_parseados["totales"]
     total_mat = Decimal(totales["total_materiales"])
@@ -335,8 +366,10 @@ def guardar_presupuesto_importado(proyecto, datos_parseados, usuario, nombre_arc
         existentes = list(proyecto.materiales_presupuestados.all())
         por_clave = {}
         for m in existentes:
-            clave = (_normalizar(m.codigo) if m.codigo else "",
-                     _normalizar(m.descripcion))
+            clave = (
+                _normalizar(m.codigo) if m.codigo else "",
+                _normalizar(m.descripcion),
+            )
             por_clave[clave] = m
             if m.codigo:
                 por_clave[(_normalizar(m.codigo), None)] = m
@@ -400,6 +433,7 @@ def guardar_presupuesto_importado(proyecto, datos_parseados, usuario, nombre_arc
         )
         if contenido_bytes is not None and nombre_archivo:
             importacion.archivo.save(
-                nombre_archivo, ContentFile(contenido_bytes), save=False)
+                nombre_archivo, ContentFile(contenido_bytes), save=False
+            )
         importacion.save()
         return importacion

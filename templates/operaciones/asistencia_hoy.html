@@ -1,0 +1,199 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}{% trans "Asistencia" %} · {{ proyecto.nombre }}{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-start flex-wrap gap-2 mb-3">
+  <div>
+    <h1 class="h3 mb-1">{% trans "Asistencia de hoy" %} · {{ proyecto.nombre }}</h1>
+    <p class="text-muted small mb-0">
+      {% trans "Fecha seleccionada:" %} <strong>{{ fecha|date:"d/m/Y" }}</strong>
+      · {% trans "Horas del día:" %} <strong>{{ horas_del_dia|floatformat:"2g" }} h</strong>
+    </p>
+  </div>
+  <div class="d-flex flex-wrap gap-2">
+    <a href="{% url 'proyectos:detalle' proyecto.pk %}?tab=asistencia" class="btn btn-outline-secondary btn-sm">
+      ← {% trans "Proyecto" %}
+    </a>
+    <a href="{% url 'operaciones:trabajadores_lista' %}" class="btn btn-outline-primary btn-sm">
+      {% trans "Gestionar trabajadores" %}
+    </a>
+  </div>
+</div>
+
+<!-- Resumen de horas acumuladas vs presupuestadas -->
+<div class="card shadow-sm mb-4 {% if resumen_horas.estado == 'rojo' %}border-danger{% elif resumen_horas.estado == 'amarillo' %}border-warning{% elif resumen_horas.estado == 'verde' %}border-success{% endif %}">
+  <div class="card-body">
+    <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-2">
+      <div>
+        <div class="text-muted small">{% trans "Horas acumuladas vs. presupuestadas" %}</div>
+        <div class="h4 mb-0">
+          {{ resumen_horas.trabajadas|floatformat:"2g" }} h
+          <span class="text-muted fs-6">
+            / {% if resumen_horas.presupuestadas is not None %}{{ resumen_horas.presupuestadas|floatformat:"2g" }} h{% else %}{% trans "Sin presupuesto" %}{% endif %}
+          </span>
+        </div>
+      </div>
+      <div>
+        {% if resumen_horas.estado == "rojo" %}
+        <span class="badge text-bg-danger fs-6">
+          {% trans "Excedido" %} (+{{ resumen_horas.excedente|floatformat:"2g" }} h · {{ resumen_horas.porcentaje|floatformat:"1" }}%)
+        </span>
+        {% elif resumen_horas.estado == "amarillo" %}
+        <span class="badge text-bg-warning fs-6">
+          {% trans "Alerta" %} ({{ resumen_horas.porcentaje|floatformat:"1" }}%)
+        </span>
+        {% elif resumen_horas.estado == "verde" %}
+        <span class="badge text-bg-success fs-6">
+          {% trans "En rango" %} ({{ resumen_horas.porcentaje|floatformat:"1" }}%)
+        </span>
+        {% else %}
+        <span class="badge text-bg-secondary">{% trans "Sin horas presupuestadas" %}</span>
+        {% endif %}
+      </div>
+    </div>
+    {% if resumen_horas.porcentaje is not None %}
+    <div class="progress" style="height: 10px;">
+      <div class="progress-bar {% if resumen_horas.estado == 'rojo' %}bg-danger{% elif resumen_horas.estado == 'amarillo' %}bg-warning{% else %}bg-success{% endif %}"
+           role="progressbar"
+           style="width: {% if resumen_horas.porcentaje > 100 %}100{% else %}{{ resumen_horas.porcentaje|floatformat:'0' }}{% endif %}%">
+      </div>
+    </div>
+    {% endif %}
+  </div>
+</div>
+
+<!-- Selector de fecha -->
+<form method="get" class="row g-2 align-items-end mb-4">
+  <div class="col-auto">
+    <label for="id_fecha" class="form-label small fw-semibold mb-1">{% trans "Ver fecha" %}</label>
+    <input type="date" id="id_fecha" name="fecha" value="{{ fecha|date:'Y-m-d' }}" class="form-control form-control-sm">
+  </div>
+  <div class="col-auto">
+    <button type="submit" class="btn btn-sm btn-primary">{% trans "Cambiar fecha" %}</button>
+  </div>
+</form>
+
+<!-- Lista móvil-friendly de trabajadores -->
+<h2 class="h5 mb-3">{% trans "Personal activo" %}</h2>
+<div class="row g-3 mb-4">
+  {% for fila in filas_trabajadores %}
+  <div class="col-12 col-md-6">
+    <div class="card shadow-sm h-100 {% if fila.abierta %}border-success{% endif %}">
+      <div class="card-body">
+        <div class="d-flex justify-content-between align-items-start mb-2">
+          <div>
+            <div class="fw-semibold">{{ fila.trabajador.nombre }}</div>
+            {% if fila.trabajador.documento %}
+            <div class="small text-muted">{{ fila.trabajador.documento }}</div>
+            {% endif %}
+          </div>
+          <div class="text-end">
+            {% if fila.abierta %}
+            <span class="badge text-bg-success">{% trans "En obra desde" %} {{ fila.abierta.hora_entrada|time:"H:i" }}</span>
+            {% elif fila.abierta_otro_proyecto %}
+            <span class="badge text-bg-warning">{% trans "Abierta en" %} {{ fila.abierta_otro_proyecto.proyecto.nombre }}</span>
+            {% else %}
+            <span class="badge text-bg-light text-dark border">{{ fila.horas_dia|floatformat:"2g" }} h {% trans "hoy" %}</span>
+            {% endif %}
+          </div>
+        </div>
+
+        {% if puede_modificar %}
+          {% if fila.abierta %}
+          <form method="post" action="{% url 'operaciones:asistencia_salida' fila.abierta.pk %}" class="d-flex gap-2 align-items-center mt-3">
+            {% csrf_token %}
+            <input type="time" name="hora" value="{{ hora_actual }}" class="form-control form-control-sm" required style="max-width: 130px;">
+            <button type="submit" class="btn btn-danger btn-sm flex-grow-1">
+              {% trans "Marcar salida" %}
+            </button>
+          </form>
+          {% elif fila.abierta_otro_proyecto %}
+          <div class="small text-muted mt-2">
+            {% trans "Tiene una entrada abierta en otro proyecto hoy." %}
+          </div>
+          {% else %}
+          <form method="post" action="{% url 'operaciones:asistencia_entrada' proyecto.pk fila.trabajador.pk %}" class="d-flex gap-2 align-items-center mt-3">
+            {% csrf_token %}
+            <input type="hidden" name="fecha" value="{{ fecha|date:'Y-m-d' }}">
+            <input type="time" name="hora" value="{{ hora_actual }}" class="form-control form-control-sm" required style="max-width: 130px;">
+            <button type="submit" class="btn btn-success btn-sm flex-grow-1">
+              {% trans "Marcar entrada" %}
+            </button>
+          </form>
+          {% endif %}
+        {% endif %}
+
+        {% if fila.registros %}
+        <div class="mt-3 pt-2 border-top small">
+          {% for r in fila.registros %}
+          <div class="d-flex justify-content-between align-items-center py-1">
+            <span>
+              {{ r.hora_entrada|time:"H:i" }} – {% if r.hora_salida %}{{ r.hora_salida|time:"H:i" }} ({{ r.horas|floatformat:"2g" }} h){% else %}<em>{% trans "abierta" %}</em>{% endif %}
+            </span>
+            {% if puede_modificar %}
+            <a href="{% url 'operaciones:asistencia_editar' r.pk %}" class="btn btn-link btn-sm p-0 text-decoration-none">
+              {% trans "Corregir" %}
+            </a>
+            {% endif %}
+          </div>
+          {% endfor %}
+        </div>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+  {% empty %}
+  <div class="col-12">
+    <div class="alert alert-info mb-0">
+      {% trans "No hay trabajadores activos registrados." %}
+      {% if puede_modificar %}
+      <a href="{% url 'operaciones:trabajador_crear' %}" class="alert-link">{% trans "Crear el primero" %}</a>.
+      {% endif %}
+    </div>
+  </div>
+  {% endfor %}
+</div>
+
+<!-- Historial reciente del proyecto -->
+<div class="card shadow-sm">
+  <div class="card-header fw-semibold">{% trans "Registros recientes del proyecto" %}</div>
+  <div class="table-responsive">
+    <table class="table table-sm table-hover align-middle mb-0">
+      <thead class="table-light">
+        <tr>
+          <th>{% trans "Fecha" %}</th>
+          <th>{% trans "Trabajador" %}</th>
+          <th>{% trans "Entrada" %}</th>
+          <th>{% trans "Salida" %}</th>
+          <th class="text-end">{% trans "Horas" %}</th>
+          {% if puede_modificar %}<th class="text-end">{% trans "Acciones" %}</th>{% endif %}
+        </tr>
+      </thead>
+      <tbody>
+        {% for r in historial_reciente %}
+        <tr>
+          <td>{{ r.fecha|date:"d/m/Y" }}</td>
+          <td>{{ r.trabajador.nombre }}</td>
+          <td>{{ r.hora_entrada|time:"H:i" }}</td>
+          <td>{% if r.hora_salida %}{{ r.hora_salida|time:"H:i" }}{% else %}<span class="badge text-bg-success">{% trans "Abierta" %}</span>{% endif %}</td>
+          <td class="text-end fw-semibold">{{ r.horas|floatformat:"2g" }}</td>
+          {% if puede_modificar %}
+          <td class="text-end">
+            <a href="{% url 'operaciones:asistencia_editar' r.pk %}" class="btn btn-sm btn-outline-secondary">
+              {% trans "Corregir" %}
+            </a>
+          </td>
+          {% endif %}
+        </tr>
+        {% empty %}
+        <tr>
+          <td colspan="6" class="text-center text-muted py-3">{% trans "Aún no hay registros de asistencia." %}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}
