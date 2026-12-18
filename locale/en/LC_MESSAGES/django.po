@@ -967,3 +967,260 @@ msgstr "Invoice %(numero)s saved. Total: %(total)s."
 
 msgid "Ver comparación"
 msgstr "View comparison"
+
+#, python-format
+msgid "Importar presupuesto · %(nombre)s"
+msgstr "Import budget · %(nombre)s"
+
+msgid "Importar presupuesto aprobado"
+msgstr "Import approved budget"
+
+msgid "Volver al presupuesto"
+msgstr "Back to budget"
+
+msgid "Nota sobre reimportación:"
+msgstr "Note about re-importing:"
+
+msgid ""
+"Este proyecto ya tiene un presupuesto cargado. Al confirmar un nuevo Excel, "
+"se actualizarán los materiales coincidentes, se eliminarán los que no tengan"
+" recepciones registradas y se actualizarán las horas y el presupuesto de "
+"mano de obra. El historial anterior se conserva."
+msgstr ""
+"This project already has a budget loaded. When you confirm a new Excel file,"
+" matching materials will be updated, those without registered receipts will "
+"be removed, and the labor hours and budget will be updated. The previous "
+"history is kept."
+
+msgid "Validar y previsualizar"
+msgstr "Validate and preview"
+
+#, python-format
+msgid "Se encontraron errores en \"%(nombre)s\" — no se guardó ningún dato"
+msgstr "Errors were found in \"%(nombre)s\" — no data was saved"
+
+msgid "Hoja"
+msgstr "Sheet"
+
+msgid "Fila"
+msgstr "Row"
+
+msgid "Detalle del error"
+msgstr "Error details"
+
+#, python-format
+msgid "Previsualización válida · %(nombre)s"
+msgstr "Valid preview · %(nombre)s"
+
+msgid "Confirmar e importar presupuesto"
+msgstr "Confirm and import budget"
+
+#, python-format
+msgid "%(n)s ítems · $%(total)s"
+msgstr "%(n)s items · $%(total)s"
+
+msgid "Horas mano de obra"
+msgstr "Labor hours"
+
+msgid "Costo mano de obra"
+msgstr "Labor cost"
+
+msgid "Total general"
+msgstr "Grand total"
+
+msgid "Materiales detectados"
+msgstr "Detected materials"
+
+msgid "Código"
+msgstr "Code"
+
+msgid "Costo unitario"
+msgstr "Unit cost"
+
+msgid "Subtotal"
+msgstr "Subtotal"
+
+msgid "Mano de obra detectada"
+msgstr "Detected labor"
+
+msgid "Concepto"
+msgstr "Item"
+
+msgid "Costo"
+msgstr "Cost"
+
+msgid "Sin filas de mano de obra."
+msgstr "No labor rows."
+
+msgid "Historial"
+msgstr "History"
+
+msgid "Materiales, horas y mano de obra cargados desde Excel."
+msgstr "Materials, hours and labor loaded from Excel."
+
+msgid "Importar Excel de presupuesto"
+msgstr "Import budget Excel file"
+
+msgid "Materiales presupuestados"
+msgstr "Budgeted materials"
+
+#, python-format
+msgid "%(n)s ítems"
+msgstr "%(n)s items"
+
+msgid "Mano de obra presupuestada"
+msgstr "Budgeted labor"
+
+msgid "Horas presupuestadas"
+msgstr "Budgeted hours"
+
+msgid "Total presupuesto"
+msgstr "Total budget"
+
+msgid "Detalle de materiales presupuestados"
+msgstr "Budgeted materials detail"
+
+msgid "Aún no hay materiales cargados en el presupuesto de este proyecto."
+msgstr "There are no materials loaded in this project’s budget yet."
+
+msgid "Historial de importaciones"
+msgstr "Import history"
+
+msgid ""
+"Control de entrada/salida de trabajadores y acumulado de horas del proyecto."
+msgstr "Worker clock-in/clock-out tracking and accumulated project hours."
+
+msgid "Asistencia de hoy"
+msgstr "Today’s attendance"
+
+msgid "Gestionar trabajadores"
+msgstr "Manage workers"
+
+msgid "Historial de planos"
+msgstr "Plan history"
+
+msgid ""
+"Cada PDF que se sube queda guardado como una versión nueva. Las versiones no"
+" se editan ni se borran."
+msgstr ""
+"Each PDF you upload is saved as a new version. Versions cannot be edited or "
+"deleted."
+
+msgid "Subir nueva versión"
+msgstr "Upload new version"
+
+msgid "Subir"
+msgstr "Upload"
+
+msgid "Versión"
+msgstr "Version"
+
+msgid "Fecha de subida"
+msgstr "Upload date"
+
+msgid "Subido por"
+msgstr "Uploaded by"
+
+msgid "Nota"
+msgstr "Note"
+
+msgid "Vigente"
+msgstr "Current"
+
+msgid "Descargar"
+msgstr "Download"
+
+msgid "Aún no hay planos subidos para este proyecto."
+msgstr "No plans have been uploaded for this project yet."
+
+msgid "Comparar versiones"
+msgstr "Compare versions"
+
+msgid "Versión anterior (izquierda)"
+msgstr "Previous version (left)"
+
+#, python-format
+msgid "Versión %(n)s · %(fecha)s"
+msgstr "Version %(n)s · %(fecha)s"
+
+msgid "Versión nueva (derecha)"
+msgstr "New version (right)"
+
+msgid "Comparar"
+msgstr "Compare"
+
+msgid "Abrir en otra pestaña"
+msgstr "Open in new tab"
+
+#, python-format
+msgid "Versión %(n)s"
+msgstr "Version %(n)s"
+
+msgid "Sube al menos dos versiones para poder compararlas."
+msgstr "Upload at least two versions to be able to compare them."
+
+msgid "PDF del plano"
+msgstr "Plan PDF"
+
+msgid "Solo PDF, máximo 50 MB."
+msgstr "PDF only, 50 MB maximum."
+
+msgid "Nota (opcional)"
+msgstr "Note (optional)"
+
+msgid "El archivo no parece ser un PDF válido."
+msgstr "The file does not look like a valid PDF."
+
+#, python-format
+msgid "Este PDF es idéntico a la versión %(n)d ya subida."
+msgstr "This PDF is identical to version %(n)d, which is already uploaded."
+
+msgid "Ej. Revisión 2: cambios en el eje C"
+msgstr "E.g. Revision 2: changes on grid line C"
+
+msgid "Archivo Excel del presupuesto (.xlsx)"
+msgstr "Budget Excel file (.xlsx)"
+
+msgid "Sube un archivo .xlsx con las hojas 'Materiales' y 'Mano de Obra'."
+msgstr "Upload an .xlsx file with the sheets 'Materiales' and 'Mano de Obra'."
+
+msgid "Archivo Excel"
+msgstr "Excel file"
+
+msgid "Nombre del archivo"
+msgstr "File name"
+
+msgid "Fecha de importación"
+msgstr "Import date"
+
+msgid "Importación de presupuesto"
+msgstr "Budget import"
+
+msgid "Importaciones de presupuesto"
+msgstr "Budget imports"
+
+msgid "Archivo PDF"
+msgstr "PDF file"
+
+msgid "Versión de plano"
+msgstr "Plan version"
+
+msgid "Versiones de planos"
+msgstr "Plan versions"
+
+msgid ""
+"No hay una importación pendiente por confirmar. Sube el archivo nuevamente."
+msgstr "There is no pending import to confirm. Upload the file again."
+
+#, python-format
+msgid ""
+"Presupuesto importado correctamente: %(n)d materiales, %(h)s horas de mano "
+"de obra."
+msgstr "Budget imported successfully: %(n)d materials, %(h)s labor hours."
+
+#, python-format
+msgid "Plano subido: versión %(n)d."
+msgstr "Plan uploaded: version %(n)d."
+
+msgid "El archivo ya no está disponible."
+msgstr "The file is no longer available."

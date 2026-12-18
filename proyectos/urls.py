@@ -29,4 +29,14 @@ urlpatterns = [
         views.confirmar_importacion_presupuesto,
         name="confirmar_importacion_presupuesto",
     ),
+    path(
+        "<int:pk>/historial/subir/",
+        views.plano_subir,
+        name="plano_subir",
+    ),
+    path(
+        "<int:pk>/historial/<int:version_id>/archivo/",
+        views.plano_archivo,
+        name="plano_archivo",
+    ),
 ]
