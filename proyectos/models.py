@@ -1,14 +1,21 @@
+import uuid
 from decimal import Decimal
 
 from django.conf import settings
 from django.core.validators import MaxValueValidator, MinValueValidator
 from django.db import models
+from django.db.models import Max
 from django.utils import timezone
 from django.utils.translation import gettext_lazy as _
 
 
 def _ruta_importacion_presupuesto(instance, filename):
     return f"presupuestos/{timezone.now():%Y/%m}/{filename}"
+
+
+def _ruta_plano(instance, filename):
+    # Nombre aleatorio: dos versiones con el mismo nombre nunca se pisan.
+    return f"planos/{instance.proyecto_id}/{uuid.uuid4().hex}.pdf"
 
 
 class Proyecto(models.Model):
@@ -162,3 +169,52 @@ class ImportacionPresupuesto(models.Model):
             f"{self.proyecto} · {self.nombre_archivo or self.archivo.name} "
             f"({self.fecha:%d/%m/%Y})"
         )
+
+
+class VersionPlano(models.Model):
+    """Historial de PDFs (planos) de un proyecto.
+
+    Solo se agregan versiones nuevas: no se editan ni se borran desde la app.
+    """
+
+    proyecto = models.ForeignKey(
+        Proyecto,
+        on_delete=models.CASCADE,
+        related_name="versiones_plano",
+    )
+    version = models.PositiveIntegerField(_("Versión"), editable=False)
+    archivo = models.FileField(_("Archivo PDF"), upload_to=_ruta_plano)
+    nombre_archivo = models.CharField(_("Nombre del archivo"), max_length=255)
+    tamano_bytes = models.PositiveBigIntegerField(default=0)
+    sha256 = models.CharField(max_length=64, blank=True)
+    nota = models.CharField(_("Nota"), max_length=250, blank=True)
+    subido_por = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        null=True,
+        blank=True,
+        on_delete=models.SET_NULL,
+        related_name="+",
+    )
+    fecha = models.DateTimeField(_("Fecha de subida"), auto_now_add=True)
+
+    class Meta:
+        ordering = ["-version"]
+        verbose_name = _("Versión de plano")
+        verbose_name_plural = _("Versiones de planos")
+        constraints = [
+            models.UniqueConstraint(
+                fields=["proyecto", "version"],
+                name="version_plano_unica_por_proyecto",
+            )
+        ]
+
+    def save(self, *args, **kwargs):
+        if not self.version:
+            ultima = VersionPlano.objects.filter(proyecto_id=self.proyecto_id).aggregate(
+                m=Max("version")
+            )["m"]
+            self.version = (ultima or 0) + 1
+        super().save(*args, **kwargs)
+
+    def __str__(self):
+        return f"{self.proyecto} · v{self.version}"

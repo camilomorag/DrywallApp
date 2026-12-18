@@ -1,23 +1,22 @@
 {% extends "proyectos/base_proyectos.html" %}
+{% load i18n %}
 
-{% block title %}Importar presupuesto · {{ proyecto.nombre }}{% endblock %}
+{% block title %}{% blocktrans with nombre=proyecto.nombre %}Importar presupuesto · {{ nombre }}{% endblocktrans %}{% endblock %}
 
 {% block content %}
 <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
   <div>
-    <h1 class="h3 mb-1">Importar presupuesto aprobado</h1>
-    <p class="text-muted mb-0">Proyecto: <strong>{{ proyecto.nombre }}</strong></p>
+    <h1 class="h3 mb-1">{% trans "Importar presupuesto aprobado" %}</h1>
+    <p class="text-muted mb-0">{% trans "Proyecto" %}: <strong>{{ proyecto.nombre }}</strong></p>
   </div>
   <a href="{% url 'proyectos:detalle' proyecto.pk %}?tab=presupuesto" class="btn btn-outline-secondary btn-sm">
-    ← Volver al presupuesto
+    ← {% trans "Volver al presupuesto" %}
   </a>
 </div>
 
 {% if tiene_presupuesto_previo %}
 <div class="alert alert-info">
-  <strong>Nota sobre reimportación:</strong> Este proyecto ya tiene un presupuesto cargado. Al confirmar un nuevo Excel,
-  se actualizarán los materiales coincidentes, se eliminarán los que no tengan recepciones registradas y se actualizarán
-  las horas y el presupuesto de mano de obra. El historial anterior se conserva.
+  <strong>{% trans "Nota sobre reimportación:" %}</strong> {% trans "Este proyecto ya tiene un presupuesto cargado. Al confirmar un nuevo Excel, se actualizarán los materiales coincidentes, se eliminarán los que no tengan recepciones registradas y se actualizarán las horas y el presupuesto de mano de obra. El historial anterior se conserva." %}
 </div>
 {% endif %}
 
@@ -35,7 +34,7 @@
         <div class="text-danger small mt-1">{{ error }}</div>
         {% endfor %}
       </div>
-      <button type="submit" class="btn btn-primary">Validar y previsualizar</button>
+      <button type="submit" class="btn btn-primary">{% trans "Validar y previsualizar" %}</button>
     </form>
   </div>
 </div>
@@ -44,7 +43,7 @@
   {% if previsualizacion.errores_globales or previsualizacion.errores_filas %}
   <div class="card border-danger shadow-sm mb-4">
     <div class="card-header bg-danger text-white fw-semibold">
-      Se encontraron errores en "{{ nombre_archivo }}" — no se guardó ningún dato
+      {% blocktrans with nombre=nombre_archivo %}Se encontraron errores en "{{ nombre }}" — no se guardó ningún dato{% endblocktrans %}
     </div>
     <div class="card-body">
       {% if previsualizacion.errores_globales %}
@@ -60,9 +59,9 @@
         <table class="table table-sm table-bordered align-middle mb-0">
           <thead class="table-light">
             <tr>
-              <th>Hoja</th>
-              <th>Fila</th>
-              <th>Detalle del error</th>
+              <th>{% trans "Hoja" %}</th>
+              <th>{% trans "Fila" %}</th>
+              <th>{% trans "Detalle del error" %}</th>
             </tr>
           </thead>
           <tbody>
@@ -82,11 +81,11 @@
   {% else %}
   <div class="card border-success shadow-sm mb-4">
     <div class="card-header bg-success text-white d-flex justify-content-between align-items-center flex-wrap gap-2">
-      <span class="fw-semibold">Previsualización válida · {{ nombre_archivo }}</span>
+      <span class="fw-semibold">{% blocktrans with nombre=nombre_archivo %}Previsualización válida · {{ nombre }}{% endblocktrans %}</span>
       <form method="post" action="{% url 'proyectos:confirmar_importacion_presupuesto' proyecto.pk %}">
         {% csrf_token %}
         <button type="submit" class="btn btn-light btn-sm fw-semibold">
-          Confirmar e importar presupuesto
+          {% trans "Confirmar e importar presupuesto" %}
         </button>
       </form>
     </div>
@@ -94,41 +93,41 @@
       <div class="row g-3 mb-4">
         <div class="col-sm-6 col-lg-3">
           <div class="border rounded p-2">
-            <div class="small text-muted">Materiales</div>
-            <div class="fw-bold">{{ previsualizacion.totales.cantidad_materiales }} ítems · ${{ previsualizacion.totales.total_materiales }}</div>
+            <div class="small text-muted">{% trans "Materiales" %}</div>
+            <div class="fw-bold">{% blocktrans with n=previsualizacion.totales.cantidad_materiales total=previsualizacion.totales.total_materiales %}{{ n }} ítems · ${{ total }}{% endblocktrans %}</div>
           </div>
         </div>
         <div class="col-sm-6 col-lg-3">
           <div class="border rounded p-2">
-            <div class="small text-muted">Horas mano de obra</div>
+            <div class="small text-muted">{% trans "Horas mano de obra" %}</div>
             <div class="fw-bold">{{ previsualizacion.totales.horas_mano_obra }} h</div>
           </div>
         </div>
         <div class="col-sm-6 col-lg-3">
           <div class="border rounded p-2">
-            <div class="small text-muted">Costo mano de obra</div>
+            <div class="small text-muted">{% trans "Costo mano de obra" %}</div>
             <div class="fw-bold">${{ previsualizacion.totales.costo_mano_obra }}</div>
           </div>
         </div>
         <div class="col-sm-6 col-lg-3">
           <div class="border rounded p-2 bg-light">
-            <div class="small text-muted">Total general</div>
+            <div class="small text-muted">{% trans "Total general" %}</div>
             <div class="fw-bold text-primary">${{ previsualizacion.totales.total_general }}</div>
           </div>
         </div>
       </div>
 
-      <h2 class="h6 fw-semibold">Materiales detectados</h2>
+      <h2 class="h6 fw-semibold">{% trans "Materiales detectados" %}</h2>
       <div class="table-responsive mb-4">
         <table class="table table-sm table-striped align-middle">
           <thead>
             <tr>
-              <th>Código</th>
-              <th>Descripción</th>
-              <th>Unidad</th>
-              <th class="text-end">Cantidad</th>
-              <th class="text-end">Costo unitario</th>
-              <th class="text-end">Subtotal</th>
+              <th>{% trans "Código" %}</th>
+              <th>{% trans "Descripción" %}</th>
+              <th>{% trans "Unidad" %}</th>
+              <th class="text-end">{% trans "Cantidad" %}</th>
+              <th class="text-end">{% trans "Costo unitario" %}</th>
+              <th class="text-end">{% trans "Subtotal" %}</th>
             </tr>
           </thead>
           <tbody>
@@ -146,14 +145,14 @@
         </table>
       </div>
 
-      <h2 class="h6 fw-semibold">Mano de obra detectada</h2>
+      <h2 class="h6 fw-semibold">{% trans "Mano de obra detectada" %}</h2>
       <div class="table-responsive">
         <table class="table table-sm table-striped align-middle mb-0">
           <thead>
             <tr>
-              <th>Concepto</th>
-              <th class="text-end">Horas</th>
-              <th class="text-end">Costo</th>
+              <th>{% trans "Concepto" %}</th>
+              <th class="text-end">{% trans "Horas" %}</th>
+              <th class="text-end">{% trans "Costo" %}</th>
             </tr>
           </thead>
           <tbody>
@@ -164,7 +163,7 @@
               <td class="text-end fw-semibold">${{ mo.costo }}</td>
             </tr>
             {% empty %}
-            <tr><td colspan="3" class="text-muted text-center">Sin filas de mano de obra.</td></tr>
+            <tr><td colspan="3" class="text-muted text-center">{% trans "Sin filas de mano de obra." %}</td></tr>
             {% endfor %}
           </tbody>
         </table>

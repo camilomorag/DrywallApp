@@ -1,10 +1,13 @@
 import base64
 
 from django.contrib import messages
+from django.db import transaction
 from django.db.models import Q
+from django.http import FileResponse, Http404
 from django.shortcuts import get_object_or_404, redirect, render
 from django.urls import reverse
 from django.utils.translation import gettext as _
+from django.views.decorators.clickjacking import xframe_options_sameorigin
 from django.views.decorators.http import require_POST
 
 from cuentas.permisos import (
@@ -17,8 +20,9 @@ from cuentas.permisos import (
 
 from .forms import AsignacionSupervisorForm, ProyectoForm
 from .forms_importacion import ImportarPresupuestoForm
+from .forms_planos import SubirPlanoForm
 from .importers import guardar_presupuesto_importado, parsear_excel_presupuesto
-from .models import AsignacionSupervisor, Proyecto
+from .models import AsignacionSupervisor, Proyecto, VersionPlano
 from .services import resumen_presupuesto
 
 
@@ -78,6 +82,7 @@ def proyecto_detalle(request, pk):
         "asistencia",
         "materiales",
         "costos",
+        "historial",
     }
     if pestana_activa not in pestanas_validas:
         pestana_activa = "resumen"
@@ -96,6 +101,25 @@ def proyecto_detalle(request, pk):
             "importaciones_presupuesto": proyecto.importaciones_presupuesto.select_related(
                 "usuario"
             )[:10],
+        })
+    if pestana_activa == "historial":
+        versiones = list(proyecto.versiones_plano.select_related("subido_por"))
+        por_id = {v.pk: v for v in versiones}
+
+        def elegida(clave, por_defecto):
+            try:
+                return por_id.get(int(request.GET.get(clave, ""))) or por_defecto
+            except ValueError:
+                return por_defecto
+
+        # Por defecto se compara la versión vigente (B) contra la anterior (A).
+        vigente = versiones[0] if versiones else None
+        anterior = versiones[1] if len(versiones) > 1 else None
+        contexto.update({
+            "versiones": versiones,
+            "version_a": elegida("a", anterior),
+            "version_b": elegida("b", vigente),
+            "form_plano": SubirPlanoForm(proyecto=proyecto) if puede_modificar else None,
         })
     return render(request, "proyectos/proyecto_detalle.html", contexto)
 
@@ -271,3 +295,56 @@ def confirmar_importacion_presupuesto(request, pk):
         % {"n": importacion.cantidad_materiales, "h": importacion.horas_mano_obra},
     )
     return redirect(f"{reverse('proyectos:detalle', args=[proyecto.pk])}?tab=presupuesto")
+
+
+@requiere_permiso("proyectos", MODIFICACION)
+@require_POST
+def plano_subir(request, pk):
+    """Agrega un PDF nuevo al historial de planos (nunca reemplaza uno anterior)."""
+    proyecto = get_object_or_404(proyectos_visibles(request.user), pk=pk)
+    form = SubirPlanoForm(request.POST, request.FILES, proyecto=proyecto)
+    if form.is_valid():
+        archivo = form.cleaned_data["archivo"]
+        with transaction.atomic():
+            version = VersionPlano(
+                proyecto=proyecto,
+                archivo=archivo,
+                nombre_archivo=archivo.name[:255],
+                tamano_bytes=archivo.size,
+                sha256=form.sha256,
+                nota=form.cleaned_data["nota"].strip(),
+                subido_por=request.user,
+            )
+            version.save()
+        messages.success(
+            request,
+            _("Plano subido: versión %(n)d.") % {"n": version.version},
+        )
+    else:
+        for errores in form.errors.values():
+            for error in errores:
+                messages.error(request, error)
+    return redirect(f"{reverse('proyectos:detalle', args=[proyecto.pk])}?tab=historial")
+
+
+@requiere_permiso("proyectos", CONSULTA)
+@xframe_options_sameorigin
+def plano_archivo(request, pk, version_id):
+    """Entrega el PDF solo a quien puede ver el proyecto (no es un enlace público).
+
+    xframe_options_sameorigin permite mostrarlo dentro de un <iframe> de esta misma web.
+    """
+    proyecto = get_object_or_404(proyectos_visibles(request.user), pk=pk)
+    version = get_object_or_404(VersionPlano, pk=version_id, proyecto=proyecto)
+    try:
+        archivo = version.archivo.open("rb")
+    except FileNotFoundError:
+        raise Http404(_("El archivo ya no está disponible."))
+    respuesta = FileResponse(
+        archivo,
+        content_type="application/pdf",
+        as_attachment=request.GET.get("descargar") == "1",
+        filename=version.nombre_archivo,
+    )
+    respuesta["Cache-Control"] = "private"
+    return respuesta
