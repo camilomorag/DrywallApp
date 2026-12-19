@@ -254,6 +254,13 @@ class ComparacionTests(Base):
         r = self.client.get(reverse("finanzas:comparacion_precios"))
         self.assertContains(r, "Ver comparación")
 
+    def test_comparacion_muestra_mano_obra(self):
+        from .models import PagoManoObra
+        PagoManoObra.objects.create(proyecto=self.proyecto, monto=D("1500"))
+        r = self.client.get(reverse("finanzas:comparacion_precios"), {"proyecto": self.proyecto.pk})
+        self.assertEqual(r.context["gasto_mano_obra"], D("1500.00"))
+        self.assertContains(r, "Mano de obra")
+
 
 class ProveedorTests(Base):
     def test_crud_basico(self):

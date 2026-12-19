@@ -96,6 +96,10 @@ class AsignacionSupervisor(models.Model):
 
 
 class PresupuestoMaterial(models.Model):
+    class Origen(models.TextChoices):
+        EXCEL = "EXCEL", _("Excel")
+        MANUAL = "MANUAL", _("Manual")
+
     proyecto = models.ForeignKey(
         Proyecto,
         on_delete=models.CASCADE,
@@ -109,6 +113,12 @@ class PresupuestoMaterial(models.Model):
     )
     costo_unitario = models.DecimalField(
         max_digits=14, decimal_places=2, default=0
+    )
+    origen = models.CharField(
+        _("Origen"),
+        max_length=10,
+        choices=Origen.choices,
+        default=Origen.EXCEL,
     )
 
     class Meta:

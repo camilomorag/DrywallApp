@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{{ titulo }}{% endblock %}
+{% block content %}
+<div class="text-center">
+  <h1 class="h3 dw-titulo">{{ titulo }} · {{ proyecto.nombre }}</h1>
+</div>
+<div class="card shadow-sm mx-auto" style="max-width: 640px;">
+  <div class="card-body">
+    <form method="post" novalidate>{% csrf_token %}
+      {% if form.non_field_errors %}<div class="alert alert-danger">{{ form.non_field_errors }}</div>{% endif %}
+      {% for campo in form %}
+      <div class="mb-3">
+        <label class="form-label" for="{{ campo.id_for_label }}">{{ campo.label }}</label>
+        {{ campo }}
+        {% if campo.help_text %}<div class="form-text">{{ campo.help_text }}</div>{% endif %}
+        {% for e in campo.errors %}<div class="text-danger small">{{ e }}</div>{% endfor %}
+      </div>
+      {% endfor %}
+      {% if material and material.origen == "EXCEL" %}
+      <div class="alert alert-warning small">{% trans "Este material viene de un Excel: si se vuelve a importar el presupuesto, el Excel puede sobrescribir estos cambios." %}</div>
+      {% endif %}
+      <div class="d-flex gap-2">
+        <button class="btn btn-primary">{% trans "Guardar" %}</button>
+        <a class="btn btn-outline-secondary" href="{% url 'proyectos:detalle' proyecto.pk %}?tab=presupuesto">{% trans "Cancelar" %}</a>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}

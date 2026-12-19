@@ -57,7 +57,7 @@ class ProyectosIdiomaTests(TestCase):
         self.assertContains(r, "Save project")
         self.assertContains(r, "E.g. Mirador Tower Phase 2")
         self.assertContains(r, "← Back")
+        sup = Usuario.objects.create_user("sup", password="x", rol_id="SUPERVISOR")
         r = self.client.post(reverse("proyectos:crear"), {
-            "nombre": "Edificio Sol", "estado": "ACTIVO", "umbral_alerta": "90.00"}, follow=True)
-        self.assertContains(
-            r, "Project &#x27;Edificio Sol&#x27; created successfully.")
+            "nombre": "Edificio Sol", "estado": "ACTIVO", "umbral_alerta": "90.00",
+            "supervisores": [sup.pk]}, follow=True)

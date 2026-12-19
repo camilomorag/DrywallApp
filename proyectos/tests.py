@@ -85,6 +85,16 @@ class ProyectosCrudTests(TestCase):
         self.assertEqual(nuevo.umbral_alerta, Decimal("88.50"))
         self.assertEqual(nuevo.asignaciones_supervisor.count(), 2)
 
+    def test_no_se_crea_proyecto_sin_supervisor(self):
+        self.client.force_login(self.master)
+        resp = self.client.post(reverse("proyectos:crear"), {
+            "nombre": "Sin Supervisor", "estado": Proyecto.Estado.ACTIVO,
+            "umbral_alerta": "90.00",
+        })
+        self.assertEqual(resp.status_code, 200)
+        self.assertFalse(Proyecto.objects.filter(nombre="Sin Supervisor").exists())
+        self.assertContains(resp, "Debes asignar al menos un supervisor")
+
     def test_busqueda_y_filtro_por_estado(self):
         self.client.force_login(self.admin)
         resp = self.client.get(reverse("proyectos:lista"), {"q": "Torre"})

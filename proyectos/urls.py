@@ -30,6 +30,21 @@ urlpatterns = [
         name="confirmar_importacion_presupuesto",
     ),
     path(
+        "<int:pk>/presupuesto/material/nuevo/",
+        views.material_crear,
+        name="material_crear",
+    ),
+    path(
+        "<int:pk>/presupuesto/material/<int:material_id>/editar/",
+        views.material_editar,
+        name="material_editar",
+    ),
+    path(
+        "<int:pk>/presupuesto/material/<int:material_id>/eliminar/",
+        views.material_eliminar,
+        name="material_eliminar",
+    ),
+    path(
         "<int:pk>/historial/subir/",
         views.plano_subir,
         name="plano_subir",
