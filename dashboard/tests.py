@@ -44,6 +44,20 @@ class VistasTests(TestCase):
         r = self.client.get(reverse("dashboard:home"), {"estado": "rojo"})
         self.assertEqual([t["proyecto"].nombre for t in r.context["tarjetas"]], ["Demo Rojo"])
 
+    def test_tarjeta_muestra_id_y_buscador_por_nombre_o_id(self):
+        u = crear_usuario("master1", "ADMINISTRADOR")
+        self.client.force_login(u)
+        rojo = Proyecto.objects.get(nombre="Demo Rojo")
+        verde = Proyecto.objects.get(nombre="Demo Verde")
+        r = self.client.get(reverse("dashboard:home"))
+        self.assertContains(r, f"ID {rojo.pk}")
+        r = self.client.get(reverse("dashboard:home"), {"q": "rojo"})
+        self.assertEqual([t["proyecto"] for t in r.context["tarjetas"]], [rojo])
+        r = self.client.get(reverse("dashboard:home"), {"q": f"#{verde.pk}"})
+        self.assertEqual([t["proyecto"] for t in r.context["tarjetas"]], [verde])
+        r = self.client.get(reverse("dashboard:home"), {"q": "zzz"})
+        self.assertEqual(list(r.context["tarjetas"]), [])
+
     def test_supervisor_sin_permiso_recibe_403(self):
         self.client.force_login(crear_usuario("s", "SUPERVISOR"))
         self.assertEqual(self.client.get(reverse("dashboard:home")).status_code, 403)

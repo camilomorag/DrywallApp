@@ -8,9 +8,10 @@
 </div>
 
 <div class="row g-3 mb-3">
-  <div class="col-md-4"><div class="card card-body shadow-sm"><small class="text-muted">{% trans "Presupuesto de materiales" %}</small><span class="fs-5 fw-bold">{{ datos.presupuesto_materiales|floatformat:"2g" }}</span></div></div>
-  <div class="col-md-4"><div class="card card-body shadow-sm"><small class="text-muted">{% trans "Facturado en materiales" %}</small><span class="fs-5 fw-bold">{{ datos.gasto_materiales|floatformat:"2g" }}</span></div></div>
-  <div class="col-md-4"><div class="card card-body shadow-sm"><small class="text-muted">{% trans "De eso, fuera de presupuesto" %}</small><span class="fs-5 fw-bold">{{ datos.fuera_presupuesto|floatformat:"2g" }}</span></div></div>
+  <div class="col-md-3"><div class="card card-body shadow-sm"><small class="text-muted">{% trans "Presupuesto de materiales" %}</small><span class="fs-5 fw-bold">{{ datos.presupuesto_materiales|floatformat:"2g" }}</span></div></div>
+  <div class="col-md-3"><div class="card card-body shadow-sm"><small class="text-muted">{% trans "Facturado en materiales" %}</small><span class="fs-5 fw-bold">{{ datos.gasto_materiales|floatformat:"2g" }}</span></div></div>
+  <div class="col-md-3"><div class="card card-body shadow-sm"><small class="text-muted">{% trans "Fuera de presupuesto" %}</small><span class="fs-5 fw-bold">{{ datos.fuera_presupuesto|floatformat:"2g" }}</span></div></div>
+  <div class="col-md-3"><div class="card card-body shadow-sm"><small class="text-muted">{% trans "Mano de obra" %}</small><span class="fs-5 fw-bold">{{ gasto_mano_obra|floatformat:"2g" }}</span></div></div>
 </div>
 
 <div class="table-responsive">

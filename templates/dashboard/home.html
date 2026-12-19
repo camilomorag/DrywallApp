@@ -29,20 +29,29 @@
 <div class="d-flex justify-content-between align-items-center mb-3">
   <h1 class="h3 dw-titulo mb-0">{% trans "Dashboard" %}</h1>
   <div class="filtro-estado" role="group" aria-label="{% trans 'Filtrar por estado' %}">
-    <a class="chip {% if not estado_actual %}activo{% endif %}" href="{% url 'dashboard:home' %}">{% trans "Todos" %}</a>
+    <a class="chip {% if not estado_actual %}activo{% endif %}" href="{% url 'dashboard:home' %}{% if q %}?q={{ q|urlencode }}{% endif %}">{% trans "Todos" %}</a>
     {% for e in estados %}
-    <a class="chip chip-{{ e }} {% if estado_actual == e %}activo{% endif %}" href="?estado={{ e }}">
+    <a class="chip chip-{{ e }} {% if estado_actual == e %}activo{% endif %}" href="?estado={{ e }}{% if q %}&q={{ q|urlencode }}{% endif %}">
       <span class="punto"></span>{% if e == "rojo" %}{% trans "Excedido" %}{% elif e == "amarillo" %}{% trans "Cerca del límite" %}{% else %}{% trans "Dentro" %}{% endif %}
     </a>
     {% endfor %}
   </div>
 </div>
+<form method="get" class="d-flex gap-2 mb-3" role="search" style="max-width: 460px;">
+  {% if estado_actual %}<input type="hidden" name="estado" value="{{ estado_actual }}">{% endif %}
+  <input type="search" name="q" value="{{ q }}" class="form-control" placeholder="{% trans 'Buscar por nombre o ID…' %}" aria-label="{% trans 'Buscar' %}">
+  <button class="btn btn-primary">{% trans "Buscar" %}</button>
+  {% if q %}<a class="btn btn-outline-secondary" href="{% url 'dashboard:home' %}{% if estado_actual %}?estado={{ estado_actual }}{% endif %}">{% trans "Limpiar" %}</a>{% endif %}
+</form>
 <div class="row g-3">
   {% for t in tarjetas %}
   <div class="col-md-6 col-lg-4">
     <div class="card shadow-sm h-100"><div class="card-body">
       <div class="d-flex justify-content-between align-items-start mb-3">
-        <a class="h5 dw-proyecto-link" href="{% url 'dashboard:detalle' t.proyecto.pk %}">{{ t.proyecto.nombre }}</a>
+        <div>
+          <a class="h5 dw-proyecto-link" href="{% url 'dashboard:detalle' t.proyecto.pk %}">{{ t.proyecto.nombre }}</a>
+          <div class="text-muted small">ID {{ t.proyecto.pk }}</div>
+        </div>
         {% include "finanzas/_semaforo.html" with estado=t.estado %}
       </div>
       {% for nombre, ind in t.indicadores %}{% include "dashboard/_barra.html" with nombre=nombre ind=ind %}{% endfor %}

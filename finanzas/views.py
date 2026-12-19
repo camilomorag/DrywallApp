@@ -14,6 +14,7 @@ from .forms import (
     ElegirProyectoForm, FacturaForm, FiltroFacturasForm, FacturaItemFormSet, ProveedorForm,
 )
 from .models import Factura, Proveedor
+from .services import gasto_mano_obra
 
 MODULO = "finanzas"
 
@@ -198,4 +199,5 @@ def comparacion_precios(request):
         })
     return render(request, "finanzas/comparacion_precios.html", {
         "proyecto": proyecto, "datos": comparar_precios(proyecto),
+        "gasto_mano_obra": gasto_mano_obra(proyecto),
     })

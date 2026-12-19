@@ -43,6 +43,14 @@ class ProyectoForm(forms.ModelForm):
                 proyectos_asignados__proyecto=self.instance
             )
 
+    def clean_supervisores(self):
+        supervisores = self.cleaned_data.get("supervisores")
+        if not supervisores:
+            raise forms.ValidationError(
+                _("Debes asignar al menos un supervisor activo al proyecto.")
+            )
+        return supervisores
+
     def guardar_asignaciones(self, proyecto):
         """Sincroniza los supervisores seleccionados en el formulario."""
         seleccionados = set(self.cleaned_data.get(

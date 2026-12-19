@@ -4,7 +4,8 @@ Política al reimportar un Excel en el mismo proyecto:
 - Se actualiza en sitio cualquier material presupuestado que coincida por código
   (o descripción si no tiene código) para preservar relaciones con recepciones
   de materiales ya registradas en `operaciones`.
-- Los materiales anteriores que ya no figuren en el nuevo Excel se eliminan solo
+- Los materiales agregados a mano (origen MANUAL) nunca se eliminan al reimportar.
+- Los materiales anteriores del Excel que ya no figuren en el nuevo Excel se eliminan solo
   si no tienen recepciones asociadas; si tienen recepciones registradas, se bloquea
   la eliminación con un mensaje claro para no romper la auditoría.
 - Se actualiza `Proyecto.horas_presupuestadas` y `finanzas.PresupuestoManoObra`.
@@ -390,6 +391,7 @@ def guardar_presupuesto_importado(
                 existente.unidad = item["unidad"]
                 existente.cantidad_presupuestada = Decimal(item["cantidad"])
                 existente.costo_unitario = Decimal(item["costo_unitario"])
+                existente.origen = PresupuestoMaterial.Origen.EXCEL
                 existente.save()
                 usados_ids.add(existente.pk)
             else:
@@ -403,8 +405,10 @@ def guardar_presupuesto_importado(
                 )
                 usados_ids.add(nuevo.pk)
 
+        # Los materiales agregados a mano no vienen del Excel: nunca se borran aquí.
         obsoletos = proyecto.materiales_presupuestados.exclude(
-            pk__in=usados_ids)
+            pk__in=usados_ids
+        ).filter(origen=PresupuestoMaterial.Origen.EXCEL)
         try:
             obsoletos.delete()
         except ProtectedError as exc:

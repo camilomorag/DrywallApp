@@ -1224,3 +1224,77 @@ msgstr "Plan uploaded: version %(n)d."
 
 msgid "El archivo ya no está disponible."
 msgstr "The file is no longer available."
+
+#: templates/dashboard/home.html
+msgid "ID, nombre, edificio/dirección o cliente..."
+msgstr "ID, name, building/address or client..."
+
+#: templates/dashboard/home.html
+msgid "ID del proyecto"
+msgstr "Project ID"
+
+msgid "Manual"
+msgstr "Manual"
+
+msgid "Origen"
+msgstr "Source"
+
+msgid "Excel"
+msgstr "Excel"
+
+msgid "Agregar material"
+msgstr "Add material"
+
+msgid "Editar material"
+msgstr "Edit material"
+
+msgid "Material agregado al presupuesto."
+msgstr "Material added to the budget."
+
+msgid "Material actualizado."
+msgstr "Material updated."
+
+msgid "Material eliminado del presupuesto."
+msgstr "Material removed from the budget."
+
+#, python-format
+msgid ""
+"No se puede eliminar «%(material)s»: ya tiene recepciones o facturas "
+"asociadas."
+msgstr ""
+"«%(material)s» cannot be deleted: it already has receipts or invoices linked"
+" to it."
+
+msgid "Se eliminará este material del presupuesto."
+msgstr "This material will be removed from the budget."
+
+msgid ""
+"Este material viene de un Excel: si se vuelve a importar el presupuesto, el "
+"Excel puede sobrescribir estos cambios."
+msgstr ""
+"This material comes from an Excel file: if the budget is imported again, the"
+" Excel may overwrite these changes."
+
+msgid "Opcional."
+msgstr "Optional."
+
+msgid "Opcional. Ej. ea, pza, ft."
+msgstr "Optional. E.g. ea, pcs, ft."
+
+msgid "La cantidad debe ser mayor que 0."
+msgstr "The quantity must be greater than 0."
+
+msgid "El costo unitario debe ser mayor o igual a 0."
+msgstr "The unit cost must be greater than or equal to 0."
+
+msgid "Ya existe un material con ese código en este proyecto."
+msgstr "A material with that code already exists in this project."
+
+msgid "Ya existe un material con esa descripción en este proyecto."
+msgstr "A material with that description already exists in this project."
+
+msgid "Buscar por nombre o ID…"
+msgstr "Search by name or ID…"
+
+msgid "Debes asignar al menos un supervisor activo al proyecto."
+msgstr "You must assign at least one active supervisor to the project."

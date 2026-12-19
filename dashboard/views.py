@@ -12,9 +12,11 @@ def home(request):
     estado = request.GET.get("estado", "")
     if estado not in ESTADOS:
         estado = ""
+    q = request.GET.get("q", "").strip()
     return render(request, "dashboard/home.html", {
-        "tarjetas": services.tarjetas(request.user, estado or None),
+        "tarjetas": services.tarjetas(request.user, estado or None, q),
         "estado_actual": estado,
+        "q": q,
         "estados": ESTADOS,
     })
 

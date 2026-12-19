@@ -2,6 +2,7 @@
 from decimal import Decimal
 from importlib import import_module
 
+from django.db.models import Q
 from django.utils.translation import gettext as _
 
 from cuentas.permisos import proyectos_visibles
@@ -79,8 +80,16 @@ def tarjeta(proyecto):
     return {"proyecto": proyecto, "estado": estado, "indicadores": indicadores}
 
 
-def tarjetas(usuario, estado=None):
-    resultado = [tarjeta(p) for p in proyectos_visibles(usuario)]
+def tarjetas(usuario, estado=None, busqueda=None):
+    proyectos = proyectos_visibles(usuario)
+    busqueda = (busqueda or "").strip()
+    if busqueda and hasattr(proyectos, "filter"):
+        criterio = Q(nombre__icontains=busqueda)
+        sin_numeral = busqueda.lstrip("#").strip()  # acepta "12" o "#12" para buscar por ID
+        if sin_numeral.isdigit():
+            criterio |= Q(pk=int(sin_numeral))
+        proyectos = proyectos.filter(criterio)
+    resultado = [tarjeta(p) for p in proyectos]
     if estado:
         resultado = [t for t in resultado if t["estado"] == estado]
     return resultado

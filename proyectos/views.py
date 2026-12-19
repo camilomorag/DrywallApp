@@ -2,6 +2,7 @@ import base64
 
 from django.contrib import messages
 from django.db import transaction
+from django.db.models import ProtectedError
 from django.db.models import Q
 from django.http import FileResponse, Http404
 from django.shortcuts import get_object_or_404, redirect, render
@@ -21,8 +22,9 @@ from cuentas.permisos import (
 from .forms import AsignacionSupervisorForm, ProyectoForm
 from .forms_importacion import ImportarPresupuestoForm
 from .forms_planos import SubirPlanoForm
+from .forms_presupuesto import MaterialPresupuestoForm
 from .importers import guardar_presupuesto_importado, parsear_excel_presupuesto
-from .models import AsignacionSupervisor, Proyecto, VersionPlano
+from .models import AsignacionSupervisor, PresupuestoMaterial, Proyecto, VersionPlano
 from .services import resumen_presupuesto
 
 
@@ -348,3 +350,63 @@ def plano_archivo(request, pk, version_id):
     )
     respuesta["Cache-Control"] = "private"
     return respuesta
+
+
+# ---- Materiales del presupuesto agregados a mano ----
+
+
+def _volver_a_presupuesto(proyecto):
+    return redirect(f"{reverse('proyectos:detalle', args=[proyecto.pk])}?tab=presupuesto")
+
+
+@requiere_permiso("proyectos", MODIFICACION)
+def material_crear(request, pk):
+    proyecto = get_object_or_404(proyectos_visibles(request.user), pk=pk)
+    form = MaterialPresupuestoForm(request.POST or None, proyecto=proyecto)
+    if request.method == "POST" and form.is_valid():
+        material = form.save(commit=False)
+        material.proyecto = proyecto
+        material.origen = PresupuestoMaterial.Origen.MANUAL
+        material.save()
+        messages.success(request, _("Material agregado al presupuesto."))
+        return _volver_a_presupuesto(proyecto)
+    return render(request, "proyectos/material_form.html", {
+        "proyecto": proyecto, "form": form, "titulo": _("Agregar material"),
+    })
+
+
+@requiere_permiso("proyectos", MODIFICACION)
+def material_editar(request, pk, material_id):
+    proyecto = get_object_or_404(proyectos_visibles(request.user), pk=pk)
+    material = get_object_or_404(proyecto.materiales_presupuestados, pk=material_id)
+    form = MaterialPresupuestoForm(request.POST or None, instance=material, proyecto=proyecto)
+    if request.method == "POST" and form.is_valid():
+        form.save()
+        messages.success(request, _("Material actualizado."))
+        return _volver_a_presupuesto(proyecto)
+    return render(request, "proyectos/material_form.html", {
+        "proyecto": proyecto, "form": form, "material": material,
+        "titulo": _("Editar material"),
+    })
+
+
+@requiere_permiso("proyectos", MODIFICACION)
+@require_POST
+def material_eliminar(request, pk, material_id):
+    proyecto = get_object_or_404(proyectos_visibles(request.user), pk=pk)
+    material = get_object_or_404(proyecto.materiales_presupuestados, pk=material_id)
+    aviso = _(
+        "No se puede eliminar «%(material)s»: ya tiene recepciones o facturas asociadas."
+    ) % {"material": material.descripcion}
+    # Las facturas solo pierden el vínculo (SET_NULL), pero eso rompería la
+    # comparación de precios; por eso también se bloquea.
+    if material.facturas_items.exists():
+        messages.error(request, aviso)
+        return _volver_a_presupuesto(proyecto)
+    try:
+        material.delete()
+    except ProtectedError:
+        messages.error(request, aviso)
+    else:
+        messages.success(request, _("Material eliminado del presupuesto."))
+    return _volver_a_presupuesto(proyecto)
