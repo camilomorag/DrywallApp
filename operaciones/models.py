@@ -11,9 +11,31 @@ from django.utils.translation import gettext_lazy as _
 DOS_DECIMALES = Decimal("0.01")
 
 
+class CargoTrabajador(models.Model):
+    nombre = models.CharField(_("Cargo / Oficio"), max_length=100, unique=True)
+    activo = models.BooleanField(_("Activo"), default=True)
+
+    class Meta:
+        ordering = ["nombre"]
+        verbose_name = _("Cargo de trabajador")
+        verbose_name_plural = _("Cargos de trabajadores")
+
+    def __str__(self):
+        return self.nombre
+
+
 class Trabajador(models.Model):
     nombre = models.CharField(_("Nombre"), max_length=150)
     documento = models.CharField(_("Documento"), max_length=50, blank=True)
+    telefono = models.CharField(_("Teléfono"), max_length=40, blank=True)
+    cargo = models.ForeignKey(
+        CargoTrabajador,
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True,
+        related_name="trabajadores",
+        verbose_name=_("Cargo / Rol"),
+    )
     activo = models.BooleanField(_("Activo"), default=True)
 
     class Meta:

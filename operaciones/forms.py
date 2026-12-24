@@ -5,7 +5,7 @@ from django.utils.translation import gettext_lazy as _
 
 from proyectos.models import PresupuestoMaterial
 
-from .models import Asistencia, RecepcionItem, RecepcionMaterial, Trabajador
+from .models import Asistencia, CargoTrabajador, RecepcionItem, RecepcionMaterial, Trabajador
 
 
 class BootstrapMixin:
@@ -115,22 +115,61 @@ class AnulacionForm(BootstrapMixin, forms.Form):
 # ASISTENCIA Y TRABAJADORES (T6)
 # ==============================================================================
 class TrabajadorForm(BootstrapMixin, forms.ModelForm):
+    nuevo_cargo = forms.CharField(
+        label=_("O agregar un cargo nuevo"),
+        max_length=100,
+        required=False,
+        widget=forms.TextInput(attrs={
+            "placeholder": _("Ej. Albañil, Atornillado, Finish Tape...")
+        }),
+        help_text=_(
+            "Si escribes un cargo aquí, se creará automáticamente y quedará en el selector para futuros trabajadores."),
+    )
+
     class Meta:
         model = Trabajador
-        fields = ("nombre", "documento", "activo")
+        fields = ("nombre", "documento", "telefono", "cargo", "activo")
         labels = {
             "nombre": _("Nombre completo"),
             "documento": _("Documento (opcional)"),
+            "telefono": _("Teléfono (opcional)"),
+            "cargo": _("Cargo / Rol que desempeñará"),
             "activo": _("Trabajador activo"),
         }
         widgets = {
             "nombre": forms.TextInput(attrs={"placeholder": _("Ej. Juan Pérez")}),
             "documento": forms.TextInput(attrs={"placeholder": _("Ej. 1094900123")}),
+            "telefono": forms.TextInput(attrs={"placeholder": _("Ej. 305-555-0199")}),
         }
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
+        # Asegura que el selector muestre los cargos activos ordenados
+        qs = CargoTrabajador.objects.filter(activo=True)
+        if self.instance.pk and self.instance.cargo_id:
+            qs = CargoTrabajador.objects.filter(
+                activo=True) | CargoTrabajador.objects.filter(pk=self.instance.cargo_id)
+        self.fields["cargo"].queryset = qs.distinct().order_by("nombre")
+        self.fields["cargo"].empty_label = _("— Selecciona un cargo —")
         self._bootstrap()
+
+    def save(self, commit=True):
+        trabajador = super().save(commit=False)
+        nuevo = (self.cleaned_data.get("nuevo_cargo") or "").strip()
+        if nuevo:
+            # Si ya existe (sin importar mayúsculas/minúsculas), lo reutiliza; si no, lo crea.
+            cargo_obj = CargoTrabajador.objects.filter(
+                nombre__iexact=nuevo).first()
+            if not cargo_obj:
+                cargo_obj = CargoTrabajador.objects.create(
+                    nombre=nuevo, activo=True)
+            elif not cargo_obj.activo:
+                cargo_obj.activo = True
+                cargo_obj.save(update_fields=["activo"])
+            trabajador.cargo = cargo_obj
+        if commit:
+            trabajador.save()
+        return trabajador
 
 
 class MarcarHoraForm(forms.Form):

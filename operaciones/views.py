@@ -3,6 +3,7 @@ from datetime import date
 from django.contrib import messages
 from django.core.exceptions import ValidationError
 from django.db import transaction
+from django.db.models import Q
 from django.shortcuts import get_object_or_404, redirect, render
 from django.urls import reverse
 from django.utils import timezone
@@ -70,7 +71,6 @@ def recepcion_crear(request):
     visibles = _visibles(request)
     pid = request.GET.get("proyecto", "")
     proyecto = visibles.filter(pk=pid).first() if pid.isdigit() else None
-    # paso 1: elegir proyecto (de él dependen los materiales)
     if proyecto is None:
         return render(request, "operaciones/elegir_proyecto.html", {
             "form": ElegirProyectoForm(proyectos_visibles=visibles),
@@ -252,11 +252,16 @@ def asistencia_eliminar(request, pk):
 def trabajadores_lista(request):
     q = (request.GET.get("q") or "").strip()
     solo_activos = request.GET.get("todos") != "1"
-    trabajadores = Trabajador.objects.all()
+    trabajadores = Trabajador.objects.select_related("cargo").all()
     if solo_activos:
         trabajadores = trabajadores.filter(activo=True)
     if q:
-        trabajadores = trabajadores.filter(nombre__icontains=q)
+        trabajadores = trabajadores.filter(
+            Q(nombre__icontains=q)
+            | Q(documento__icontains=q)
+            | Q(telefono__icontains=q)
+            | Q(cargo__nombre__icontains=q)
+        )
     return render(request, "operaciones/asistencia_trabajadores.html", {
         "trabajadores": trabajadores,
         "busqueda": q,

@@ -15,7 +15,7 @@
 
 <form method="get" class="row g-2 align-items-center mb-3">
   <div class="col-sm-6 col-md-4">
-    <input type="search" name="q" value="{{ busqueda }}" class="form-control form-control-sm" placeholder="{% trans 'Buscar por nombre...' %}">
+    <input type="search" name="q" value="{{ busqueda }}" class="form-control form-control-sm" placeholder="{% trans 'Buscar por nombre, cargo o teléfono...' %}">
   </div>
   <div class="col-auto">
     <div class="form-check">
@@ -34,6 +34,8 @@
       <thead class="table-light">
         <tr>
           <th>{% trans "Nombre" %}</th>
+          <th>{% trans "Cargo / Rol" %}</th>
+          <th>{% trans "Teléfono" %}</th>
           <th>{% trans "Documento" %}</th>
           <th>{% trans "Estado" %}</th>
           {% if puede_modificar %}<th class="text-end">{% trans "Acciones" %}</th>{% endif %}
@@ -43,6 +45,14 @@
         {% for t in trabajadores %}
         <tr>
           <td class="fw-semibold">{{ t.nombre }}</td>
+          <td>
+            {% if t.cargo %}
+            <span class="badge text-bg-light border text-dark">{{ t.cargo.nombre }}</span>
+            {% else %}
+            <span class="text-muted">—</span>
+            {% endif %}
+          </td>
+          <td>{{ t.telefono|default:"—" }}</td>
           <td>{{ t.documento|default:"—" }}</td>
           <td>
             {% if t.activo %}
@@ -65,7 +75,7 @@
         </tr>
         {% empty %}
         <tr>
-          <td colspan="4" class="text-center text-muted py-4">{% trans "No hay trabajadores registrados." %}</td>
+          <td colspan="6" class="text-center text-muted py-4">{% trans "No hay trabajadores registrados." %}</td>
         </tr>
         {% endfor %}
       </tbody>

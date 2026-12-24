@@ -1,5 +1,11 @@
 """Importador de presupuestos aprobados desde archivos Excel (.xlsx).
 
+Soporta DOS formatos automáticamente:
+1. Formato simple de 2 hojas: 'Materiales' y 'Mano de Obra'.
+2. Formato real de estimación Diaza (ej. Little River): hojas por área
+   ('Perimeter', 'Amenities', 'Corridor & Tenants', 'Drop Ceiling', 'Units',
+   'Shaft', 'Ext. Ceiling') + 'Resumen'.
+
 Política al reimportar un Excel en el mismo proyecto:
 - Se actualiza en sitio cualquier material presupuestado que coincida por código
   (o descripción si no tiene código) para preservar relaciones con recepciones
@@ -27,7 +33,7 @@ from .models import ImportacionPresupuesto, PresupuestoMaterial
 CENTAVOS = Decimal("0.01")
 
 # ==============================================================================
-# MAPEO CENTRALIZADO DEL EXCEL (único lugar a ajustar cuando llegue el formato real)
+# MAPEO FORMATO SIMPLE ('Materiales' y 'Mano de Obra')
 # ==============================================================================
 CONFIG_EXCEL = {
     "hoja_materiales": {
@@ -58,6 +64,33 @@ CONFIG_EXCEL = {
     },
 }
 
+# ==============================================================================
+# MAPEO FORMATO REAL DIAZA (Little River / Estimaciones multi-hoja)
+# ==============================================================================
+HOJAS_DIAZA_DETALLE = (
+    "perimeter",
+    "amenities",
+    "corridor & tenants",
+    "drop ceiling",
+    "units",
+    "shaft",
+    "ext. ceiling",
+)
+
+PALABRAS_LABOR_DIAZA = (
+    "labor",
+    "lay out",
+    "layout",
+    "punch out",
+    "hanging",
+    "finish",
+    "caulking",
+    "backing labor",
+    "insulation labor",
+    "instalation",
+    "installation",
+)
+
 
 def _normalizar(texto):
     """Normaliza encabezados: minúsculas, sin tildes y sin espacios extra."""
@@ -86,6 +119,13 @@ def _a_decimal(valor):
     return Decimal(texto)
 
 
+def _a_decimal_seguro(valor):
+    try:
+        return _a_decimal(valor)
+    except InvalidOperation:
+        return None
+
+
 def _q(valor):
     return Decimal(valor).quantize(CENTAVOS, rounding=ROUND_HALF_UP)
 
@@ -96,6 +136,241 @@ def _buscar_hoja(wb, nombres_aceptados):
         if _normalizar(nombre) in aceptados:
             return wb[nombre]
     return None
+
+
+def _es_formato_diaza(wb):
+    """Detecta si el libro corresponde al formato multi-hoja de estimación Diaza."""
+    nombres_norm = {_normalizar(n) for n in wb.sheetnames}
+    coincidencias = sum(1 for h in HOJAS_DIAZA_DETALLE if h in nombres_norm)
+    return coincidencias >= 2 or "resumen" in nombres_norm
+
+
+def _detectar_columnas_diaza(ws, max_filas=12):
+    mapa = {}
+    fila_header = None
+    columnas_validas = (
+        "name", "lineal feet", "high", "tracks", "studs", "hi hat runner",
+        "hi hat channel", "corridor / tenant rippers", "drywall", "rc-1",
+        "fire caulking lineal feet", "qty", "units", "cost each", "price each",
+        "cost", "ripper labor", "rc-1 material / labor",
+        "fire caulking material / labor", "skim coat", "insulation /material",
+        "hollow metal frames",
+    )
+    for r in range(1, min(ws.max_row, max_filas) + 1):
+        temp = {}
+        for c in range(1, ws.max_column + 1):
+            val = _normalizar(ws.cell(r, c).value)
+            if val in columnas_validas:
+                temp[val] = c
+        if "name" in temp and ("cost" in temp or "price each" in temp):
+            mapa = temp
+            fila_header = r
+            break
+    return fila_header, mapa
+
+
+def _es_mano_obra_diaza(nombre):
+    n = _normalizar(nombre)
+    if "fire caulking top and bottom" in n:
+        return False
+    return any(p in n for p in PALABRAS_LABOR_DIAZA)
+
+
+def _obtener_qty_y_costo_diaza(ws, r, cols):
+    qty = _a_decimal_seguro(
+        ws.cell(r, cols["qty"]).value) if "qty" in cols else None
+    if qty is None or qty == 0:
+        for alt in ("tracks", "studs", "drywall", "corridor / tenant rippers", "rc-1", "fire caulking lineal feet"):
+            if alt in cols:
+                v = _a_decimal_seguro(ws.cell(r, cols[alt]).value)
+                if v is not None and v != 0:
+                    qty = v
+                    break
+
+    costo_total_fila = Decimal("0")
+    cols_costo = (
+        "cost",
+        "ripper labor",
+        "rc-1 material / labor",
+        "fire caulking material / labor",
+        "skim coat",
+        "insulation /material",
+        "hollow metal frames",
+    )
+    for col_nombre in cols_costo:
+        if col_nombre in cols:
+            v = _a_decimal_seguro(ws.cell(r, cols[col_nombre]).value)
+            if v is not None:
+                costo_total_fila += v
+
+    return qty or Decimal("0"), costo_total_fila
+
+
+def _parsear_formato_diaza(wb, resultado):
+    """Extrae y consolida materiales y mano de obra del formato real de Diaza."""
+    materiales_map = {}
+    mano_obra_map = {}
+    hojas_procesadas = 0
+
+    for nombre_hoja_norm in HOJAS_DIAZA_DETALLE:
+        ws = next((wb[sh] for sh in wb.sheetnames if _normalizar(
+            sh) == nombre_hoja_norm), None)
+        if ws is None:
+            continue
+
+        fila_hdr, cols = _detectar_columnas_diaza(ws)
+        if not fila_hdr:
+            continue
+        hojas_procesadas += 1
+
+        col_name = cols["name"]
+        col_lf = cols.get("lineal feet")
+        col_high = cols.get("high")
+        col_price = cols.get("price each")
+        col_units = cols.get("units")
+
+        bloques = []
+        items_actuales = []
+        titulo_bloque = ws.title.strip()
+
+        for r in range(fila_hdr + 1, ws.max_row + 1):
+            nombre_raw = ws.cell(r, col_name).value
+            nombre_str = str(nombre_raw).strip(
+            ) if nombre_raw is not None else ""
+            n_norm = _normalizar(nombre_str)
+
+            if "material & labor cost" in n_norm or "general conditions" in n_norm:
+                break
+
+            qty, costo = _obtener_qty_y_costo_diaza(ws, r, cols)
+            lf = _a_decimal_seguro(
+                ws.cell(r, col_lf).value) if col_lf else None
+            high = _a_decimal_seguro(
+                ws.cell(r, col_high).value) if col_high else None
+            precio = _a_decimal_seguro(
+                ws.cell(r, col_price).value) if col_price else None
+            unidad = str(ws.cell(r, col_units).value or "").strip(
+            ) if col_units else ""
+
+            if not nombre_str:
+                continue
+
+            if n_norm in (_normalizar(ws.title), "total", "totales", "subtotal", "shafts", "exterior ceiling", "drop ceilings corridors"):
+                continue
+
+            if nombre_str and costo == 0 and precio is None and (lf is None or high is None):
+                if items_actuales:
+                    bloques.append(
+                        (titulo_bloque, Decimal("1"), items_actuales))
+                    items_actuales = []
+                titulo_bloque = nombre_str
+                continue
+
+            es_cierre_bloque = (
+                n_norm == _normalizar(titulo_bloque)
+                or "total unit material" in n_norm
+                or (
+                    precio is None
+                    and costo > 0
+                    and (
+                        "floor" in n_norm
+                        or "unit" in n_norm
+                        or n_norm in (
+                            "a4", "a5", "a6", "a7", "b1", "b2", "b3", "b4",
+                            "b5", "b6", "b7", "b8", "b9", "c1", "c2", "c3", "c4", "c5", "s1",
+                        )
+                    )
+                )
+            )
+
+            if es_cierre_bloque:
+                if items_actuales:
+                    mult = lf if (lf is not None and lf > 0) else Decimal("1")
+                    bloques.append((titulo_bloque, mult, items_actuales))
+                    items_actuales = []
+                elif bloques and bloques[-1][0] == titulo_bloque and lf is not None and lf > 1:
+                    prev_tit, _, prev_items = bloques[-1]
+                    bloques[-1] = (prev_tit, lf, prev_items)
+                continue
+
+            if costo > 0 or qty > 0:
+                items_actuales.append({
+                    "nombre": nombre_str,
+                    "unidad": unidad,
+                    "qty": qty,
+                    "costo": costo,
+                    "precio": precio,
+                })
+
+        if items_actuales:
+            bloques.append((titulo_bloque, Decimal("1"), items_actuales))
+
+        for _tit, mult, items in bloques:
+            for it in items:
+                costo_real = it["costo"] * mult
+                qty_real = it["qty"] * mult
+                if costo_real <= 0 and qty_real <= 0:
+                    continue
+                destino = mano_obra_map if _es_mano_obra_diaza(
+                    it["nombre"]) else materiales_map
+                clave = (_normalizar(it["nombre"]), _normalizar(it["unidad"]))
+                if clave not in destino:
+                    destino[clave] = {
+                        "nombre": it["nombre"],
+                        "unidad": it["unidad"],
+                        "cantidad": Decimal("0"),
+                        "costo_total": Decimal("0"),
+                        "precio_ref": it["precio"],
+                    }
+                destino[clave]["cantidad"] += qty_real
+                destino[clave]["costo_total"] += costo_real
+
+    if hojas_procesadas == 0 or not materiales_map:
+        resultado["errores_globales"].append(
+            "Se detectó el formato multi-hoja de Diaza, pero no se encontraron filas válidas de materiales."
+        )
+        return resultado
+
+    # Pasar materiales consolidados a la estructura que espera la vista y el modelo
+    for item in sorted(materiales_map.values(), key=lambda x: x["costo_total"], reverse=True):
+        cant_q = _q(item["cantidad"])
+        if cant_q <= 0:
+            cant_q = Decimal("1.00")
+        subtotal_q = _q(item["costo_total"])
+        costo_unit_q = _q(
+            subtotal_q / cant_q) if cant_q > 0 else Decimal("0.00")
+        resultado["materiales"].append({
+            "codigo": "",
+            "descripcion": item["nombre"][:250],
+            "unidad": item["unidad"][:20],
+            "cantidad": str(cant_q),
+            "costo_unitario": str(costo_unit_q),
+            "subtotal": str(subtotal_q),
+        })
+
+    # Pasar mano de obra consolidada (este formato no trae horas, se dejan en 0.00)
+    for item in sorted(mano_obra_map.values(), key=lambda x: x["costo_total"], reverse=True):
+        resultado["mano_obra_filas"].append({
+            "concepto": item["nombre"][:250],
+            "horas": "0.00",
+            "costo": str(_q(item["costo_total"])),
+        })
+
+    total_mat = sum((Decimal(m["subtotal"])
+                    for m in resultado["materiales"]), Decimal("0"))
+    total_mo = sum((Decimal(mo["costo"])
+                   for mo in resultado["mano_obra_filas"]), Decimal("0"))
+
+    resultado["formato"] = "DIAZA"
+    resultado["totales"] = {
+        "cantidad_materiales": len(resultado["materiales"]),
+        "total_materiales": str(_q(total_mat)),
+        "horas_mano_obra": "0.00",
+        "costo_mano_obra": str(_q(total_mo)),
+        "total_general": str(_q(total_mat + total_mo)),
+    }
+    resultado["valido"] = len(resultado["materiales"]) > 0
+    return resultado
 
 
 def _mapear_encabezados(ws, config_hoja):
@@ -148,10 +423,12 @@ def _es_fila_total(texto):
 def parsear_excel_presupuesto(archivo_obj):
     """Lee y valida un .xlsx sin escribir en base de datos.
 
-    Devuelve un dict listo para mostrar en previsualización y guardar en sesión.
+    Detecta automáticamente si es el formato simple ('Materiales' / 'Mano de Obra')
+    o el formato multi-hoja real de estimación Diaza.
     """
     resultado = {
         "valido": False,
+        "formato": "SIMPLE",
         "errores_globales": [],
         "errores_filas": [],
         "materiales": [],
@@ -173,12 +450,16 @@ def parsear_excel_presupuesto(archivo_obj):
         )
         return resultado
 
-    # --- 1. Hoja de Materiales ---
+    # Si es el formato real de Diaza (multi-hoja), usar el parser especializado
+    if _es_formato_diaza(wb):
+        return _parsear_formato_diaza(wb, resultado)
+
+    # --- 1. Formato simple: Hoja de Materiales ---
     cfg_mat = CONFIG_EXCEL["hoja_materiales"]
     ws_mat = _buscar_hoja(wb, cfg_mat["nombres_aceptados"])
     if ws_mat is None:
         resultado["errores_globales"].append(
-            "Falta la hoja 'Materiales' en el archivo Excel."
+            "Falta la hoja 'Materiales' en el archivo Excel (o las hojas del formato de estimación Diaza)."
         )
     else:
         header_row, mapa, faltantes = _mapear_encabezados(ws_mat, cfg_mat)
@@ -258,7 +539,7 @@ def parsear_excel_presupuesto(archivo_obj):
                     f"La hoja '{ws_mat.title}' no contiene filas de materiales válidas."
                 )
 
-    # --- 2. Hoja de Mano de Obra ---
+    # --- 2. Formato simple: Hoja de Mano de Obra ---
     cfg_mo = CONFIG_EXCEL["hoja_mano_obra"]
     ws_mo = _buscar_hoja(wb, cfg_mo["nombres_aceptados"])
     if ws_mo is None:

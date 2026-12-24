@@ -10,5 +10,8 @@ class ImportarPresupuestoForm(forms.Form):
         widget=forms.ClearableFileInput(
             attrs={"class": "form-control", "accept": ".xlsx"}
         ),
-        help_text=_("Sube un archivo .xlsx con las hojas 'Materiales' y 'Mano de Obra'."),
+        help_text=_(
+            "Sube el Excel real de estimación Diaza (Perimeter, Amenities, Units, Resumen, etc.) "
+            "o el formato simple con las hojas 'Materiales' y 'Mano de Obra'."
+        ),
     )

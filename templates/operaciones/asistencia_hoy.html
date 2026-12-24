@@ -85,9 +85,14 @@
         <div class="d-flex justify-content-between align-items-start mb-2">
           <div>
             <div class="fw-semibold">{{ fila.trabajador.nombre }}</div>
-            {% if fila.trabajador.documento %}
-            <div class="small text-muted">{{ fila.trabajador.documento }}</div>
-            {% endif %}
+            <div class="small text-muted d-flex align-items-center gap-2 flex-wrap mt-1">
+              {% if fila.trabajador.cargo %}
+              <span class="badge text-bg-light border text-dark">{{ fila.trabajador.cargo.nombre }}</span>
+              {% endif %}
+              {% if fila.trabajador.documento %}
+              <span>{{ fila.trabajador.documento }}</span>
+              {% endif %}
+            </div>
           </div>
           <div class="text-end">
             {% if fila.abierta %}
@@ -165,6 +170,7 @@
         <tr>
           <th>{% trans "Fecha" %}</th>
           <th>{% trans "Trabajador" %}</th>
+          <th>{% trans "Cargo / Rol" %}</th>
           <th>{% trans "Entrada" %}</th>
           <th>{% trans "Salida" %}</th>
           <th class="text-end">{% trans "Horas" %}</th>
@@ -176,6 +182,13 @@
         <tr>
           <td>{{ r.fecha|date:"d/m/Y" }}</td>
           <td>{{ r.trabajador.nombre }}</td>
+          <td>
+            {% if r.trabajador.cargo %}
+            <span class="badge text-bg-light border text-dark">{{ r.trabajador.cargo.nombre }}</span>
+            {% else %}
+            <span class="text-muted">—</span>
+            {% endif %}
+          </td>
           <td>{{ r.hora_entrada|time:"H:i" }}</td>
           <td>{% if r.hora_salida %}{{ r.hora_salida|time:"H:i" }}{% else %}<span class="badge text-bg-success">{% trans "Abierta" %}</span>{% endif %}</td>
           <td class="text-end fw-semibold">{{ r.horas|floatformat:"2g" }}</td>
@@ -189,7 +202,7 @@
         </tr>
         {% empty %}
         <tr>
-          <td colspan="6" class="text-center text-muted py-3">{% trans "Aún no hay registros de asistencia." %}</td>
+          <td colspan="7" class="text-center text-muted py-3">{% trans "Aún no hay registros de asistencia." %}</td>
         </tr>
         {% endfor %}
       </tbody>
