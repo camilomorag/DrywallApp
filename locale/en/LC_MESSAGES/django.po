@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: DrywallApp\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-08 22:39+0000\n"
+"POT-Creation-Date: 2026-12-30 03:01+0000\n"
 "PO-Revision-Date: 2026-12-08 00:00+0000\n"
 "Last-Translator: DrywallApp\n"
 "Language-Team: English\n"
@@ -13,64 +13,99 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+#: config/settings.py:117
 msgid "Español"
 msgstr "Español"
 
+#: config/settings.py:118
 msgid "English"
 msgstr "English"
 
+#: cuentas/forms.py:8
 msgid "Sin acceso"
 msgstr "No access"
 
+#: cuentas/forms.py:15 cuentas/forms.py:26
+#: templates/cuentas/usuarios_lista.html:10
 msgid "Rol"
 msgstr "Role"
 
+#: cuentas/forms.py:26 finanzas/forms.py:36 operaciones/models.py:16
+#: operaciones/models.py:39 proyectos/models.py:23
+#: templates/cuentas/usuarios_lista.html:15
+#: templates/finanzas/proveedor_lista.html:15
+#: templates/operaciones/asistencia_trabajadores.html:59
 msgid "Activo"
 msgstr "Active"
 
+#: cuentas/models.py:34 proyectos/models.py:65 templates/base.html:78
+#: templates/base.html:79 templates/proyectos/proyecto_detalle.html:26
+#: templates/proyectos/proyecto_lista.html:4
 msgid "Proyectos"
 msgstr "Projects"
 
+#: cuentas/models.py:35 operaciones/models.py:67
+#: templates/operaciones/asistencia_hoy.html:4
+#: templates/proyectos/proyecto_detalle.html:42
 msgid "Asistencia"
 msgstr "Attendance"
 
+#: cuentas/models.py:36 dashboard/services.py:76 finanzas/services.py:54
+#: templates/dashboard/detalle.html:13
+#: templates/proyectos/importar_presupuesto.html:96
+#: templates/proyectos/proyecto_detalle.html:45
+#: templates/proyectos/proyecto_detalle.html:246
 msgid "Materiales"
 msgstr "Materials"
 
+#: cuentas/models.py:37
 msgid "Facturas y costos"
 msgstr "Invoices and costs"
 
+#: cuentas/models.py:38 templates/base.html:74 templates/base.html:75
+#: templates/dashboard/detalle.html:7 templates/dashboard/home.html:3
+#: templates/dashboard/home.html:30
 msgid "Dashboard"
 msgstr "Dashboard"
 
+#: cuentas/models.py:41 templates/cuentas/inicio.html:14
 msgid "Solo consulta"
 msgstr "View only"
 
+#: cuentas/models.py:42 templates/cuentas/inicio.html:14
 msgid "Modificación"
 msgstr "Can edit"
 
+#: cuentas/models.py:64
 msgid "roles"
 msgstr "roles"
 
+#: cuentas/traducciones.py:11
 msgid "Master / Superusuario"
 msgstr "Master / Superuser"
 
+#: cuentas/traducciones.py:12
 msgid "Supervisor"
 msgstr "Supervisor"
 
+#: cuentas/traducciones.py:13
 msgid "Administrador"
 msgstr "Administrator"
 
+#: cuentas/views.py:25
 msgid "No puedes eliminar tu propio usuario."
 msgstr "You cannot delete your own user."
 
+#: cuentas/views.py:27
 msgid "No puedes eliminar al último Master activo."
 msgstr "You cannot delete the last active Master."
 
+#: cuentas/views.py:32
 #, python-format
 msgid "Usuario %(nombre)s eliminado."
 msgstr "User %(nombre)s deleted."
 
+#: cuentas/views.py:36
 #, python-format
 msgid ""
 "%(nombre)s tiene registros asociados y no se puede eliminar. Desactívalo en "
@@ -79,143 +114,911 @@ msgstr ""
 "%(nombre)s has associated records and cannot be deleted. Deactivate it "
 "instead."
 
+#: cuentas/views.py:77
 #, python-format
 msgid "Usuario %(usuario)s creado con los permisos de su rol."
 msgstr "User %(usuario)s created with their role's permissions."
 
+#: cuentas/views.py:80 templates/cuentas/usuarios_lista.html:7
 msgid "Nuevo usuario"
 msgstr "New user"
 
+#: cuentas/views.py:94
 msgid "No puedes dejar al sistema sin un Master activo."
 msgstr "You cannot leave the system without an active Master."
 
+#: cuentas/views.py:97
 msgid "Usuario actualizado."
 msgstr "User updated."
 
+#: cuentas/views.py:99
 #, python-format
 msgid "Editar %(usuario)s"
 msgstr "Edit %(usuario)s"
 
+#: cuentas/views.py:108
 msgid "No puedes desactivar al último Master activo."
 msgstr "You cannot deactivate the last active Master."
 
+#: cuentas/views.py:113
 #, python-format
 msgid "%(usuario)s activado."
 msgstr "%(usuario)s activated."
 
+#: cuentas/views.py:115
 #, python-format
 msgid "%(usuario)s desactivado."
 msgstr "%(usuario)s deactivated."
 
+#: cuentas/views.py:126
 msgid "Contraseña restablecida."
 msgstr "Password reset."
 
+#: cuentas/views.py:128
 #, python-format
 msgid "Contraseña de %(usuario)s"
 msgstr "Password for %(usuario)s"
 
+#: cuentas/views.py:137
 msgid "Permisos restaurados a los valores por defecto del rol."
 msgstr "Permissions restored to the role's default values."
 
+#: cuentas/views.py:142
 msgid "Permisos guardados."
 msgstr "Permissions saved."
 
+#: dashboard/services.py:75 templates/operaciones/asistencia_hoy.html:176
+#: templates/proyectos/importar_presupuesto.html:154
+#: templates/proyectos/proyecto_detalle.html:245
+msgid "Horas"
+msgstr "Hours"
+
+#: dashboard/services.py:77 templates/dashboard/detalle.html:27
+#: templates/proyectos/proyecto_detalle.html:48
+msgid "Costos"
+msgstr "Costs"
+
+#: finanzas/forms.py:32 operaciones/models.py:28
+#: templates/cuentas/usuarios_lista.html:10
+#: templates/finanzas/proveedor_lista.html:10
+#: templates/operaciones/asistencia_trabajadores.html:36
+#: templates/proyectos/proyecto_detalle.html:62
+msgid "Nombre"
+msgstr "Name"
+
+#: finanzas/forms.py:33 templates/finanzas/proveedor_lista.html:10
+msgid "Contacto"
+msgstr "Contact"
+
+#: finanzas/forms.py:34 operaciones/models.py:30
+#: templates/finanzas/proveedor_lista.html:10
+#: templates/operaciones/asistencia_trabajadores.html:38
+msgid "Teléfono"
+msgstr "Phone"
+
+#: finanzas/forms.py:35
+msgid "Correo electrónico"
+msgstr "Email"
+
+#: finanzas/forms.py:47
+msgid "Ya existe un proveedor con ese nombre."
+msgstr "A supplier with that name already exists."
+
+#: finanzas/forms.py:55 finanzas/forms.py:128 finanzas/forms.py:148
+#: operaciones/forms.py:28 proyectos/models.py:64
+#: templates/finanzas/costos.html:7 templates/finanzas/factura_detalle.html:18
+#: templates/finanzas/factura_lista.html:12
+#: templates/finanzas/factura_lista.html:26
+#: templates/operaciones/asistencia_hoy.html:17
+#: templates/operaciones/elegir_proyecto.html:7
+#: templates/operaciones/materiales.html:7
+#: templates/proyectos/importar_presupuesto.html:10
+#: templates/proyectos/proyecto_lista.html:47
 msgid "Proyecto"
 msgstr "Project"
 
-msgid "— Elige un proyecto —"
-msgstr "— Choose a project —"
+#: finanzas/forms.py:55 finanzas/forms.py:130
+#: templates/finanzas/factura_detalle.html:19
+#: templates/finanzas/factura_lista.html:13
+#: templates/finanzas/factura_lista.html:26
+msgid "Proveedor"
+msgstr "Supplier"
 
+#: finanzas/forms.py:55 finanzas/forms_costos.py:18 operaciones/forms.py:40
+#: operaciones/forms.py:194 operaciones/models.py:57
+#: templates/finanzas/costos.html:53 templates/finanzas/factura_detalle.html:20
+#: templates/finanzas/factura_lista.html:26
+#: templates/operaciones/_materiales_panel.html:42
+#: templates/operaciones/_materiales_panel.html:56
+#: templates/operaciones/asistencia_hoy.html:171
+#: templates/proyectos/proyecto_detalle.html:241
 msgid "Fecha"
 msgstr "Date"
 
-msgid "Lugar"
-msgstr "Location"
+#: finanzas/forms.py:69
+msgid "— Elige un proveedor —"
+msgstr "— Choose a supplier —"
 
+#: finanzas/forms.py:80 proyectos/forms_planos.py:42
+#, python-format
+msgid "El archivo no puede pesar más de %(max)d MB."
+msgstr "The file cannot be larger than %(max)d MB."
+
+#: finanzas/forms.py:90 operaciones/forms.py:56
+#: templates/finanzas/factura_form.html:27
+#: templates/operaciones/recepcion_form.html:26
 msgid "Material del presupuesto"
 msgstr "Budget material"
 
+#: finanzas/forms.py:91 operaciones/forms.py:57
+#: proyectos/forms_presupuesto.py:17 templates/finanzas/factura_form.html:27
+#: templates/operaciones/_materiales_panel.html:42
+#: templates/operaciones/recepcion_form.html:26
+#: templates/proyectos/importar_presupuesto.html:126
+#: templates/proyectos/proyecto_detalle.html:195
 msgid "Descripción"
 msgstr "Description"
 
+#: finanzas/forms.py:92 operaciones/forms.py:58
+#: proyectos/forms_presupuesto.py:19 templates/finanzas/factura_detalle.html:27
+#: templates/finanzas/factura_form.html:27
+#: templates/operaciones/_materiales_panel.html:42
+#: templates/operaciones/recepcion_form.html:26
+#: templates/proyectos/importar_presupuesto.html:128
+#: templates/proyectos/proyecto_detalle.html:197
 msgid "Cantidad"
 msgstr "Quantity"
 
+#: finanzas/forms.py:93
+msgid "Precio unitario"
+msgstr "Unit price"
+
+#: finanzas/forms.py:102 operaciones/forms.py:68
 msgid "— fuera de presupuesto —"
 msgstr "— outside budget —"
 
+#: finanzas/forms.py:103 operaciones/forms.py:70
 msgid "Si no eliges material"
 msgstr "If you don't choose a material"
 
+#: finanzas/forms.py:109 operaciones/forms.py:77
 msgid "Elige un material del presupuesto o escribe una descripción."
 msgstr "Choose a budget material or write a description."
 
+#: finanzas/forms.py:116
+#, python-format
+msgid "Agrega al menos %(num)d ítem a la factura."
+msgstr "Add at least %(num)d item to the invoice."
+
+#: finanzas/forms.py:128 finanzas/forms.py:130 templates/dashboard/home.html:32
+msgid "Todos"
+msgstr "All"
+
+#: finanzas/forms.py:131 templates/finanzas/factura_lista.html:14
+msgid "Desde"
+msgstr "From"
+
+#: finanzas/forms.py:132 templates/finanzas/factura_lista.html:15
+msgid "Hasta"
+msgstr "To"
+
+#: finanzas/forms.py:142
+msgid "La fecha «desde» no puede ser posterior a «hasta»."
+msgstr "The “from” date cannot be later than the “to” date."
+
+#: finanzas/forms.py:148 operaciones/forms.py:28
+msgid "— Elige un proyecto —"
+msgstr "— Choose a project —"
+
+#: finanzas/forms_costos.py:18 templates/finanzas/costos.html:53
+msgid "Monto"
+msgstr "Amount"
+
+#: finanzas/models.py:15 templates/finanzas/proveedor_lista.html:10
+msgid "NIT / documento"
+msgstr "Tax ID / document"
+
+#: finanzas/models.py:23
+msgid "proveedores"
+msgstr "suppliers"
+
+#: finanzas/models.py:36
+msgid "número de factura"
+msgstr "invoice number"
+
+#: finanzas/models.py:40
+msgid "PDF o foto de la factura"
+msgstr "PDF or photo of the invoice"
+
+#: finanzas/models.py:54 finanzas/views.py:112
+msgid "Ya existe una factura de este proveedor con ese número."
+msgstr "An invoice from this supplier with that number already exists."
+
+#: finanzas/models.py:74
+msgid "material del presupuesto"
+msgstr "budget material"
+
+#: finanzas/models.py:102
+msgid "descripción / periodo"
+msgstr "description / period"
+
+#: finanzas/models.py:110
+msgid "pago de mano de obra"
+msgstr "labor payment"
+
+#: finanzas/models.py:111
+msgid "pagos de mano de obra"
+msgstr "labor payments"
+
+#: finanzas/models.py:124
+msgid "presupuesto de mano de obra"
+msgstr "labor budget"
+
+#: finanzas/services.py:55 templates/finanzas/comparacion_precios.html:14
+#: templates/proyectos/proyecto_detalle.html:247
+msgid "Mano de obra"
+msgstr "Labor"
+
+#: finanzas/views.py:38
+#, python-format
+msgid "Proveedor «%(nombre)s» creado."
+msgstr "Supplier “%(nombre)s” created."
+
+#: finanzas/views.py:40 templates/finanzas/proveedor_lista.html:7
+msgid "Nuevo proveedor"
+msgstr "New supplier"
+
+#: finanzas/views.py:49
+msgid "Proveedor actualizado."
+msgstr "Supplier updated."
+
+#: finanzas/views.py:51 proyectos/views.py:166
+#, python-format
+msgid "Editar %(nombre)s"
+msgstr "Edit %(nombre)s"
+
+#: finanzas/views.py:61
+#, python-format
+msgid "%(nombre)s activado."
+msgstr "%(nombre)s activated."
+
+#: finanzas/views.py:61
+#, python-format
+msgid "%(nombre)s desactivado."
+msgstr "%(nombre)s deactivated."
+
+#: finanzas/views.py:128
+#, python-format
+msgid "Factura %(numero)s guardada. Total: %(total)s."
+msgstr "Invoice %(numero)s saved. Total: %(total)s."
+
+#: finanzas/views.py:145 templates/finanzas/factura_lista.html:7
+msgid "Nueva factura"
+msgstr "New invoice"
+
+#: finanzas/views.py:145 templates/operaciones/elegir_proyecto.html:9
+msgid "Continuar"
+msgstr "Continue"
+
+#: finanzas/views.py:149
+#, python-format
+msgid "Nueva factura · %(proyecto)s"
+msgstr "New invoice · %(proyecto)s"
+
+#: finanzas/views.py:157
+#, python-format
+msgid "Editar factura %(numero)s"
+msgstr "Edit invoice %(numero)s"
+
+#: finanzas/views.py:183
+#, python-format
+msgid "Factura %(numero)s eliminada."
+msgstr "Invoice %(numero)s deleted."
+
+#: finanzas/views.py:197 templates/finanzas/comparacion_precios.html:3
+msgid "Precio real vs. presupuestado"
+msgstr "Actual vs. budgeted price"
+
+#: finanzas/views.py:198
+msgid "Ver comparación"
+msgstr "View comparison"
+
+#: finanzas/views_costos.py:44
+msgid "Pago de mano de obra registrado."
+msgstr "Labor payment recorded."
+
+#: finanzas/views_costos.py:47
+#, python-format
+msgid "Nuevo pago de mano de obra · %(proyecto)s"
+msgstr "New labor payment · %(proyecto)s"
+
+#: finanzas/views_costos.py:57
+msgid "Pago actualizado."
+msgstr "Payment updated."
+
+#: finanzas/views_costos.py:60
+#, python-format
+msgid "Editar pago · %(proyecto)s"
+msgstr "Edit payment · %(proyecto)s"
+
+#: finanzas/views_costos.py:70
+msgid "Pago eliminado."
+msgstr "Payment deleted."
+
+#: finanzas/views_costos.py:81
+msgid "Presupuesto de mano de obra actualizado."
+msgstr "Labor budget updated."
+
+#: finanzas/views_costos.py:84
+#, python-format
+msgid "Presupuesto de mano de obra · %(proyecto)s"
+msgstr "Labor budget · %(proyecto)s"
+
+#: operaciones/forms.py:40 templates/operaciones/_materiales_panel.html:56
+msgid "Lugar"
+msgstr "Location"
+
+#: operaciones/forms.py:84
 #, python-format
 msgid "Agrega al menos %(num)d ítem a la recepción."
 msgstr "Add at least %(num)d item to the receipt."
 
+#: operaciones/forms.py:96
 msgid "Motivo de la anulación"
 msgstr "Reason for voiding"
 
+#: operaciones/forms.py:99 operaciones/forms.py:110
 msgid "Debes indicar el motivo de la anulación."
 msgstr "You must provide the reason for voiding."
 
+#: operaciones/forms.py:119
+msgid "O agregar un cargo nuevo"
+msgstr "Or add a new job title"
+
+#: operaciones/forms.py:123
+msgid "Ej. Albañil, Atornillado, Finish Tape..."
+msgstr "E.g. Mason, Screwing, Finish Tape..."
+
+#: operaciones/forms.py:126
+msgid ""
+"Si escribes un cargo aquí, se creará automáticamente y quedará en el selector"
+" para futuros trabajadores."
+msgstr ""
+"If you type a job title here, it will be created automatically and will be "
+"available in the list for future workers."
+
+#: operaciones/forms.py:133
+msgid "Nombre completo"
+msgstr "Full name"
+
+#: operaciones/forms.py:134
+msgid "Documento (opcional)"
+msgstr "ID number (optional)"
+
+#: operaciones/forms.py:135
+msgid "Teléfono (opcional)"
+msgstr "Phone (optional)"
+
+#: operaciones/forms.py:136
+msgid "Cargo / Rol que desempeñará"
+msgstr "Job title / Role to be performed"
+
+#: operaciones/forms.py:137
+msgid "Trabajador activo"
+msgstr "Active worker"
+
+#: operaciones/forms.py:140
+msgid "Ej. Juan Pérez"
+msgstr "E.g. John Smith"
+
+#: operaciones/forms.py:141
+msgid "Ej. 1094900123"
+msgstr "E.g. 1094900123"
+
+#: operaciones/forms.py:142
+msgid "Ej. 305-555-0199"
+msgstr "E.g. 305-555-0199"
+
+#: operaciones/forms.py:153
+msgid "— Selecciona un cargo —"
+msgstr "— Select a job title —"
+
+#: operaciones/forms.py:195 operaciones/models.py:58
+msgid "Hora de entrada"
+msgstr "Clock-in time"
+
+#: operaciones/forms.py:196 operaciones/models.py:59
+msgid "Hora de salida"
+msgstr "Clock-out time"
+
+#: operaciones/models.py:15
+msgid "Cargo / Oficio"
+msgstr "Job title / Trade"
+
+#: operaciones/models.py:20
+msgid "Cargo de trabajador"
+msgstr "Worker job title"
+
+#: operaciones/models.py:21
+msgid "Cargos de trabajadores"
+msgstr "Worker job titles"
+
+#: operaciones/models.py:29
+#: templates/operaciones/asistencia_trabajadores.html:39
+msgid "Documento"
+msgstr "ID number"
+
+#: operaciones/models.py:37 templates/operaciones/asistencia_hoy.html:173
+#: templates/operaciones/asistencia_trabajadores.html:37
+msgid "Cargo / Rol"
+msgstr "Job title / Role"
+
+#: operaciones/models.py:43 templates/operaciones/asistencia_hoy.html:172
 msgid "Trabajador"
 msgstr "Worker"
 
+#: operaciones/models.py:44
+#: templates/operaciones/asistencia_trabajador_form.html:9
+#: templates/operaciones/asistencia_trabajadores.html:4
+#: templates/operaciones/asistencia_trabajadores.html:8
 msgid "Trabajadores"
 msgstr "Workers"
 
+#: operaciones/models.py:68
 msgid "Asistencias"
 msgstr "Attendance records"
 
+#: operaciones/models.py:96
+msgid ""
+"La hora de salida debe ser posterior a la hora de entrada (jornada en el "
+"mismo día)."
+msgstr ""
+"The clock-out time must be later than the clock-in time (same-day shift)."
+
+#: operaciones/models.py:109
+msgid ""
+"Este trabajador ya tiene una entrada abierta en esta fecha. Registra su "
+"salida primero."
+msgstr ""
+"This worker already has an open clock-in on this date. Record their clock-out"
+" first."
+
+#: operaciones/models.py:118
 msgid "Bodega"
 msgstr "Warehouse"
 
+#: operaciones/models.py:119
 msgid "Obra"
 msgstr "Job site"
 
+#: operaciones/models.py:142
 msgid "Recepción de material"
 msgstr "Material receipt"
 
+#: operaciones/models.py:143
 msgid "Recepciones de material"
 msgstr "Material receipts"
 
+#: operaciones/models.py:176
 msgid "Ítem recibido"
 msgstr "Received item"
 
+#: operaciones/models.py:177 templates/operaciones/recepcion_form.html:21
 msgid "Ítems recibidos"
 msgstr "Received items"
 
+#: operaciones/views.py:62
 msgid "Recepción de materiales guardada."
 msgstr "Materials receipt saved."
 
+#: operaciones/views.py:77 templates/operaciones/_materiales_panel.html:5
 msgid "Registrar materiales recibidos"
 msgstr "Record received materials"
 
+#: operaciones/views.py:81
 #, python-format
 msgid "Materiales recibidos · %(proyecto)s"
 msgstr "Received materials · %(proyecto)s"
 
+#: operaciones/views.py:91
 msgid "Una recepción anulada no se puede editar."
 msgstr "A voided receipt cannot be edited."
 
+#: operaciones/views.py:93
 #, python-format
 msgid "Editar recepción · %(proyecto)s"
 msgstr "Edit receipt · %(proyecto)s"
 
+#: operaciones/views.py:106
 msgid "La recepción ya estaba anulada."
 msgstr "The receipt was already voided."
 
+#: operaciones/views.py:110
 msgid "Recepción anulada. Ya no cuenta en el contraste."
 msgstr "Receipt voided. It no longer counts in the comparison."
 
+#: operaciones/views.py:150
+msgid "Hora o fecha inválida."
+msgstr "Invalid time or date."
+
+#: operaciones/views.py:167
+#, python-format
+msgid "Entrada registrada para %(t)s a las %(h)s."
+msgstr "Clock-in recorded for %(t)s at %(h)s."
+
+#: operaciones/views.py:186
+msgid "Este registro ya tiene hora de salida."
+msgstr "This record already has a clock-out time."
+
+#: operaciones/views.py:191
+msgid "Hora inválida."
+msgstr "Invalid time."
+
+#: operaciones/views.py:200
+#, python-format
+msgid "Salida registrada para %(t)s a las %(h)s (%(hrs)s h)."
+msgstr "Clock-out recorded for %(t)s at %(h)s (%(hrs)s h)."
+
+#: operaciones/views.py:222
+msgid "Registro de asistencia actualizado."
+msgstr "Attendance record updated."
+
+#: operaciones/views.py:244
+#, python-format
+msgid "Registro de asistencia de %(t)s eliminado."
+msgstr "Attendance record for %(t)s deleted."
+
+#: operaciones/views.py:278
+#, python-format
+msgid "Trabajador '%(n)s' creado."
+msgstr "Worker '%(n)s' created."
+
+#: operaciones/views.py:283
+#: templates/operaciones/asistencia_trabajadores.html:11
+msgid "Nuevo trabajador"
+msgstr "New worker"
+
+#: operaciones/views.py:293
+#, python-format
+msgid "Trabajador '%(n)s' actualizado."
+msgstr "Worker '%(n)s' updated."
+
+#: operaciones/views.py:298
+msgid "Editar trabajador"
+msgstr "Edit worker"
+
+#: operaciones/views.py:309
+msgid "activado"
+msgstr "activated"
+
+#: operaciones/views.py:309
+msgid "desactivado"
+msgstr "deactivated"
+
+#: operaciones/views.py:310
+#, python-format
+msgid "Trabajador '%(n)s' %(e)s."
+msgstr "Worker '%(n)s' %(e)s."
+
+#: proyectos/forms.py:14 templates/proyectos/proyecto_detalle.html:86
+msgid "Supervisores asignados"
+msgstr "Assigned supervisors"
+
+#: proyectos/forms.py:15
+msgid ""
+"Selecciona uno o varios supervisores que tendrán visibilidad sobre este "
+"proyecto."
+msgstr ""
+"Select one or more supervisors who will have visibility over this project."
+
+#: proyectos/forms.py:22
+msgid "Ej. Torre Mirador Fase 2"
+msgstr "E.g. Mirador Tower Phase 2"
+
+#: proyectos/forms.py:25
+msgid "Ej. 10871 SW 188 St, Miami, FL"
+msgstr "E.g. 10871 SW 188 St, Miami, FL"
+
+#: proyectos/forms.py:27
+msgid "Ej. Constructora Horizonte"
+msgstr "E.g. Horizonte Construction"
+
+#: proyectos/forms.py:50
+msgid "Debes asignar al menos un supervisor activo al proyecto."
+msgstr "You must assign at least one active supervisor to the project."
+
+#: proyectos/forms.py:79
+msgid "Agregar supervisor"
+msgstr "Add supervisor"
+
+#: proyectos/forms.py:81
+msgid "Selecciona un supervisor..."
+msgstr "Select a supervisor..."
+
+#: proyectos/forms_importacion.py:8
+msgid "Archivo Excel del presupuesto (.xlsx)"
+msgstr "Budget Excel file (.xlsx)"
+
+#: proyectos/forms_importacion.py:14
+msgid ""
+"Sube el Excel real de estimación Diaza (Perimeter, Amenities, Units, Resumen,"
+" etc.) o el formato simple con las hojas 'Materiales' y 'Mano de Obra'."
+msgstr ""
+"Upload the actual Diaza estimate Excel file (Perimeter, Amenities, Units, "
+"Resumen, etc.) or the simple format with the 'Materiales' and 'Mano de Obra' "
+"sheets."
+
+#: proyectos/forms_planos.py:14
+msgid "PDF del plano"
+msgstr "Plan PDF"
+
+#: proyectos/forms_planos.py:19
+msgid "Solo PDF, máximo 50 MB."
+msgstr "PDF only, 50 MB maximum."
+
+#: proyectos/forms_planos.py:22
+msgid "Nota (opcional)"
+msgstr "Note (optional)"
+
+#: proyectos/forms_planos.py:28
+msgid "Ej. Revisión 2: cambios en el eje C"
+msgstr "E.g. Revision 2: changes on grid line C"
+
+#: proyectos/forms_planos.py:49
+msgid "El archivo no parece ser un PDF válido."
+msgstr "The file does not look like a valid PDF."
+
+#: proyectos/forms_planos.py:61
+#, python-format
+msgid "Este PDF es idéntico a la versión %(n)d ya subida."
+msgstr "This PDF is identical to version %(n)d, which is already uploaded."
+
+#: proyectos/forms_presupuesto.py:16
+#: templates/proyectos/importar_presupuesto.html:125
+#: templates/proyectos/proyecto_detalle.html:194
+msgid "Código"
+msgstr "Code"
+
+#: proyectos/forms_presupuesto.py:18
+#: templates/operaciones/_materiales_panel.html:12
+#: templates/proyectos/importar_presupuesto.html:127
+#: templates/proyectos/proyecto_detalle.html:196
+msgid "Unidad"
+msgstr "Unit"
+
+#: proyectos/forms_presupuesto.py:20
+#: templates/proyectos/importar_presupuesto.html:129
+#: templates/proyectos/proyecto_detalle.html:198
+msgid "Costo unitario"
+msgstr "Unit cost"
+
+#: proyectos/forms_presupuesto.py:23
+msgid "Opcional."
+msgstr "Optional."
+
+#: proyectos/forms_presupuesto.py:24
+msgid "Opcional. Ej. ea, pza, ft."
+msgstr "Optional. E.g. ea, pcs, ft."
+
+#: proyectos/forms_presupuesto.py:48
+msgid "La cantidad debe ser mayor que 0."
+msgstr "The quantity must be greater than 0."
+
+#: proyectos/forms_presupuesto.py:54
+msgid "El costo unitario debe ser mayor o igual a 0."
+msgstr "The unit cost must be greater than or equal to 0."
+
+#: proyectos/forms_presupuesto.py:66
+msgid "Ya existe un material con ese código en este proyecto."
+msgstr "A material with that code already exists in this project."
+
+#: proyectos/forms_presupuesto.py:70
+msgid "Ya existe un material con esa descripción en este proyecto."
+msgstr "A material with that description already exists in this project."
+
+#: proyectos/models.py:24
+msgid "Pausado"
+msgstr "Paused"
+
+#: proyectos/models.py:25
+msgid "Cerrado"
+msgstr "Closed"
+
+#: proyectos/models.py:27
+msgid "Nombre del proyecto"
+msgstr "Project name"
+
+#: proyectos/models.py:29 templates/proyectos/proyecto_detalle.html:65
+#: templates/proyectos/proyecto_lista.html:48
+msgid "Edificio / Dirección"
+msgstr "Building / Address"
+
+#: proyectos/models.py:31 templates/proyectos/proyecto_detalle.html:21
+#: templates/proyectos/proyecto_detalle.html:68
+#: templates/proyectos/proyecto_lista.html:49
+msgid "Cliente"
+msgstr "Client"
+
+#: proyectos/models.py:33 templates/cuentas/usuarios_lista.html:10
+#: templates/dashboard/detalle.html:18 templates/dashboard/detalle.html:29
+#: templates/finanzas/comparacion_precios.html:19
+#: templates/finanzas/costos.html:13 templates/finanzas/proveedor_lista.html:10
+#: templates/operaciones/_materiales_panel.html:13
+#: templates/operaciones/asistencia_trabajadores.html:40
+#: templates/proyectos/proyecto_detalle.html:71
+#: templates/proyectos/proyecto_lista.html:25
+#: templates/proyectos/proyecto_lista.html:50
+msgid "Estado"
+msgstr "Status"
+
+#: proyectos/models.py:39
+msgid "Umbral de alerta (%)"
+msgstr "Alert threshold (%)"
+
+#: proyectos/models.py:48
+msgid "Porcentaje preventivo para activar alerta amarilla (por defecto 90%)."
+msgstr "Preventive percentage that triggers the yellow alert (90% by default)."
+
+#: proyectos/models.py:52 templates/proyectos/proyecto_detalle.html:168
+msgid "Horas presupuestadas"
+msgstr "Budgeted hours"
+
+#: proyectos/models.py:85
+msgid "Asignación de supervisor"
+msgstr "Supervisor assignment"
+
+#: proyectos/models.py:86
+msgid "Asignaciones de supervisores"
+msgstr "Supervisor assignments"
+
+#: proyectos/models.py:100
+msgid "Excel"
+msgstr "Excel"
+
+#: proyectos/models.py:101 templates/proyectos/proyecto_detalle.html:207
+msgid "Manual"
+msgstr "Manual"
+
+#: proyectos/models.py:118
+msgid "Origen"
+msgstr "Source"
+
+#: proyectos/models.py:146
+msgid "Archivo Excel"
+msgstr "Excel file"
+
+#: proyectos/models.py:151 proyectos/models.py:197
+msgid "Nombre del archivo"
+msgstr "File name"
+
+#: proyectos/models.py:153
+msgid "Fecha de importación"
+msgstr "Import date"
+
+#: proyectos/models.py:174
+msgid "Importación de presupuesto"
+msgstr "Budget import"
+
+#: proyectos/models.py:175
+msgid "Importaciones de presupuesto"
+msgstr "Budget imports"
+
+#: proyectos/models.py:195 templates/proyectos/proyecto_detalle.html:332
+msgid "Versión"
+msgstr "Version"
+
+#: proyectos/models.py:196
+msgid "Archivo PDF"
+msgstr "PDF file"
+
+#: proyectos/models.py:200 templates/proyectos/proyecto_detalle.html:336
+msgid "Nota"
+msgstr "Note"
+
+#: proyectos/models.py:208 templates/proyectos/proyecto_detalle.html:333
+msgid "Fecha de subida"
+msgstr "Upload date"
+
+#: proyectos/models.py:212
+msgid "Versión de plano"
+msgstr "Plan version"
+
+#: proyectos/models.py:213
+msgid "Versiones de planos"
+msgstr "Plan versions"
+
+#: proyectos/views.py:137
+#, python-format
+msgid "Proyecto '%(nombre)s' creado correctamente."
+msgstr "Project '%(nombre)s' created successfully."
+
+#: proyectos/views.py:144 templates/proyectos/proyecto_lista.html:13
+msgid "Nuevo proyecto"
+msgstr "New project"
+
+#: proyectos/views.py:157
+#, python-format
+msgid "Proyecto '%(nombre)s' actualizado."
+msgstr "Project '%(nombre)s' updated."
+
+#: proyectos/views.py:185
+#, python-format
+msgid "Supervisor %(usuario)s asignado al proyecto."
+msgstr "Supervisor %(usuario)s assigned to the project."
+
+#: proyectos/views.py:191
+#, python-format
+msgid "%(usuario)s ya estaba asignado a este proyecto."
+msgstr "%(usuario)s was already assigned to this project."
+
+#: proyectos/views.py:196
+msgid "Selecciona un supervisor válido para asignar."
+msgstr "Select a valid supervisor to assign."
+
+#: proyectos/views.py:211
+#, python-format
+msgid "Supervisor %(nombre)s retirado del proyecto."
+msgstr "Supervisor %(nombre)s removed from the project."
+
+#: proyectos/views.py:272
+msgid ""
+"No hay una importación pendiente por confirmar. Sube el archivo nuevamente."
+msgstr "There is no pending import to confirm. Upload the file again."
+
+#: proyectos/views.py:295
+#, python-format
+msgid ""
+"Presupuesto importado correctamente: %(n)d materiales, %(h)s horas de mano de"
+" obra."
+msgstr "Budget imported successfully: %(n)d materials, %(h)s labor hours."
+
+#: proyectos/views.py:323
+#, python-format
+msgid "Plano subido: versión %(n)d."
+msgstr "Plan uploaded: version %(n)d."
+
+#: proyectos/views.py:344
+msgid "El archivo ya no está disponible."
+msgstr "The file is no longer available."
+
+#: proyectos/views.py:371
+msgid "Material agregado al presupuesto."
+msgstr "Material added to the budget."
+
+#: proyectos/views.py:374 templates/proyectos/proyecto_detalle.html:187
+msgid "Agregar material"
+msgstr "Add material"
+
+#: proyectos/views.py:385
+msgid "Material actualizado."
+msgstr "Material updated."
+
+#: proyectos/views.py:389
+msgid "Editar material"
+msgstr "Edit material"
+
+#: proyectos/views.py:399
+#, python-format
+msgid ""
+"No se puede eliminar «%(material)s»: ya tiene recepciones o facturas "
+"asociadas."
+msgstr ""
+"«%(material)s» cannot be deleted: it already has receipts or invoices linked "
+"to it."
+
+#: proyectos/views.py:411
+msgid "Material eliminado del presupuesto."
+msgstr "Material removed from the budget."
+
+#: templates/403.html:3
 msgid "Sin permiso"
 msgstr "No permission"
 
+#: templates/403.html:6
 msgid "No tienes permiso para ver esta página"
 msgstr "You don't have permission to view this page"
 
+#: templates/403.html:7
 msgid ""
 "Si crees que es un error, pide al administrador del sistema que revise tus "
 "permisos."
@@ -223,462 +1026,397 @@ msgstr ""
 "If you think this is a mistake, ask the system administrator to review your "
 "permissions."
 
+#: templates/403.html:8
 msgid "Volver al inicio"
 msgstr "Back to home"
 
+#: templates/base.html:25
 msgid "Sistema de control de presupuesto de proyectos"
 msgstr "Project budget control system"
 
+#: templates/base.html:43
 msgid "Idioma"
 msgstr "Language"
 
+#: templates/base.html:53
 msgid "Salir"
 msgstr "Log out"
 
+#: templates/base.html:70 templates/base.html:71
+#: templates/cuentas/inicio.html:3
 msgid "Inicio"
 msgstr "Home"
 
+#: templates/base.html:82 templates/base.html:83
+#: templates/cuentas/usuarios_lista.html:3
+#: templates/cuentas/usuarios_lista.html:6
 msgid "Usuarios"
 msgstr "Users"
 
+#: templates/base.html:89 templates/base.html:90
+#: templates/finanzas/factura_lista.html:3
+#: templates/finanzas/factura_lista.html:6
 msgid "Facturas"
 msgstr "Invoices"
 
+#: templates/base.html:92 templates/base.html:93
+#: templates/finanzas/proveedor_lista.html:3
+#: templates/finanzas/proveedor_lista.html:6
 msgid "Proveedores"
 msgstr "Suppliers"
 
+#: templates/base.html:95 templates/base.html:96
 msgid "Precios vs. presupuesto"
 msgstr "Prices vs. budget"
 
+#: templates/base.html:121
 msgid "Sistema interno de control de presupuesto"
 msgstr "Internal budget control system"
 
+#: templates/base.html:130
 msgid "Confirmar acción"
 msgstr "Confirm action"
 
+#: templates/base.html:133 templates/cuentas/usuario_form.html:9
+#: templates/finanzas/costos_form.html:9
+#: templates/finanzas/factura_form.html:47
+#: templates/finanzas/proveedor_form.html:9
+#: templates/operaciones/recepcion_form.html:44
+#: templates/proyectos/material_form.html:25
+#: templates/proyectos/proyecto_form.html:99
 msgid "Cancelar"
 msgstr "Cancel"
 
+#: templates/base.html:134
 msgid "Sí, eliminar"
 msgstr "Yes, delete"
 
+#: templates/cuentas/inicio.html:6
 #, python-format
 msgid "Hola, %(nombre)s"
 msgstr "Hello, %(nombre)s"
 
+#: templates/cuentas/inicio.html:7
 msgid "Tu rol"
 msgstr "Your role"
 
+#: templates/cuentas/inicio.html:11
 msgid "Tus módulos"
 msgstr "Your modules"
 
+#: templates/cuentas/inicio.html:16
 msgid "Aún no tienes módulos asignados. Pídelo al Master."
 msgstr "You don't have any modules assigned yet. Ask the Master."
 
+#: templates/cuentas/login.html:3
 msgid "Ingresar"
 msgstr "Log in"
 
+#: templates/cuentas/login.html:8
 msgid "Iniciar sesión"
 msgstr "Log in"
 
+#: templates/cuentas/login.html:11 templates/cuentas/recuperar_email.txt:2
+#: templates/cuentas/usuarios_lista.html:10
+#: templates/proyectos/proyecto_detalle.html:243
 msgid "Usuario"
 msgstr "User"
 
+#: templates/cuentas/login.html:13 templates/cuentas/usuarios_lista.html:19
 msgid "Contraseña"
 msgstr "Password"
 
+#: templates/cuentas/login.html:16
 msgid "Entrar"
 msgstr "Log in"
 
+#: templates/cuentas/login.html:18
+msgid "¿Olvidaste tu contraseña?"
+msgstr "Forgot your password?"
+
+#: templates/cuentas/recuperar.html:4
+msgid ""
+"Escribe el correo de tu cuenta y te enviaremos un enlace para crear una "
+"contraseña nueva."
+msgstr ""
+"Enter your account email and we will send you a link to create a new "
+"password."
+
+#: templates/cuentas/recuperar.html:14
+msgid "Enviar enlace"
+msgstr "Send link"
+
+#: templates/cuentas/recuperar_asunto.txt:1
+#: templates/cuentas/recuperar_base.html:3
+#: templates/cuentas/recuperar_base.html:8
+msgid "Recuperar contraseña"
+msgstr "Reset password"
+
+#: templates/cuentas/recuperar_base.html:10
+msgid "Volver al inicio de sesión"
+msgstr "Back to log in"
+
+#: templates/cuentas/recuperar_email.txt:1
+msgid "Recibimos una solicitud para cambiar tu contraseña."
+msgstr "We received a request to change your password."
+
+#: templates/cuentas/recuperar_email.txt:4
+msgid "Abre este enlace para crear una nueva:"
+msgstr "Open this link to create a new one:"
+
+#: templates/cuentas/recuperar_email.txt:7
+msgid "Si no hiciste esta solicitud, ignora este mensaje."
+msgstr "If you did not make this request, ignore this message."
+
+#: templates/cuentas/recuperar_enviado.html:4
+msgid ""
+"Si el correo está registrado, recibirás un enlace en unos minutos. Revisa "
+"también la carpeta de spam."
+msgstr ""
+"If the email is registered, you will receive a link in a few minutes. Check "
+"your spam folder too."
+
+#: templates/cuentas/recuperar_listo.html:4
+msgid "Tu contraseña fue cambiada. Ya puedes iniciar sesión."
+msgstr "Your password was changed. You can now log in."
+
+#: templates/cuentas/recuperar_nueva.html:14
+msgid "Guardar contraseña"
+msgstr "Save password"
+
+#: templates/cuentas/recuperar_nueva.html:17
+msgid "Este enlace no es válido o ya fue usado."
+msgstr "This link is not valid or has already been used."
+
+#: templates/cuentas/recuperar_nueva.html:18
+msgid "Pedir un enlace nuevo"
+msgstr "Request a new link"
+
+#: templates/cuentas/usuario_form.html:8
+#: templates/cuentas/usuario_permisos.html:14
+#: templates/finanzas/costos_form.html:8
+#: templates/finanzas/proveedor_form.html:8
+#: templates/operaciones/asistencia_trabajador_form.html:35
+#: templates/proyectos/material_form.html:24
 msgid "Guardar"
 msgstr "Save"
 
+#: templates/cuentas/usuario_permisos.html:3
+#: templates/cuentas/usuario_permisos.html:5
 #, python-format
 msgid "Permisos de %(nombre)s"
 msgstr "Permissions for %(nombre)s"
 
+#: templates/cuentas/usuario_permisos.html:7
 msgid "Los Master tienen acceso total; esta matriz no les aplica."
 msgstr "Masters have full access; this matrix does not apply to them."
 
+#: templates/cuentas/usuario_permisos.html:15
 msgid "Restaurar valores del rol"
 msgstr "Restore role defaults"
 
+#: templates/cuentas/usuario_permisos.html:16
+#: templates/finanzas/factura_detalle.html:8
+#: templates/operaciones/asistencia_editar.html:13
+#: templates/proyectos/proyecto_form.html:11
 msgid "Volver"
 msgstr "Back"
 
-msgid "Nombre"
-msgstr "Name"
-
-msgid "Estado"
-msgstr "Status"
-
+#: templates/cuentas/usuarios_lista.html:15
+#: templates/finanzas/proveedor_lista.html:15
+#: templates/operaciones/asistencia_trabajadores.html:61
 msgid "Inactivo"
 msgstr "Inactive"
 
+#: templates/cuentas/usuarios_lista.html:17
 msgid "Permisos"
 msgstr "Permissions"
 
+#: templates/cuentas/usuarios_lista.html:18 templates/finanzas/costos.html:62
+#: templates/finanzas/factura_detalle.html:9
+#: templates/finanzas/proveedor_lista.html:17
+#: templates/operaciones/_materiales_panel.html:71
+#: templates/operaciones/asistencia_trabajadores.html:66
+#: templates/proyectos/proyecto_detalle.html:214
+#: templates/proyectos/proyecto_lista.html:86
 msgid "Editar"
 msgstr "Edit"
 
+#: templates/cuentas/usuarios_lista.html:21
+#: templates/finanzas/proveedor_lista.html:19
+#: templates/operaciones/asistencia_trabajadores.html:70
 msgid "Desactivar"
 msgstr "Deactivate"
 
+#: templates/cuentas/usuarios_lista.html:21
+#: templates/finanzas/proveedor_lista.html:19
+#: templates/operaciones/asistencia_trabajadores.html:70
 msgid "Activar"
 msgstr "Activate"
 
+#: templates/cuentas/usuarios_lista.html:22
 #, python-format
 msgid "¿Eliminar a %(nombre)s? Esta acción no se puede deshacer."
 msgstr "Delete %(nombre)s? This action cannot be undone."
 
+#: templates/cuentas/usuarios_lista.html:26 templates/finanzas/costos.html:66
+#: templates/finanzas/factura_detalle.html:12
+#: templates/proyectos/proyecto_detalle.html:217
 msgid "Eliminar"
 msgstr "Delete"
 
-msgid "Contraste contra presupuesto"
-msgstr "Comparison against budget"
-
-msgid "Material"
-msgstr "Material"
-
-msgid "Unidad"
-msgstr "Unit"
-
-msgid "Presupuestado"
-msgstr "Budgeted"
-
-msgid "Recibido"
-msgstr "Received"
-
-msgid "Faltante"
-msgstr "Shortfall"
-
-msgid "Excedente"
-msgstr "Excess"
-
-msgid "Excedido"
-msgstr "Exceeded"
-
-msgid "Cerca del límite"
-msgstr "Near the limit"
-
-msgid "En rango"
-msgstr "Within range"
-
-msgid "Sin datos"
-msgstr "No data"
-
-msgid "Este proyecto no tiene materiales presupuestados."
-msgstr "This project has no budgeted materials."
-
-msgid "Recibido fuera de presupuesto"
-msgstr "Received outside budget"
-
-msgid "Estos ítems llegaron sin estar en el presupuesto aprobado."
-msgstr "These items arrived without being in the approved budget."
-
-msgid "No hay ítems recibidos fuera de presupuesto."
-msgstr "There are no items received outside budget."
-
-msgid "Historial de recepciones"
-msgstr "Receipt history"
-
-msgid "Ítems"
-msgstr "Items"
-
-msgid "Registró"
-msgstr "Recorded by"
-
-#, python-format
-msgid "Anulada: %(motivo)s (%(fecha)s)"
-msgstr "Voided: %(motivo)s (%(fecha)s)"
-
-msgid "Anular"
-msgstr "Void"
-
-msgid "Motivo (obligatorio)"
-msgstr "Reason (required)"
-
-msgid "Confirmar anulación"
-msgstr "Confirm voiding"
-
-msgid "Todavía no se han registrado recepciones."
-msgstr "No receipts have been recorded yet."
-
-msgid "Continuar"
-msgstr "Continue"
-
-#, python-format
-msgid "Materiales · %(nombre)s"
-msgstr "Materials · %(nombre)s"
-
-#, python-format
-msgid "Materiales recibidos · %(nombre)s"
-msgstr "Received materials · %(nombre)s"
-
-msgid "Quitar"
-msgstr "Remove"
-
-msgid ""
-"Deja en blanco las filas que no uses. Si el material no está en el "
-"presupuesto, déjalo en «fuera de presupuesto» y escribe la descripción."
-msgstr ""
-"Leave unused rows blank. If the material is not in the budget, leave it as "
-"“outside budget” and write the description."
-
-msgid "Guardar recepción"
-msgstr "Save receipt"
-
-msgid "Proyectos y edificios"
-msgstr "Projects and buildings"
-
-msgid ""
-"Gestiona los proyectos activos, su umbral de alerta y los supervisores "
-"asignados."
-msgstr ""
-"Manage active projects, their alert threshold and the assigned supervisors."
-
-msgid "Nuevo proyecto"
-msgstr "New project"
-
-msgid "Buscar"
-msgstr "Search"
-
-msgid "Nombre, edificio/dirección o cliente..."
-msgstr "Name, building/address or client..."
-
-msgid "Todos los estados"
-msgstr "All statuses"
-
-msgid "Filtrar"
-msgstr "Filter"
-
-msgid "Limpiar"
-msgstr "Clear"
-
-msgid "Edificio / Dirección"
-msgstr "Building / Address"
-
-msgid "Cliente"
-msgstr "Client"
-
-msgid "Umbral alerta"
-msgstr "Alert threshold"
-
-msgid "Supervisores"
-msgstr "Supervisors"
-
-msgid "Acciones"
-msgstr "Actions"
-
-msgid "Sin asignar"
-msgstr "Unassigned"
-
-msgid "Ver"
-msgstr "View"
-
-msgid "No se encontraron proyectos."
-msgstr "No projects found."
-
-msgid "Crear el primer proyecto"
-msgstr "Create the first project"
-
-msgid "Umbral de alerta"
-msgstr "Alert threshold"
-
-msgid "Editar proyecto"
-msgstr "Edit project"
-
-msgid "Resumen y Supervisores"
-msgstr "Summary and Supervisors"
-
-msgid "Presupuesto"
-msgstr "Budget"
-
-msgid "Costos"
-msgstr "Costs"
-
-msgid "Información general"
-msgstr "General information"
-
-msgid "Creado"
-msgstr "Created"
-
-msgid "Supervisores asignados"
-msgstr "Assigned supervisors"
-
-msgid "Este proyecto todavía no tiene supervisores asignados."
-msgstr "This project has no supervisors assigned yet."
-
-msgid "Asignar"
-msgstr "Assign"
-
-msgid "Todos los supervisores activos ya están asignados a este proyecto."
-msgstr "All active supervisors are already assigned to this project."
-
-msgid "Presupuesto aprobado"
-msgstr "Approved budget"
-
-msgid ""
-"Aquí se conectará la importación de Excel y el detalle de materiales y mano "
-"de obra presupuestados (T4)."
-msgstr ""
-"The Excel import and the detail of budgeted materials and labor will be "
-"connected here (T4)."
-
-msgid "Registro diario de asistencia"
-msgstr "Daily attendance record"
-
-msgid ""
-"Aquí se conectará el control de entrada/salida de trabajadores y el "
-"acumulado de horas (T6)."
-msgstr ""
-"Worker clock-in/clock-out tracking and accumulated hours will be connected "
-"here (T6)."
-
-msgid "Materiales recibidos"
-msgstr "Received materials"
-
-msgid "Registro de entregas en bodega u obra y contraste contra presupuesto."
-msgstr ""
-"Record of deliveries to the warehouse or job site, compared against the "
-"budget."
-
-msgid "Ver materiales del proyecto"
-msgstr "View project materials"
-
-msgid "Facturas y costos reales"
-msgstr "Invoices and actual costs"
-
-msgid ""
-"Presupuesto vs. gasto real, pagos de mano de obra y semáforo por rubro."
-msgstr ""
-"Budget vs. actual spending, labor payments and traffic-light status per "
-"category."
-
-msgid "Ver costos del proyecto"
-msgstr "View project costs"
-
-msgid "No hay usuarios activos con rol Supervisor registrados todavía."
-msgstr "There are no active users with the Supervisor role yet."
-
-msgid "Guardar proyecto"
-msgstr "Save project"
-
-msgid "Filtrar por estado"
-msgstr "Filter by status"
-
-msgid "Todos"
-msgstr "All"
-
-msgid "Dentro"
-msgstr "Within limit"
-
-msgid "No hay proyectos para mostrar."
-msgstr "There are no projects to show."
-
+#: templates/dashboard/_barra.html:8
 msgid "sin datos todavía"
 msgstr "no data yet"
 
+#: templates/dashboard/detalle.html:3
 #, python-format
 msgid "Dashboard · %(proyecto)s"
 msgstr "Dashboard · %(proyecto)s"
 
+#: templates/dashboard/detalle.html:15
 msgid "El registro de recepciones (T7) aún no está disponible."
 msgstr "The receipts record (T7) is not available yet."
 
+#: templates/dashboard/detalle.html:18
+#: templates/finanzas/comparacion_precios.html:19
+#: templates/operaciones/_materiales_panel.html:12
+msgid "Material"
+msgstr "Material"
+
+#: templates/dashboard/detalle.html:18
+#: templates/finanzas/factura_detalle.html:27
+#: templates/operaciones/_materiales_panel.html:12
+msgid "Presupuestado"
+msgstr "Budgeted"
+
+#: templates/dashboard/detalle.html:18
+#: templates/operaciones/_materiales_panel.html:12
+msgid "Recibido"
+msgstr "Received"
+
+#: templates/dashboard/detalle.html:18
+#: templates/operaciones/_materiales_panel.html:13
+msgid "Faltante"
+msgstr "Shortfall"
+
+#: templates/dashboard/detalle.html:18
+#: templates/operaciones/_materiales_panel.html:13
+msgid "Excedente"
+msgstr "Excess"
+
+#: templates/dashboard/detalle.html:23
 msgid "Sin materiales presupuestados."
 msgstr "No budgeted materials."
 
+#: templates/dashboard/detalle.html:29 templates/finanzas/costos.html:12
 msgid "Rubro"
 msgstr "Category"
 
+#: templates/dashboard/detalle.html:29 templates/finanzas/costos.html:12
+#: templates/proyectos/proyecto_detalle.html:39
+msgid "Presupuesto"
+msgstr "Budget"
+
+#: templates/dashboard/detalle.html:29 templates/finanzas/costos.html:12
 msgid "Gasto real"
 msgstr "Actual spending"
 
+#: templates/dashboard/detalle.html:29
+#: templates/finanzas/comparacion_precios.html:19
+#: templates/finanzas/costos.html:13
 msgid "Diferencia"
 msgstr "Difference"
 
-#, python-format
-msgid "Costos · %(proyecto)s"
-msgstr "Costs · %(proyecto)s"
+#: templates/dashboard/home.html:31
+msgid "Filtrar por estado"
+msgstr "Filter by status"
 
-#, python-format
-msgid "Costos del proyecto · %(proyecto)s"
-msgstr "Project costs · %(proyecto)s"
+#: templates/dashboard/home.html:35 templates/finanzas/_semaforo.html:1
+#: templates/operaciones/_materiales_panel.html:25
+#: templates/operaciones/asistencia_hoy.html:41
+msgid "Excedido"
+msgstr "Exceeded"
 
-msgid "consumido"
-msgstr "used"
+#: templates/dashboard/home.html:35 templates/finanzas/_semaforo.html:1
+#: templates/operaciones/_materiales_panel.html:26
+msgid "Cerca del límite"
+msgstr "Near the limit"
 
-msgid "Total"
-msgstr "Total"
+#: templates/dashboard/home.html:35 templates/finanzas/_semaforo.html:1
+msgid "Dentro"
+msgstr "Within limit"
 
-#, python-format
-msgid ""
-"Diferencia = gasto real − presupuesto (negativa: queda margen). Umbral de "
-"alerta: %(umbral)s %%."
-msgstr ""
-"Difference = actual spending − budget (negative: margin remaining). Alert "
-"threshold: %(umbral)s %%."
+#: templates/dashboard/home.html:42
+msgid "Buscar por nombre o ID…"
+msgstr "Search by name or ID…"
 
-msgid "Pagos de mano de obra"
-msgstr "Labor payments"
+#: templates/dashboard/home.html:42 templates/dashboard/home.html:43
+#: templates/proyectos/proyecto_lista.html:20
+msgid "Buscar"
+msgstr "Search"
 
-msgid "Editar presupuesto de mano de obra"
-msgstr "Edit labor budget"
+#: templates/dashboard/home.html:44 templates/finanzas/factura_lista.html:18
+#: templates/proyectos/proyecto_lista.html:36
+msgid "Limpiar"
+msgstr "Clear"
 
-msgid "Registrar pago"
-msgstr "Record payment"
+#: templates/dashboard/home.html:61
+msgid "No hay proyectos para mostrar."
+msgstr "There are no projects to show."
 
-msgid "Descripción / periodo"
-msgstr "Description / period"
-
-msgid "Monto"
-msgstr "Amount"
-
-#, python-format
-msgid "¿Eliminar este pago de %(monto)s? Esta acción no se puede deshacer."
-msgstr "Delete this payment of %(monto)s? This action cannot be undone."
-
-msgid "Aún no hay pagos registrados."
-msgstr "No payments recorded yet."
-
-msgid "Precio real vs. presupuestado"
-msgstr "Actual vs. budgeted price"
-
+#: templates/finanzas/comparacion_precios.html:6
 #, python-format
 msgid "Precio real vs. presupuestado · %(proyecto)s"
 msgstr "Actual vs. budgeted price · %(proyecto)s"
 
+#: templates/finanzas/comparacion_precios.html:7
 msgid "Cambiar proyecto"
 msgstr "Change project"
 
+#: templates/finanzas/comparacion_precios.html:11
 msgid "Presupuesto de materiales"
 msgstr "Materials budget"
 
+#: templates/finanzas/comparacion_precios.html:12
 msgid "Facturado en materiales"
 msgstr "Invoiced for materials"
 
-msgid "De eso, fuera de presupuesto"
-msgstr "Of which, outside budget"
+#: templates/finanzas/comparacion_precios.html:13
+#: templates/finanzas/factura_detalle.html:31
+msgid "Fuera de presupuesto"
+msgstr "Outside budget"
 
+#: templates/finanzas/comparacion_precios.html:19
 msgid "Cant. facturada"
 msgstr "Qty. invoiced"
 
+#: templates/finanzas/comparacion_precios.html:19
 msgid "Costo presup."
 msgstr "Budgeted cost"
 
+#: templates/finanzas/comparacion_precios.html:19
 msgid "Precio real (prom.)"
 msgstr "Actual price (avg.)"
 
+#: templates/finanzas/comparacion_precios.html:19
 msgid "del presup."
 msgstr "of budget"
 
+#: templates/finanzas/comparacion_precios.html:19
 msgid "Sobrecosto"
 msgstr "Cost overrun"
 
+#: templates/finanzas/comparacion_precios.html:32
 msgid "Sin facturas todavía"
 msgstr "No invoices yet"
 
+#: templates/finanzas/comparacion_precios.html:37
+#: templates/operaciones/_materiales_panel.html:32
+msgid "Este proyecto no tiene materiales presupuestados."
+msgstr "This project has no budgeted materials."
+
+#: templates/finanzas/comparacion_precios.html:42
 msgid ""
 "El precio real es el promedio ponderado de todas las facturas del material. "
 "Sobrecosto = (precio real − presupuestado) × cantidad facturada; positivo "
@@ -688,613 +1426,760 @@ msgstr ""
 "Cost overrun = (actual price − budgeted) × quantity invoiced; a positive "
 "value means more was paid than budgeted."
 
-msgid "Nueva factura"
-msgstr "New invoice"
-
-msgid "Proveedor"
-msgstr "Supplier"
-
-msgid "Desde"
-msgstr "From"
-
-msgid "Hasta"
-msgstr "To"
-
-msgid "N.º"
-msgstr "No."
-
-msgid "Archivo"
-msgstr "File"
-
-msgid "Detalle"
-msgstr "Details"
-
-msgid "No hay facturas con esos filtros."
-msgstr "There are no invoices matching those filters."
-
-msgid "Total de las facturas filtradas"
-msgstr "Total of filtered invoices"
-
+#: templates/finanzas/costos.html:3
 #, python-format
-msgid "Ver precio real vs. presupuestado de %(proyecto)s"
-msgstr "View actual vs. budgeted price for %(proyecto)s"
+msgid "Costos · %(proyecto)s"
+msgstr "Costs · %(proyecto)s"
 
-msgid "Anterior"
-msgstr "Previous"
-
+#: templates/finanzas/costos.html:6
 #, python-format
-msgid "Página %(numero)s de %(total)s"
-msgstr "Page %(numero)s of %(total)s"
+msgid "Costos del proyecto · %(proyecto)s"
+msgstr "Project costs · %(proyecto)s"
 
-msgid "Siguiente"
-msgstr "Next"
+#: templates/finanzas/costos.html:13
+msgid "consumido"
+msgstr "used"
 
+#: templates/finanzas/costos.html:30 templates/finanzas/factura_detalle.html:22
+#: templates/finanzas/factura_detalle.html:27
+#: templates/finanzas/factura_form.html:27
+#: templates/finanzas/factura_lista.html:26
+msgid "Total"
+msgstr "Total"
+
+#: templates/finanzas/costos.html:40
+#, python-format
+msgid ""
+"Diferencia = gasto real − presupuesto (negativa: queda margen). Umbral de "
+"alerta: %(umbral)s %%."
+msgstr ""
+"Difference = actual spending − budget (negative: margin remaining). Alert "
+"threshold: %(umbral)s %%."
+
+#: templates/finanzas/costos.html:43
+msgid "Pagos de mano de obra"
+msgstr "Labor payments"
+
+#: templates/finanzas/costos.html:46
+msgid "Editar presupuesto de mano de obra"
+msgstr "Edit labor budget"
+
+#: templates/finanzas/costos.html:47
+msgid "Registrar pago"
+msgstr "Record payment"
+
+#: templates/finanzas/costos.html:53
+msgid "Descripción / periodo"
+msgstr "Description / period"
+
+#: templates/finanzas/costos.html:63
+#, python-format
+msgid "¿Eliminar este pago de %(monto)s? Esta acción no se puede deshacer."
+msgstr "Delete this payment of %(monto)s? This action cannot be undone."
+
+#: templates/finanzas/costos.html:71
+msgid "Aún no hay pagos registrados."
+msgstr "No payments recorded yet."
+
+#: templates/finanzas/factura_detalle.html:3
+#: templates/finanzas/factura_detalle.html:6
 #, python-format
 msgid "Factura %(numero)s"
 msgstr "Invoice %(numero)s"
 
+#: templates/finanzas/factura_detalle.html:10
 msgid "¿Eliminar esta factura y sus ítems? Esta acción no se puede deshacer."
 msgstr "Delete this invoice and its items? This action cannot be undone."
 
+#: templates/finanzas/factura_detalle.html:21
+#: templates/finanzas/factura_lista.html:26
+#: templates/proyectos/proyecto_detalle.html:242
+#: templates/proyectos/proyecto_detalle.html:335
+msgid "Archivo"
+msgstr "File"
+
+#: templates/finanzas/factura_detalle.html:21
 msgid "Ver factura"
 msgstr "View invoice"
 
+#: templates/finanzas/factura_detalle.html:21
 msgid "Sin archivo"
 msgstr "No file"
 
+#: templates/finanzas/factura_detalle.html:27
 msgid "Ítem"
 msgstr "Item"
 
+#: templates/finanzas/factura_detalle.html:27
+#: templates/finanzas/factura_form.html:27
 msgid "Precio unit."
 msgstr "Unit price"
 
+#: templates/finanzas/factura_detalle.html:27
 msgid "Estado del precio"
 msgstr "Price status"
 
-msgid "Fuera de presupuesto"
-msgstr "Outside budget"
-
+#: templates/finanzas/factura_detalle.html:41
 msgid "Ver precio real vs. presupuestado del proyecto"
 msgstr "View the project's actual vs. budgeted price"
 
+#: templates/finanzas/factura_form.html:15
 msgid "PDF, JPG o PNG, máximo 10 MB. Opcional."
 msgstr "PDF, JPG or PNG, 10 MB maximum. Optional."
 
+#: templates/finanzas/factura_form.html:22
 msgid "Ítems de la factura"
 msgstr "Invoice items"
 
+#: templates/finanzas/factura_form.html:27
+#: templates/operaciones/recepcion_form.html:26
+#: templates/proyectos/proyecto_detalle.html:99
+msgid "Quitar"
+msgstr "Remove"
+
+#: templates/finanzas/factura_form.html:43
 msgid "Deja en blanco las filas que no uses. El total se calcula al guardar."
 msgstr "Leave unused rows blank. The total is calculated when saving."
 
+#: templates/finanzas/factura_form.html:46
 msgid "Guardar factura"
 msgstr "Save invoice"
 
-msgid "Nuevo proveedor"
-msgstr "New supplier"
+#: templates/finanzas/factura_lista.html:17
+#: templates/operaciones/asistencia_trabajadores.html:27
+#: templates/proyectos/proyecto_lista.html:34
+msgid "Filtrar"
+msgstr "Filter"
 
-msgid "NIT / documento"
-msgstr "Tax ID / document"
+#: templates/finanzas/factura_lista.html:26
+msgid "N.º"
+msgstr "No."
 
-msgid "Contacto"
-msgstr "Contact"
+#: templates/finanzas/factura_lista.html:32
+#: templates/proyectos/proyecto_detalle.html:355
+#: templates/proyectos/proyecto_lista.html:84
+msgid "Ver"
+msgstr "View"
 
-msgid "Teléfono"
-msgstr "Phone"
+#: templates/finanzas/factura_lista.html:33
+msgid "Detalle"
+msgstr "Details"
 
+#: templates/finanzas/factura_lista.html:36
+msgid "No hay facturas con esos filtros."
+msgstr "There are no invoices matching those filters."
+
+#: templates/finanzas/factura_lista.html:39
+msgid "Total de las facturas filtradas"
+msgstr "Total of filtered invoices"
+
+#: templates/finanzas/factura_lista.html:43
+#, python-format
+msgid "Ver precio real vs. presupuestado de %(proyecto)s"
+msgstr "View actual vs. budgeted price for %(proyecto)s"
+
+#: templates/finanzas/factura_lista.html:48
+msgid "Anterior"
+msgstr "Previous"
+
+#: templates/finanzas/factura_lista.html:49
+#, python-format
+msgid "Página %(numero)s de %(total)s"
+msgstr "Page %(numero)s of %(total)s"
+
+#: templates/finanzas/factura_lista.html:50
+msgid "Siguiente"
+msgstr "Next"
+
+#: templates/finanzas/proveedor_lista.html:23
 msgid "Aún no hay proveedores."
 msgstr "No suppliers yet."
 
-msgid "Nombre del proyecto"
-msgstr "Project name"
+#: templates/operaciones/_materiales_panel.html:3
+msgid "Contraste contra presupuesto"
+msgstr "Comparison against budget"
 
-msgid "Umbral de alerta (%)"
-msgstr "Alert threshold (%)"
+#: templates/operaciones/_materiales_panel.html:27
+#: templates/operaciones/asistencia_hoy.html:49
+msgid "En rango"
+msgstr "Within range"
 
-msgid "Asignación de supervisor"
-msgstr "Supervisor assignment"
+#: templates/operaciones/_materiales_panel.html:28
+msgid "Sin datos"
+msgstr "No data"
 
-msgid "Asignaciones de supervisores"
-msgstr "Supervisor assignments"
+#: templates/operaciones/_materiales_panel.html:38
+msgid "Recibido fuera de presupuesto"
+msgstr "Received outside budget"
 
-msgid "Pausado"
-msgstr "Paused"
+#: templates/operaciones/_materiales_panel.html:40
+msgid "Estos ítems llegaron sin estar en el presupuesto aprobado."
+msgstr "These items arrived without being in the approved budget."
 
-msgid "Cerrado"
-msgstr "Closed"
+#: templates/operaciones/_materiales_panel.html:50
+msgid "No hay ítems recibidos fuera de presupuesto."
+msgstr "There are no items received outside budget."
 
-msgid "Porcentaje preventivo para activar alerta amarilla (por defecto 90%)."
-msgstr ""
-"Preventive percentage that triggers the yellow alert (90% by default)."
+#: templates/operaciones/_materiales_panel.html:53
+msgid "Historial de recepciones"
+msgstr "Receipt history"
 
+#: templates/operaciones/_materiales_panel.html:56
+#: templates/proyectos/proyecto_detalle.html:244
+msgid "Ítems"
+msgstr "Items"
+
+#: templates/operaciones/_materiales_panel.html:56
+msgid "Registró"
+msgstr "Recorded by"
+
+#: templates/operaciones/_materiales_panel.html:64
+#, python-format
+msgid "Anulada: %(motivo)s (%(fecha)s)"
+msgstr "Voided: %(motivo)s (%(fecha)s)"
+
+#: templates/operaciones/_materiales_panel.html:72
+msgid "Anular"
+msgstr "Void"
+
+#: templates/operaciones/_materiales_panel.html:76
+msgid "Motivo (obligatorio)"
+msgstr "Reason (required)"
+
+#: templates/operaciones/_materiales_panel.html:77
+msgid "Confirmar anulación"
+msgstr "Confirm voiding"
+
+#: templates/operaciones/_materiales_panel.html:85
+msgid "Todavía no se han registrado recepciones."
+msgstr "No receipts have been recorded yet."
+
+#: templates/operaciones/asistencia_editar.html:4
+msgid "Corregir asistencia"
+msgstr "Correct attendance"
+
+#: templates/operaciones/asistencia_editar.html:9
+msgid "Corregir registro de asistencia"
+msgstr "Correct attendance record"
+
+#: templates/operaciones/asistencia_editar.html:34
+msgid "Guardar cambios"
+msgstr "Save changes"
+
+#: templates/operaciones/asistencia_editar.html:42
+msgid "¿Eliminar este registro de asistencia?"
+msgstr "Delete this attendance record?"
+
+#: templates/operaciones/asistencia_editar.html:43
+msgid "Eliminar registro"
+msgstr "Delete record"
+
+#: templates/operaciones/asistencia_hoy.html:9
+#: templates/proyectos/proyecto_detalle.html:274
+msgid "Asistencia de hoy"
+msgstr "Today’s attendance"
+
+#: templates/operaciones/asistencia_hoy.html:11
+msgid "Fecha seleccionada:"
+msgstr "Selected date:"
+
+#: templates/operaciones/asistencia_hoy.html:12
+msgid "Horas del día:"
+msgstr "Hours for the day:"
+
+#: templates/operaciones/asistencia_hoy.html:20
+#: templates/proyectos/proyecto_detalle.html:275
+msgid "Gestionar trabajadores"
+msgstr "Manage workers"
+
+#: templates/operaciones/asistencia_hoy.html:30
+msgid "Horas acumuladas vs. presupuestadas"
+msgstr "Logged vs. budgeted hours"
+
+#: templates/operaciones/asistencia_hoy.html:34
+msgid "Sin presupuesto"
+msgstr "No budget"
+
+#: templates/operaciones/asistencia_hoy.html:45
+msgid "Alerta"
+msgstr "Warning"
+
+#: templates/operaciones/asistencia_hoy.html:52
+msgid "Sin horas presupuestadas"
+msgstr "No budgeted hours"
+
+#: templates/operaciones/asistencia_hoy.html:70
+msgid "Ver fecha"
+msgstr "View date"
+
+#: templates/operaciones/asistencia_hoy.html:74
+msgid "Cambiar fecha"
+msgstr "Change date"
+
+#: templates/operaciones/asistencia_hoy.html:79
+msgid "Personal activo"
+msgstr "Active staff"
+
+#: templates/operaciones/asistencia_hoy.html:99
+msgid "En obra desde"
+msgstr "On site since"
+
+#: templates/operaciones/asistencia_hoy.html:101
+msgid "Abierta en"
+msgstr "Open at"
+
+#: templates/operaciones/asistencia_hoy.html:103
+msgid "hoy"
+msgstr "today"
+
+#: templates/operaciones/asistencia_hoy.html:114
+msgid "Marcar salida"
+msgstr "Clock out"
+
+#: templates/operaciones/asistencia_hoy.html:119
+msgid "Tiene una entrada abierta en otro proyecto hoy."
+msgstr "Has an open clock-in on another project today."
+
+#: templates/operaciones/asistencia_hoy.html:127
+msgid "Marcar entrada"
+msgstr "Clock in"
+
+#: templates/operaciones/asistencia_hoy.html:138
+msgid "abierta"
+msgstr "open"
+
+#: templates/operaciones/asistencia_hoy.html:142
+#: templates/operaciones/asistencia_hoy.html:198
+msgid "Corregir"
+msgstr "Correct"
+
+#: templates/operaciones/asistencia_hoy.html:155
+msgid "No hay trabajadores activos registrados."
+msgstr "There are no active workers registered."
+
+#: templates/operaciones/asistencia_hoy.html:157
+msgid "Crear el primero"
+msgstr "Create the first one"
+
+#: templates/operaciones/asistencia_hoy.html:166
+msgid "Registros recientes del proyecto"
+msgstr "Recent project records"
+
+#: templates/operaciones/asistencia_hoy.html:174
+msgid "Entrada"
+msgstr "Clock in"
+
+#: templates/operaciones/asistencia_hoy.html:175
+msgid "Salida"
+msgstr "Clock out"
+
+#: templates/operaciones/asistencia_hoy.html:177
+#: templates/operaciones/asistencia_trabajadores.html:41
+#: templates/proyectos/proyecto_detalle.html:337
+#: templates/proyectos/proyecto_lista.html:53
+msgid "Acciones"
+msgstr "Actions"
+
+#: templates/operaciones/asistencia_hoy.html:193
+msgid "Abierta"
+msgstr "Open"
+
+#: templates/operaciones/asistencia_hoy.html:205
+msgid "Aún no hay registros de asistencia."
+msgstr "There are no attendance records yet."
+
+#: templates/operaciones/asistencia_trabajadores.html:18
+msgid "Buscar por nombre, cargo o teléfono..."
+msgstr "Search by name, job title or phone..."
+
+#: templates/operaciones/asistencia_trabajadores.html:23
+msgid "Mostrar inactivos"
+msgstr "Show inactive"
+
+#: templates/operaciones/asistencia_trabajadores.html:78
+msgid "No hay trabajadores registrados."
+msgstr "There are no workers registered."
+
+#: templates/operaciones/materiales.html:3
+#, python-format
+msgid "Materiales · %(nombre)s"
+msgstr "Materials · %(nombre)s"
+
+#: templates/operaciones/materiales.html:6
+#, python-format
+msgid "Materiales recibidos · %(nombre)s"
+msgstr "Received materials · %(nombre)s"
+
+#: templates/operaciones/recepcion_form.html:40
 msgid ""
-"Selecciona uno o varios supervisores que tendrán visibilidad sobre este "
-"proyecto."
+"Deja en blanco las filas que no uses. Si el material no está en el "
+"presupuesto, déjalo en «fuera de presupuesto» y escribe la descripción."
 msgstr ""
-"Select one or more supervisors who will have visibility over this project."
+"Leave unused rows blank. If the material is not in the budget, leave it as "
+"“outside budget” and write the description."
 
-msgid "Agregar supervisor"
-msgstr "Add supervisor"
+#: templates/operaciones/recepcion_form.html:43
+msgid "Guardar recepción"
+msgstr "Save receipt"
 
-msgid "Selecciona un supervisor..."
-msgstr "Select a supervisor..."
-
-msgid "Ej. Torre Mirador Fase 2"
-msgstr "E.g. Mirador Tower Phase 2"
-
-msgid "Ej. 10871 SW 188 St, Miami, FL"
-msgstr "E.g. 10871 SW 188 St, Miami, FL"
-
-msgid "Ej. Constructora Horizonte"
-msgstr "E.g. Horizonte Construction"
-
-msgid "Selecciona un supervisor válido para asignar."
-msgstr "Select a valid supervisor to assign."
-
-#, python-format
-msgid "Supervisor %(nombre)s retirado del proyecto."
-msgstr "Supervisor %(nombre)s removed from the project."
-
-#, python-format
-msgid "Proyecto '%(nombre)s' creado correctamente."
-msgstr "Project '%(nombre)s' created successfully."
-
-#, python-format
-msgid "Proyecto '%(nombre)s' actualizado."
-msgstr "Project '%(nombre)s' updated."
-
-#, python-format
-msgid "Editar %(nombre)s"
-msgstr "Edit %(nombre)s"
-
-#, python-format
-msgid "Supervisor %(usuario)s asignado al proyecto."
-msgstr "Supervisor %(usuario)s assigned to the project."
-
-#, python-format
-msgid "%(usuario)s ya estaba asignado a este proyecto."
-msgstr "%(usuario)s was already assigned to this project."
-
-msgid "Horas"
-msgstr "Hours"
-
-msgid "Pago eliminado."
-msgstr "Payment deleted."
-
-msgid "Pago de mano de obra registrado."
-msgstr "Labor payment recorded."
-
-msgid "Pago actualizado."
-msgstr "Payment updated."
-
-msgid "Presupuesto de mano de obra actualizado."
-msgstr "Labor budget updated."
-
-#, python-format
-msgid "Nuevo pago de mano de obra · %(proyecto)s"
-msgstr "New labor payment · %(proyecto)s"
-
-#, python-format
-msgid "Editar pago · %(proyecto)s"
-msgstr "Edit payment · %(proyecto)s"
-
-#, python-format
-msgid "Presupuesto de mano de obra · %(proyecto)s"
-msgstr "Labor budget · %(proyecto)s"
-
-msgid "Mano de obra"
-msgstr "Labor"
-
-msgid "proveedores"
-msgstr "suppliers"
-
-msgid "número de factura"
-msgstr "invoice number"
-
-msgid "PDF o foto de la factura"
-msgstr "PDF or photo of the invoice"
-
-msgid "descripción / periodo"
-msgstr "description / period"
-
-msgid "pago de mano de obra"
-msgstr "labor payment"
-
-msgid "pagos de mano de obra"
-msgstr "labor payments"
-
-msgid "presupuesto de mano de obra"
-msgstr "labor budget"
-
-msgid "material del presupuesto"
-msgstr "budget material"
-
-msgid "Ya existe una factura de este proveedor con ese número."
-msgstr "An invoice from this supplier with that number already exists."
-
-msgid "— Elige un proveedor —"
-msgstr "— Choose a supplier —"
-
-#, python-format
-msgid "Agrega al menos %(num)d ítem a la factura."
-msgstr "Add at least %(num)d item to the invoice."
-
-msgid "Correo electrónico"
-msgstr "Email"
-
-msgid "Precio unitario"
-msgstr "Unit price"
-
-msgid "Ya existe un proveedor con ese nombre."
-msgstr "A supplier with that name already exists."
-
-#, python-format
-msgid "El archivo no puede pesar más de %(max)d MB."
-msgstr "The file cannot be larger than %(max)d MB."
-
-msgid "La fecha «desde» no puede ser posterior a «hasta»."
-msgstr "The “from” date cannot be later than the “to” date."
-
-#, python-format
-msgid "%(nombre)s activado."
-msgstr "%(nombre)s activated."
-
-#, python-format
-msgid "%(nombre)s desactivado."
-msgstr "%(nombre)s deactivated."
-
-msgid "Proveedor actualizado."
-msgstr "Supplier updated."
-
-#, python-format
-msgid "Nueva factura · %(proyecto)s"
-msgstr "New invoice · %(proyecto)s"
-
-#, python-format
-msgid "Editar factura %(numero)s"
-msgstr "Edit invoice %(numero)s"
-
-#, python-format
-msgid "Factura %(numero)s eliminada."
-msgstr "Invoice %(numero)s deleted."
-
-#, python-format
-msgid "Proveedor «%(nombre)s» creado."
-msgstr "Supplier “%(nombre)s” created."
-
-#, python-format
-msgid "Factura %(numero)s guardada. Total: %(total)s."
-msgstr "Invoice %(numero)s saved. Total: %(total)s."
-
-msgid "Ver comparación"
-msgstr "View comparison"
-
+#: templates/proyectos/importar_presupuesto.html:4
 #, python-format
 msgid "Importar presupuesto · %(nombre)s"
 msgstr "Import budget · %(nombre)s"
 
+#: templates/proyectos/importar_presupuesto.html:9
 msgid "Importar presupuesto aprobado"
 msgstr "Import approved budget"
 
+#: templates/proyectos/importar_presupuesto.html:13
 msgid "Volver al presupuesto"
 msgstr "Back to budget"
 
+#: templates/proyectos/importar_presupuesto.html:19
 msgid "Nota sobre reimportación:"
 msgstr "Note about re-importing:"
 
+#: templates/proyectos/importar_presupuesto.html:19
 msgid ""
 "Este proyecto ya tiene un presupuesto cargado. Al confirmar un nuevo Excel, "
-"se actualizarán los materiales coincidentes, se eliminarán los que no tengan"
-" recepciones registradas y se actualizarán las horas y el presupuesto de "
-"mano de obra. El historial anterior se conserva."
+"se actualizarán los materiales coincidentes, se eliminarán los que no tengan "
+"recepciones registradas y se actualizarán las horas y el presupuesto de mano "
+"de obra. El historial anterior se conserva."
 msgstr ""
-"This project already has a budget loaded. When you confirm a new Excel file,"
-" matching materials will be updated, those without registered receipts will "
-"be removed, and the labor hours and budget will be updated. The previous "
+"This project already has a budget loaded. When you confirm a new Excel file, "
+"matching materials will be updated, those without registered receipts will be"
+" removed, and the labor hours and budget will be updated. The previous "
 "history is kept."
 
+#: templates/proyectos/importar_presupuesto.html:37
 msgid "Validar y previsualizar"
 msgstr "Validate and preview"
 
+#: templates/proyectos/importar_presupuesto.html:46
 #, python-format
 msgid "Se encontraron errores en \"%(nombre)s\" — no se guardó ningún dato"
 msgstr "Errors were found in \"%(nombre)s\" — no data was saved"
 
+#: templates/proyectos/importar_presupuesto.html:62
 msgid "Hoja"
 msgstr "Sheet"
 
+#: templates/proyectos/importar_presupuesto.html:63
 msgid "Fila"
 msgstr "Row"
 
+#: templates/proyectos/importar_presupuesto.html:64
 msgid "Detalle del error"
 msgstr "Error details"
 
+#: templates/proyectos/importar_presupuesto.html:84
 #, python-format
 msgid "Previsualización válida · %(nombre)s"
 msgstr "Valid preview · %(nombre)s"
 
+#: templates/proyectos/importar_presupuesto.html:88
 msgid "Confirmar e importar presupuesto"
 msgstr "Confirm and import budget"
 
+#: templates/proyectos/importar_presupuesto.html:97
 #, python-format
 msgid "%(n)s ítems · $%(total)s"
 msgstr "%(n)s items · $%(total)s"
 
+#: templates/proyectos/importar_presupuesto.html:102
 msgid "Horas mano de obra"
 msgstr "Labor hours"
 
+#: templates/proyectos/importar_presupuesto.html:108
 msgid "Costo mano de obra"
 msgstr "Labor cost"
 
+#: templates/proyectos/importar_presupuesto.html:114
 msgid "Total general"
 msgstr "Grand total"
 
+#: templates/proyectos/importar_presupuesto.html:120
 msgid "Materiales detectados"
 msgstr "Detected materials"
 
-msgid "Código"
-msgstr "Code"
-
-msgid "Costo unitario"
-msgstr "Unit cost"
-
+#: templates/proyectos/importar_presupuesto.html:130
+#: templates/proyectos/proyecto_detalle.html:199
 msgid "Subtotal"
 msgstr "Subtotal"
 
+#: templates/proyectos/importar_presupuesto.html:148
 msgid "Mano de obra detectada"
 msgstr "Detected labor"
 
+#: templates/proyectos/importar_presupuesto.html:153
 msgid "Concepto"
 msgstr "Item"
 
+#: templates/proyectos/importar_presupuesto.html:155
 msgid "Costo"
 msgstr "Cost"
 
+#: templates/proyectos/importar_presupuesto.html:166
 msgid "Sin filas de mano de obra."
 msgstr "No labor rows."
 
-msgid "Historial"
-msgstr "History"
-
-msgid "Materiales, horas y mano de obra cargados desde Excel."
-msgstr "Materials, hours and labor loaded from Excel."
-
-msgid "Importar Excel de presupuesto"
-msgstr "Import budget Excel file"
-
-msgid "Materiales presupuestados"
-msgstr "Budgeted materials"
-
-#, python-format
-msgid "%(n)s ítems"
-msgstr "%(n)s items"
-
-msgid "Mano de obra presupuestada"
-msgstr "Budgeted labor"
-
-msgid "Horas presupuestadas"
-msgstr "Budgeted hours"
-
-msgid "Total presupuesto"
-msgstr "Total budget"
-
-msgid "Detalle de materiales presupuestados"
-msgstr "Budgeted materials detail"
-
-msgid "Aún no hay materiales cargados en el presupuesto de este proyecto."
-msgstr "There are no materials loaded in this project’s budget yet."
-
-msgid "Historial de importaciones"
-msgstr "Import history"
-
-msgid ""
-"Control de entrada/salida de trabajadores y acumulado de horas del proyecto."
-msgstr "Worker clock-in/clock-out tracking and accumulated project hours."
-
-msgid "Asistencia de hoy"
-msgstr "Today’s attendance"
-
-msgid "Gestionar trabajadores"
-msgstr "Manage workers"
-
-msgid "Historial de planos"
-msgstr "Plan history"
-
-msgid ""
-"Cada PDF que se sube queda guardado como una versión nueva. Las versiones no"
-" se editan ni se borran."
-msgstr ""
-"Each PDF you upload is saved as a new version. Versions cannot be edited or "
-"deleted."
-
-msgid "Subir nueva versión"
-msgstr "Upload new version"
-
-msgid "Subir"
-msgstr "Upload"
-
-msgid "Versión"
-msgstr "Version"
-
-msgid "Fecha de subida"
-msgstr "Upload date"
-
-msgid "Subido por"
-msgstr "Uploaded by"
-
-msgid "Nota"
-msgstr "Note"
-
-msgid "Vigente"
-msgstr "Current"
-
-msgid "Descargar"
-msgstr "Download"
-
-msgid "Aún no hay planos subidos para este proyecto."
-msgstr "No plans have been uploaded for this project yet."
-
-msgid "Comparar versiones"
-msgstr "Compare versions"
-
-msgid "Versión anterior (izquierda)"
-msgstr "Previous version (left)"
-
-#, python-format
-msgid "Versión %(n)s · %(fecha)s"
-msgstr "Version %(n)s · %(fecha)s"
-
-msgid "Versión nueva (derecha)"
-msgstr "New version (right)"
-
-msgid "Comparar"
-msgstr "Compare"
-
-msgid "Abrir en otra pestaña"
-msgstr "Open in new tab"
-
-#, python-format
-msgid "Versión %(n)s"
-msgstr "Version %(n)s"
-
-msgid "Sube al menos dos versiones para poder compararlas."
-msgstr "Upload at least two versions to be able to compare them."
-
-msgid "PDF del plano"
-msgstr "Plan PDF"
-
-msgid "Solo PDF, máximo 50 MB."
-msgstr "PDF only, 50 MB maximum."
-
-msgid "Nota (opcional)"
-msgstr "Note (optional)"
-
-msgid "El archivo no parece ser un PDF válido."
-msgstr "The file does not look like a valid PDF."
-
-#, python-format
-msgid "Este PDF es idéntico a la versión %(n)d ya subida."
-msgstr "This PDF is identical to version %(n)d, which is already uploaded."
-
-msgid "Ej. Revisión 2: cambios en el eje C"
-msgstr "E.g. Revision 2: changes on grid line C"
-
-msgid "Archivo Excel del presupuesto (.xlsx)"
-msgstr "Budget Excel file (.xlsx)"
-
-msgid "Sube un archivo .xlsx con las hojas 'Materiales' y 'Mano de Obra'."
-msgstr "Upload an .xlsx file with the sheets 'Materiales' and 'Mano de Obra'."
-
-msgid "Archivo Excel"
-msgstr "Excel file"
-
-msgid "Nombre del archivo"
-msgstr "File name"
-
-msgid "Fecha de importación"
-msgstr "Import date"
-
-msgid "Importación de presupuesto"
-msgstr "Budget import"
-
-msgid "Importaciones de presupuesto"
-msgstr "Budget imports"
-
-msgid "Archivo PDF"
-msgstr "PDF file"
-
-msgid "Versión de plano"
-msgstr "Plan version"
-
-msgid "Versiones de planos"
-msgstr "Plan versions"
-
-msgid ""
-"No hay una importación pendiente por confirmar. Sube el archivo nuevamente."
-msgstr "There is no pending import to confirm. Upload the file again."
-
-#, python-format
-msgid ""
-"Presupuesto importado correctamente: %(n)d materiales, %(h)s horas de mano "
-"de obra."
-msgstr "Budget imported successfully: %(n)d materials, %(h)s labor hours."
-
-#, python-format
-msgid "Plano subido: versión %(n)d."
-msgstr "Plan uploaded: version %(n)d."
-
-msgid "El archivo ya no está disponible."
-msgstr "The file is no longer available."
-
-#: templates/dashboard/home.html
-msgid "ID, nombre, edificio/dirección o cliente..."
-msgstr "ID, name, building/address or client..."
-
-#: templates/dashboard/home.html
-msgid "ID del proyecto"
-msgstr "Project ID"
-
-msgid "Manual"
-msgstr "Manual"
-
-msgid "Origen"
-msgstr "Source"
-
-msgid "Excel"
-msgstr "Excel"
-
-msgid "Agregar material"
-msgstr "Add material"
-
-msgid "Editar material"
-msgstr "Edit material"
-
-msgid "Material agregado al presupuesto."
-msgstr "Material added to the budget."
-
-msgid "Material actualizado."
-msgstr "Material updated."
-
-msgid "Material eliminado del presupuesto."
-msgstr "Material removed from the budget."
-
-#, python-format
-msgid ""
-"No se puede eliminar «%(material)s»: ya tiene recepciones o facturas "
-"asociadas."
-msgstr ""
-"«%(material)s» cannot be deleted: it already has receipts or invoices linked"
-" to it."
-
-msgid "Se eliminará este material del presupuesto."
-msgstr "This material will be removed from the budget."
-
+#: templates/proyectos/material_form.html:21
 msgid ""
 "Este material viene de un Excel: si se vuelve a importar el presupuesto, el "
 "Excel puede sobrescribir estos cambios."
 msgstr ""
-"This material comes from an Excel file: if the budget is imported again, the"
-" Excel may overwrite these changes."
+"This material comes from an Excel file: if the budget is imported again, the "
+"Excel may overwrite these changes."
 
-msgid "Opcional."
-msgstr "Optional."
+#: templates/proyectos/proyecto_detalle.html:20
+msgid "Dirección no especificada"
+msgstr "Address not specified"
 
-msgid "Opcional. Ej. ea, pza, ft."
-msgstr "Optional. E.g. ea, pcs, ft."
+#: templates/proyectos/proyecto_detalle.html:22
+#: templates/proyectos/proyecto_detalle.html:74
+msgid "Umbral de alerta"
+msgstr "Alert threshold"
 
-msgid "La cantidad debe ser mayor que 0."
-msgstr "The quantity must be greater than 0."
+#: templates/proyectos/proyecto_detalle.html:28
+msgid "Editar proyecto"
+msgstr "Edit project"
 
-msgid "El costo unitario debe ser mayor o igual a 0."
-msgstr "The unit cost must be greater than or equal to 0."
+#: templates/proyectos/proyecto_detalle.html:36
+msgid "Resumen y Supervisores"
+msgstr "Summary and Supervisors"
 
-msgid "Ya existe un material con ese código en este proyecto."
-msgstr "A material with that code already exists in this project."
+#: templates/proyectos/proyecto_detalle.html:51
+msgid "Historial"
+msgstr "History"
 
-msgid "Ya existe un material con esa descripción en este proyecto."
-msgstr "A material with that description already exists in this project."
+#: templates/proyectos/proyecto_detalle.html:59
+msgid "Información general"
+msgstr "General information"
 
-msgid "Buscar por nombre o ID…"
-msgstr "Search by name or ID…"
+#: templates/proyectos/proyecto_detalle.html:66
+msgid "No especificada"
+msgstr "Not specified"
 
-msgid "Debes asignar al menos un supervisor activo al proyecto."
-msgstr "You must assign at least one active supervisor to the project."
+#: templates/proyectos/proyecto_detalle.html:69
+msgid "No especificado"
+msgstr "Not specified"
+
+#: templates/proyectos/proyecto_detalle.html:77
+msgid "Creado"
+msgstr "Created"
+
+#: templates/proyectos/proyecto_detalle.html:106
+msgid "Este proyecto todavía no tiene supervisores asignados."
+msgstr "This project has no supervisors assigned yet."
+
+#: templates/proyectos/proyecto_detalle.html:120
+msgid "Asignar"
+msgstr "Assign"
+
+#: templates/proyectos/proyecto_detalle.html:125
+msgid "Todos los supervisores activos ya están asignados a este proyecto."
+msgstr "All active supervisors are already assigned to this project."
+
+#: templates/proyectos/proyecto_detalle.html:137
+msgid "Presupuesto aprobado"
+msgstr "Approved budget"
+
+#: templates/proyectos/proyecto_detalle.html:138
+msgid "Materiales, horas y mano de obra cargados desde Excel."
+msgstr "Materials, hours and labor loaded from Excel."
+
+#: templates/proyectos/proyecto_detalle.html:142
+msgid "Importar Excel de presupuesto"
+msgstr "Import budget Excel file"
+
+#: templates/proyectos/proyecto_detalle.html:151
+msgid "Materiales presupuestados"
+msgstr "Budgeted materials"
+
+#: templates/proyectos/proyecto_detalle.html:153
+#, python-format
+msgid "%(n)s ítems"
+msgstr "%(n)s items"
+
+#: templates/proyectos/proyecto_detalle.html:160
+msgid "Mano de obra presupuestada"
+msgstr "Budgeted labor"
+
+#: templates/proyectos/proyecto_detalle.html:176
+msgid "Total presupuesto"
+msgstr "Total budget"
+
+#: templates/proyectos/proyecto_detalle.html:185
+msgid "Detalle de materiales presupuestados"
+msgstr "Budgeted materials detail"
+
+#: templates/proyectos/proyecto_detalle.html:216
+msgid "Se eliminará este material del presupuesto."
+msgstr "This material will be removed from the budget."
+
+#: templates/proyectos/proyecto_detalle.html:225
+msgid "Aún no hay materiales cargados en el presupuesto de este proyecto."
+msgstr "There are no materials loaded in this project’s budget yet."
+
+#: templates/proyectos/proyecto_detalle.html:236
+msgid "Historial de importaciones"
+msgstr "Import history"
+
+#: templates/proyectos/proyecto_detalle.html:271
+msgid "Registro diario de asistencia"
+msgstr "Daily attendance record"
+
+#: templates/proyectos/proyecto_detalle.html:272
+msgid ""
+"Control de entrada/salida de trabajadores y acumulado de horas del proyecto."
+msgstr "Worker clock-in/clock-out tracking and accumulated project hours."
+
+#: templates/proyectos/proyecto_detalle.html:283
+msgid "Materiales recibidos"
+msgstr "Received materials"
+
+#: templates/proyectos/proyecto_detalle.html:284
+msgid "Registro de entregas en bodega u obra y contraste contra presupuesto."
+msgstr ""
+"Record of deliveries to the warehouse or job site, compared against the "
+"budget."
+
+#: templates/proyectos/proyecto_detalle.html:285
+msgid "Ver materiales del proyecto"
+msgstr "View project materials"
+
+#: templates/proyectos/proyecto_detalle.html:292
+msgid "Facturas y costos reales"
+msgstr "Invoices and actual costs"
+
+#: templates/proyectos/proyecto_detalle.html:293
+msgid "Presupuesto vs. gasto real, pagos de mano de obra y semáforo por rubro."
+msgstr ""
+"Budget vs. actual spending, labor payments and traffic-light status per "
+"category."
+
+#: templates/proyectos/proyecto_detalle.html:294
+msgid "Ver costos del proyecto"
+msgstr "View project costs"
+
+#: templates/proyectos/proyecto_detalle.html:300
+msgid "Historial de planos"
+msgstr "Plan history"
+
+#: templates/proyectos/proyecto_detalle.html:301
+msgid ""
+"Cada PDF que se sube queda guardado como una versión nueva. Las versiones no "
+"se editan ni se borran."
+msgstr ""
+"Each PDF you upload is saved as a new version. Versions cannot be edited or "
+"deleted."
+
+#: templates/proyectos/proyecto_detalle.html:306
+msgid "Subir nueva versión"
+msgstr "Upload new version"
+
+#: templates/proyectos/proyecto_detalle.html:320
+msgid "Subir"
+msgstr "Upload"
+
+#: templates/proyectos/proyecto_detalle.html:334
+msgid "Subido por"
+msgstr "Uploaded by"
+
+#: templates/proyectos/proyecto_detalle.html:345
+msgid "Vigente"
+msgstr "Current"
+
+#: templates/proyectos/proyecto_detalle.html:356
+msgid "Descargar"
+msgstr "Download"
+
+#: templates/proyectos/proyecto_detalle.html:361
+msgid "Aún no hay planos subidos para este proyecto."
+msgstr "No plans have been uploaded for this project yet."
+
+#: templates/proyectos/proyecto_detalle.html:371
+msgid "Comparar versiones"
+msgstr "Compare versions"
+
+#: templates/proyectos/proyecto_detalle.html:376
+msgid "Versión anterior (izquierda)"
+msgstr "Previous version (left)"
+
+#: templates/proyectos/proyecto_detalle.html:379
+#: templates/proyectos/proyecto_detalle.html:387
+#: templates/proyectos/proyecto_detalle.html:400
+#: templates/proyectos/proyecto_detalle.html:409
+#, python-format
+msgid "Versión %(n)s · %(fecha)s"
+msgstr "Version %(n)s · %(fecha)s"
+
+#: templates/proyectos/proyecto_detalle.html:384
+msgid "Versión nueva (derecha)"
+msgstr "New version (right)"
+
+#: templates/proyectos/proyecto_detalle.html:392
+msgid "Comparar"
+msgstr "Compare"
+
+#: templates/proyectos/proyecto_detalle.html:401
+#: templates/proyectos/proyecto_detalle.html:410
+msgid "Abrir en otra pestaña"
+msgstr "Open in new tab"
+
+#: templates/proyectos/proyecto_detalle.html:403
+#: templates/proyectos/proyecto_detalle.html:412
+#, python-format
+msgid "Versión %(n)s"
+msgstr "Version %(n)s"
+
+#: templates/proyectos/proyecto_detalle.html:419
+msgid "Sube al menos dos versiones para poder compararlas."
+msgstr "Upload at least two versions to be able to compare them."
+
+#: templates/proyectos/proyecto_form.html:85
+msgid "No hay usuarios activos con rol Supervisor registrados todavía."
+msgstr "There are no active users with the Supervisor role yet."
+
+#: templates/proyectos/proyecto_form.html:101
+msgid "Guardar proyecto"
+msgstr "Save project"
+
+#: templates/proyectos/proyecto_lista.html:9
+msgid "Proyectos y edificios"
+msgstr "Projects and buildings"
+
+#: templates/proyectos/proyecto_lista.html:10
+msgid ""
+"Gestiona los proyectos activos, su umbral de alerta y los supervisores "
+"asignados."
+msgstr ""
+"Manage active projects, their alert threshold and the assigned supervisors."
+
+#: templates/proyectos/proyecto_lista.html:22
+msgid "Nombre, edificio/dirección o cliente..."
+msgstr "Name, building/address or client..."
+
+#: templates/proyectos/proyecto_lista.html:27
+msgid "Todos los estados"
+msgstr "All statuses"
+
+#: templates/proyectos/proyecto_lista.html:51
+msgid "Umbral alerta"
+msgstr "Alert threshold"
+
+#: templates/proyectos/proyecto_lista.html:52
+msgid "Supervisores"
+msgstr "Supervisors"
+
+#: templates/proyectos/proyecto_lista.html:80
+msgid "Sin asignar"
+msgstr "Unassigned"
+
+#: templates/proyectos/proyecto_lista.html:96
+msgid "No se encontraron proyectos."
+msgstr "No projects found."
+
+#: templates/proyectos/proyecto_lista.html:98
+msgid "Crear el primer proyecto"
+msgstr "Create the first project"

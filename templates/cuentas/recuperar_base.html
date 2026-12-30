@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% trans "Recuperar contraseña" %}{% endblock %}
+{% block contenedor %}{% endblock %}
+{% block banda %}
+<div class="dw-login-fondo"><div class="container"><div class="row justify-content-center"><div class="col-md-5 col-lg-4">
+  <div class="card"><div class="card-body p-4">
+    <h1 class="h3 dw-titulo">{% trans "Recuperar contraseña" %}</h1>
+    {% block paso %}{% endblock %}
+    <a class="d-block text-center mt-3" href="{% url 'cuentas:login' %}">{% trans "Volver al inicio de sesión" %}</a>
+  </div></div>
+</div></div></div></div>
+{% endblock %}

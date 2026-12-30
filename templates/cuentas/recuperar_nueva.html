@@ -1,0 +1,20 @@
+{% extends "cuentas/recuperar_base.html" %}
+{% load i18n %}
+{% block paso %}
+{% if validlink %}
+<form method="post">{% csrf_token %}
+{% for field in form %}
+  <div class="mb-3">
+    <label class="form-label" for="{{ field.id_for_label }}">{{ field.label }}</label>
+    <input class="form-control" type="password" name="{{ field.html_name }}" id="{{ field.id_for_label }}" required>
+    {% if field.help_text %}<div class="form-text">{{ field.help_text }}</div>{% endif %}
+    {% if field.errors %}<div class="text-danger small">{{ field.errors|join:" " }}</div>{% endif %}
+  </div>
+{% endfor %}
+<button class="btn btn-primary w-100 py-2">{% trans "Guardar contraseña" %}</button>
+</form>
+{% else %}
+<div class="alert alert-warning">{% trans "Este enlace no es válido o ya fue usado." %}</div>
+<a href="{% url 'cuentas:recuperar' %}">{% trans "Pedir un enlace nuevo" %}</a>
+{% endif %}
+{% endblock %}

@@ -10,6 +10,7 @@ For the full list of settings and their values, see
 https://docs.djangoproject.com/en/6.1/ref/settings/
 """
 
+import os
 from pathlib import Path
 
 from django.utils.translation import gettext_lazy as _
@@ -141,8 +142,17 @@ MEDIA_ROOT = BASE_DIR / 'media'
 # Email
 # https://docs.djangoproject.com/en/6.1/topics/email/#topic-email-configuration
 
-MAILERS = {
-    'default': {
-        'BACKEND': 'django.core.mail.backends.console.EmailBackend',
-    },
-}
+# Correo: sin variables de entorno, los mensajes se imprimen en la terminal.
+EMAIL_USUARIO = os.environ.get('EMAIL_USUARIO')
+if EMAIL_USUARIO:
+    MAILERS = {'default': {
+        'BACKEND': 'django.core.mail.backends.smtp.EmailBackend',
+        'OPTIONS': {
+            'host': 'smtp.gmail.com', 'port': 587, 'use_tls': True,
+            'username': EMAIL_USUARIO,
+            'password': os.environ.get('EMAIL_CLAVE', ''),
+        },
+    }}
+    DEFAULT_FROM_EMAIL = EMAIL_USUARIO
+else:
+    MAILERS = {'default': {'BACKEND': 'django.core.mail.backends.console.EmailBackend'}}

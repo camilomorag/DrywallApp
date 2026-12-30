@@ -1,0 +1,8 @@
+{% load i18n %}{% autoescape off %}{% trans "Recibimos una solicitud para cambiar tu contraseña." %}
+{% trans "Usuario" %}: {{ user.get_username }}
+
+{% trans "Abre este enlace para crear una nueva:" %}
+{{ protocol }}://{{ domain }}{% url 'cuentas:recuperar_nueva' uidb64=uid token=token %}
+
+{% trans "Si no hiciste esta solicitud, ignora este mensaje." %}
+{% endautoescape %}

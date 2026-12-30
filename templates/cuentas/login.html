@@ -15,6 +15,7 @@
       <input type="hidden" name="next" value="{{ next }}">
       <button class="btn btn-primary w-100 py-2">{% trans "Entrar" %}</button>
     </form>
+    <a class="d-block text-center mt-3" href="{% url 'cuentas:recuperar' %}">{% trans "¿Olvidaste tu contraseña?" %}</a>
   </div></div>
 </div></div></div></div>
 {% endblock %}
